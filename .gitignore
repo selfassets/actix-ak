@@ -44,6 +44,11 @@ logs/
 /dist/
 /build/
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
 # Coverage reports
 /coverage/
 *.profraw

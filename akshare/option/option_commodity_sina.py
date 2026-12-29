@@ -7,10 +7,12 @@ https://stock.finance.sina.com.cn/futures/view/optionsDP.php
 """
 
 import pandas as pd
-import requests
 from bs4 import BeautifulSoup
 
-from akshare.utils import demjson
+from akshare.exceptions import InvalidParameterError
+
+from akshare.utils import jsonish
+from akshare.utils import http
 
 
 def option_commodity_contract_sina(symbol: str = "玉米期权") -> pd.DataFrame:
@@ -23,7 +25,7 @@ def option_commodity_contract_sina(symbol: str = "玉米期权") -> pd.DataFrame
     :rtype: dict
     """
     url = "https://stock.finance.sina.com.cn/futures/view/optionsDP.php/pg_o/dce"
-    r = requests.get(url)
+    r = http.get(url)
     soup = BeautifulSoup(r.text, "lxml")
     url_list = [
         item.find("a")["href"]
@@ -36,8 +38,12 @@ def option_commodity_contract_sina(symbol: str = "玉米期权") -> pd.DataFrame
         if item.find("a") is not None
     ]
     comm_list_dict = {key: value for key, value in zip(commodity_list, url_list)}
+    if symbol not in comm_list_dict:
+        raise InvalidParameterError(
+            f"不支持的 symbol: {symbol}，可选值为: {list(comm_list_dict)}"
+        )
     url = "https://stock.finance.sina.com.cn" + comm_list_dict[symbol]
-    r = requests.get(url)
+    r = http.get(url)
     soup = BeautifulSoup(r.text, "lxml")
     symbol = (
         soup.find(attrs={"id": "option_symbol"}).find(attrs={"class": "selected"}).text
@@ -46,7 +52,7 @@ def option_commodity_contract_sina(symbol: str = "玉米期权") -> pd.DataFrame
         item.text for item in soup.find(attrs={"id": "option_suffix"}).find_all("li")
     ]
     temp_df = pd.DataFrame({symbol: contract})
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["index"] = temp_df.index + 1
     temp_df.columns = ["序号", "合约"]
     return temp_df
@@ -56,7 +62,7 @@ def option_commodity_contract_table_sina(
     symbol: str = "黄金期权", contract: str = "au2204"
 ) -> pd.DataFrame:
     """
-    当前所有期权合约, 包括看涨期权合约和看跌期权合约
+    当前所有期权合约，包括看涨期权合约和看跌期权合约
     https://stock.finance.sina.com.cn/futures/view/optionsDP.php
     :param symbol: choice of {"豆粕期权", "玉米期权", "铁矿石期权", "棉花期权", "白糖期权", "PTA期权", "甲醇期权", "橡胶期权", "沪铜期权", "黄金期权", "菜籽粕期权", "液化石油气期权", "动力煤期权", "菜籽油期权", "花生期权"}
     :type symbol: str
@@ -66,7 +72,7 @@ def option_commodity_contract_table_sina(
     :rtype: pandas.DataFrame
     """
     url = "https://stock.finance.sina.com.cn/futures/view/optionsDP.php/pg_o/dce"
-    r = requests.get(url)
+    r = http.get(url)
     soup = BeautifulSoup(r.text, "lxml")
     url_list = [
         item.find("a")["href"]
@@ -79,6 +85,10 @@ def option_commodity_contract_table_sina(
         if item.find("a") is not None
     ]
     comm_list_dict = {key: value for key, value in zip(commodity_list, url_list)}
+    if symbol not in comm_list_dict:
+        raise InvalidParameterError(
+            f"不支持的 symbol: {symbol}，可选值为: {list(comm_list_dict)}"
+        )
     url = "https://stock.finance.sina.com.cn/futures/api/openapi.php/OptionService.getOptionData"
     params = {
         "type": "futures",
@@ -86,10 +96,33 @@ def option_commodity_contract_table_sina(
         "exchange": comm_list_dict[symbol].split("/")[-1],
         "pinzhong": contract,
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
-    up_df = pd.DataFrame(data_json["result"]["data"]["up"])
-    down_df = pd.DataFrame(data_json["result"]["data"]["down"])
+    option_data = (data_json.get("result") or {}).get("data") or {}
+    up_df = pd.DataFrame(option_data.get("up") or [])
+    down_df = pd.DataFrame(option_data.get("down") or [])
+    if up_df.empty or down_df.empty:
+        return pd.DataFrame(
+            columns=[
+                "看涨合约-买量",
+                "看涨合约-买价",
+                "看涨合约-最新价",
+                "看涨合约-卖价",
+                "看涨合约-卖量",
+                "看涨合约-持仓量",
+                "看涨合约-涨跌",
+                "行权价",
+                "看涨合约-看涨期权合约",
+                "看跌合约-买量",
+                "看跌合约-买价",
+                "看跌合约-最新价",
+                "看跌合约-卖价",
+                "看跌合约-卖量",
+                "看跌合约-持仓量",
+                "看跌合约-涨跌",
+                "看跌合约-看跌期权合约",
+            ]
+        )
     temp_df = pd.concat([up_df, down_df], axis=1)
     temp_df.columns = [
         "看涨合约-买量",
@@ -140,16 +173,16 @@ def option_commodity_hist_sina(symbol: str = "au2012C392") -> pd.DataFrame:
     """
     合约历史行情-日频
     https://stock.finance.sina.com.cn/futures/view/optionsDP.php
-    :param symbol: return of option_sina_option_commodity_contract_list(symbol="黄金期权", contract="au2012"), 看涨期权合约 filed
+    :param symbol: return of option_sina_option_commodity_contract_list(symbol="黄金期权", contract="au2012")，看涨期权合约 filed
     :type symbol: str
     :return: 合约历史行情-日频
     :rtype: pandas.DataFrame
     """
     url = "https://stock.finance.sina.com.cn/futures/api/jsonp.php/var%20_m2009C30002020_7_17=/FutureOptionAllService.getOptionDayline"
     params = {"symbol": symbol}
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("[") : -2])
+    data_json = jsonish.loads(data_text[data_text.find("[") : -2])
     temp_df = pd.DataFrame(data_json)
     temp_df.columns = ["open", "high", "low", "close", "volume", "date"]
     temp_df = temp_df[["date", "open", "high", "low", "close", "volume"]]

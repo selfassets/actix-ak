@@ -9,20 +9,21 @@ https://fund.10jqka.com.cn/datacenter/xfjj/
 import json
 
 import pandas as pd
-import requests
+
+from akshare.utils import http
 
 
 def fund_new_found_ths(symbol: str = "全部") -> pd.DataFrame:
     """
     同花顺-基金数据-新发基金
     https://fund.10jqka.com.cn/datacenter/xfjj/
-    :param symbol: 选择基金类型; choice of {"全部", "发行中", "将发行"}
+    :param symbol: 选择基金类型；choice of {"全部", "发行中", "将发行"}
     :type symbol: str
     :return: 新发基金数据
     :rtype: pandas.DataFrame
     """
     url = "https://fund.10jqka.com.cn/datacenter/xfjj/"
-    r = requests.get(url, timeout=15)
+    r = http.get(url)
     r.encoding = "utf-8"
 
     # 从页面中提取 jsonData
@@ -56,14 +57,14 @@ def fund_new_found_ths(symbol: str = "全部") -> pd.DataFrame:
 
     # 转换为 DataFrame
     temp_df = pd.DataFrame(data_json).T
-    temp_df.reset_index(inplace=True, drop=True)
+    temp_df = temp_df.reset_index(drop=True)
 
     # 根据 symbol 筛选数据
     if symbol == "发行中":
-        # 发行中: zzfx=1
+        # 发行中：zzfx=1
         temp_df = temp_df[temp_df["zzfx"] == 1]
     elif symbol == "将发行":
-        # 将发行: zzfx != 1 (即 buy=0 且起始日在未来)
+        # 将发行：zzfx != 1 (即 buy=0 且起始日在未来)
         temp_df = temp_df[temp_df["zzfx"] != 1]
 
     # 提取 manager 字段（可能是数组）
@@ -77,7 +78,7 @@ def fund_new_found_ths(symbol: str = "全部") -> pd.DataFrame:
         )
 
     # 重命名列
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "code": "基金代码",
             "name": "基金名称",
@@ -94,7 +95,6 @@ def fund_new_found_ths(symbol: str = "全部") -> pd.DataFrame:
             "zzfx": "发行中",
             "buy": "可购买",
         },
-        inplace=True,
     )
 
     # 选择需要的列
