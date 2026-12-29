@@ -48,6 +48,8 @@ logs/
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+*.dist-info/
 
 # Coverage reports
 /coverage/
