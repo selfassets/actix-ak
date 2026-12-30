@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a2da3778.js";
+            window.path_to_searchindex_js = "searchindex-9296bbad.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-585ccb14.js"></script>
@@ -188,7 +188,7 @@
 </ul>
 <h2 id="swagger-ui开发模式"><a class="header" href="#swagger-ui开发模式">Swagger UI（开发模式）</a></h2>
 <p>开发模式下启动服务可访问在线接口文档：</p>
-<pre><code class="language-bash">cargo run --features swagger
+<pre><code class="language-bash">cargo run -p actix-ak --features swagger
 </code></pre>
 <ul>
 <li><strong>Swagger UI</strong>: <a href="http://localhost:8080/swagger-ui/">http://localhost:8080/swagger-ui/</a></li>
@@ -197,6 +197,50 @@
 <blockquote>
 <p>注：Swagger UI 路径不需要 Token 认证</p>
 </blockquote>
+<h2 id="本地启动"><a class="header" href="#本地启动">本地启动</a></h2>
+<p>项目包含 Rust API 后端和 Next.js Web 前端。当前需要安装 Rust、Cargo 和 pnpm。</p>
+<h3 id="启动-api-后端"><a class="header" href="#启动-api-后端">启动 API 后端</a></h3>
+<p>在项目根目录执行：</p>
+<pre><code class="language-bash">cd /Users/macmima1234/Documents/GitHub/actix-ak
+cargo run -p actix-ak
+</code></pre>
+<p>启用 Swagger UI：</p>
+<pre><code class="language-bash">cargo run -p actix-ak --features swagger
+</code></pre>
+<p>服务默认监听 <code>http://127.0.0.1:8080</code>，配置文件为项目根目录下的 <code>config.json</code>。可以通过环境变量覆盖配置，例如：</p>
+<pre><code class="language-bash">API_KEY=12345678 SERVER_PORT=8080 cargo run -p actix-ak
+</code></pre>
+<p>验证服务：</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8080/api/v1/health
+</code></pre>
+<h3 id="启动-web-前端"><a class="header" href="#启动-web-前端">启动 Web 前端</a></h3>
+<p>新开一个终端，在项目根目录执行：</p>
+<pre><code class="language-bash">cd web
+pnpm install
+cp .env.example .env.local
+pnpm dev
+</code></pre>
+<p>前端默认访问 <a href="http://localhost:3000">http://localhost:3000</a>。在 <code>.env.local</code> 中配置后端地址：</p>
+<pre><code class="language-env">NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+NEXT_PUBLIC_API_TOKEN=12345678
+</code></pre>
+<p>详细说明参见 <a href="web/01-web.html">前端项目</a>。</p>
+<h3 id="使用-docker-启动后端和注册中心"><a class="header" href="#使用-docker-启动后端和注册中心">使用 Docker 启动后端和注册中心</a></h3>
+<p>在项目根目录执行：</p>
+<pre><code class="language-bash">docker compose up --build
+</code></pre>
+<p>该命令会启动：</p>
+<ul>
+<li>API 后端：<a href="http://localhost:8080">http://localhost:8080</a></li>
+<li>注册中心：<a href="http://localhost:8081">http://localhost:8081</a></li>
+</ul>
+<p>停止服务：</p>
+<pre><code class="language-bash">docker compose down
+</code></pre>
+<p>如只需启动注册中心：</p>
+<pre><code class="language-bash">cargo run -p registry-server
+</code></pre>
+<p>详细说明参见 <a href="registry/01-registry.html">注册中心</a>。</p>
 <h2 id="目录"><a class="header" href="#目录">目录</a></h2>
 <ul>
 <li><a href="health/01-health.html">健康检查</a></li>
