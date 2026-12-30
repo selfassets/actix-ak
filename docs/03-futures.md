@@ -790,6 +790,9 @@ curl -X GET "{{baseUrl}}/futures/warehouse/gfex?date=20240102" \
 
 ## 交易费用和规则
 
+期货手续费与商品期权手续费是独立接口；商品期权品种和费用查询请参阅
+[商品期权手续费文档](04-option.md)。
+
 ### GET /futures/fees
 
 获取期货交易费用参照表。
@@ -1218,7 +1221,7 @@ curl -X GET "{{baseUrl}}/futures/foreign/GC/detail" \
 
 ---
 
-[返回首页](index)
+[返回首页](01-index)
 
 # 期货接口
 
@@ -1658,4 +1661,4 @@ curl -X GET "{{baseUrl}}/futures/foreign/GC/detail" \
 
 ---
 
-[返回首页](index)
+[返回首页](01-index)

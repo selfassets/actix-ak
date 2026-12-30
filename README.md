@@ -12,6 +12,7 @@
 - 🌍 外盘期货实时行情（LME金属、COMEX贵金属等）
 - 📈 历史数据获取
 - 🔍 股票/期货列表查询
+- 📋 商品期权手续费查询
 - 🏥 健康检查接口
 - 📝 结构化API响应
 - ⏱️ 请求超时保护（防止连接挂起）
@@ -138,6 +139,24 @@ Content-Type: application/json
 - **LME金属**: CAD(伦铜), AHD(伦铝), ZSD(伦锌), NID(伦镍), PBD(伦铅), SND(伦锡)
 - **COMEX贵金属**: GC(黄金), SI(白银)
 - **NYMEX能源**: CL(原油)
+
+### 商品期权手续费
+
+项目内置 AkShare 的九期网商品期权手续费接口，可先查询可用品种，再按品种名称查询手续费及合约行情。
+
+```python
+import akshare as ak
+
+# 查询商品期权手续费品种及代码
+symbol_df = ak.option_fee_symbol_9qihuo()
+print(symbol_df)
+
+# 查询工业硅期权手续费（默认品种）
+fee_df = ak.option_fee_9qihuo(symbol="工业硅期权")
+print(fee_df)
+```
+
+完整字段说明、参数规则及异常处理请参阅 [商品期权手续费文档](docs/04-option.md)。
 
 ## 期货合约代码说明
 
