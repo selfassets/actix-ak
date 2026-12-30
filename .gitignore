@@ -7,7 +7,9 @@
 # Cargo.lock  # 已注释：可执行应用应提交 Cargo.lock 以确保构建可重复性
 
 # IDE
-.vscode/
+/.vscode/*
+!/.vscode/tasks.json
+!/.vscode/extensions.json
 .idea/
 *.swp
 *.swo

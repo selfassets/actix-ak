@@ -209,6 +209,10 @@ cargo run --features swagger
 
 > 注：Swagger UI 和 API 文档路径不需要 Token 认证
 
+### VS Code 快速执行 Cargo 命令
+
+安装推荐的 `rust-analyzer` 扩展后，在命令面板（`Cmd/Ctrl+Shift+P`）中选择 **Tasks: Run Task**，即可执行预设的 Cargo 构建、检查、测试、格式化和运行任务。运行任务包括主 API、启用 Swagger 的主 API，以及注册中心。
+
 ### 测试接口
 
 ```bash
