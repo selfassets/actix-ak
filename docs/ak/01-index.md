@@ -14,20 +14,25 @@ AK 模块按业务域提供金融数据接口，涵盖股票、期货、银行�
 | `bank` | `/api/v1/ak/bank` | [银行监管](bank/01-bank.md) |
 | `bond` | `/api/v1/ak/bond` | [债券市场](bond/01-bond.md) |
 | `cal` | `/api/v1/ak/cal` | [量化计算](cal/01-cal.md) |
+| `calendar` | `/api/v1/ak/calendar` | [交易日历](calendar/01-calendar.md) |
 | `crypto` | `/api/v1/ak/crypto` | [加密货币](crypto/01-crypto.md) |
 | `currency` | `/api/v1/ak/currency` | [货币汇率](currency/01-currency.md) |
 | `energy` | `/api/v1/ak/energy` | [能源与碳交易](energy/01-energy.md) |
 | `forex` | `/api/v1/ak/forex` | [外汇行情](forex/01-forex.md) |
+| `fx` | `/api/v1/ak/fx` | [外汇数据](fx/01-fx.md) |
 | `fortune` | `/api/v1/ak/fortune` | [财富榜](fortune/01-fortune.md) |
 | `fund` | `/api/v1/ak/fund` | [基金](fund/01-fund.md) |
 | `futures` | `/api/v1/ak/futures` | [期货行情](futures/01-futures.md) |
 | `futures_settle` | `/api/v1/ak/futures_settle` | [期货结算与现货专题](futures_settle/01-futures_settle.md) |
 | `interest_rate` | `/api/v1/ak/interest_rate` | [拆借利率](interest_rate/01-interest_rate.md) |
+| `index` | `/api/v1/ak/index` | [指数数据](index/01-index.md) |
 | `macro_cnbs` | `/api/v1/ak/macro` | [国家统计局与宏观情绪](macro_cnbs/01-macro_cnbs.md) |
 | `macro_data` | `/api/v1/ak/macro` | [宏观经济数据](macro_data/01-macro_data.md) |
 | `migration` | `/api/v1/ak/event` | [百度迁徙](migration/01-migration.md) |
-| Python `akshare/option` | 非 Rust HTTP API | [商品期权手续费](option/01-option-fees.md) |
-| `stock` | `/api/v1/ak/stocks` | [股票行情](stock/01-stocks.md) |
+| `option` | `/api/v1/ak/option/{function}` | [期权数据](option/01-option.md) |
+| `research` | `/api/v1/ak/research/{function}` | [金融研究](research/01-research.md) |
+| `spot` | `/api/v1/ak/spot/{function}` | [现货数据](spot/01-spot.md) |
+| `stock` | `/api/v1/ak/stock/{function}`, `/api/v1/ak/stocks` | [股票接口](stock/01-stocks.md) |
 
 开发模式下也可通过 [Swagger UI](http://localhost:8080/swagger-ui/) 查看完整参数和响应结构。
 

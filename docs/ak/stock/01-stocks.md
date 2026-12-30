@@ -138,4 +138,23 @@ curl -X GET "{{baseUrl}}/ak/stocks/600000/history?limit=30" \
 
 ---
 
+## AkShare 股票函数接口
+
+股票分类中的函数通过统一入口调用：
+
+`GET /api/v1/ak/stock/{function}`
+
+将 AkShare 函数名（例如 `stock_zh_a_spot_em`）作为 `function`，并将该函数的参数作为查询参数传入。参数名、默认值和所属子目录见 [AkShare 股票函数清单](02-stock-functions.md)。
+
+```bash
+curl -X GET "{{baseUrl}}/ak/stock/stock_zh_a_spot_em" \
+  -H "Authorization: Bearer {{token}}"
+```
+
+响应为通用 `ApiResponse`；`data` 保留上游数据的字段名称和表格行结构。未知函数返回 400，上游请求或解析失败返回 500。
+
+全部函数的请求样例见 [api-http/ak/stock/02-stock-functions.http](../../../api-http/ak/stock/02-stock-functions.http)。
+
+---
+
 [返回首页](../../01-index.md)

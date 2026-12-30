@@ -1,0 +1,57 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### 中国外汇交易中心：人民币即期报价
+GET {{baseUrl}}/ak/fx/spot_quote
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国外汇交易中心：人民币远掉报价
+GET {{baseUrl}}/ak/fx/swap_quote
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国外汇交易中心：外币对即期报价
+GET {{baseUrl}}/ak/fx/pair_quote
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国外汇交易中心：C-Swap 定盘曲线
+GET {{baseUrl}}/ak/fx/c_swap_cm
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富外汇实时行情
+GET {{baseUrl}}/ak/fx/realtime_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富外汇历史行情
+GET {{baseUrl}}/ak/fx/hist_em?symbol=USDCNH
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪中行人民币牌价历史
+GET {{baseUrl}}/ak/fx/boc_rate_sina?symbol=美元&start_date=20261101&end_date=20261130
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### SAFE 人民币汇率中间价
+GET {{baseUrl}}/ak/fx/central_parity_safe?start_date=2026-11-01&end_date=2026-11-30
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 金十外汇投机情绪
+GET {{baseUrl}}/ak/fx/sentiment_js?start_date=20261201&end_date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Investing 指定币种货币对
+GET {{baseUrl}}/ak/fx/pair_map_investing?symbol=人民币
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 百度股市通外汇行情榜单（替换为最新 acs-token）
+GET {{baseUrl}}/ak/fx/quote_baidu?symbol=人民币&token={{baiduAcsToken}}
+Authorization: Bearer {{token}}
+Content-Type: application/json

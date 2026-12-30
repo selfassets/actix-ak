@@ -696,7 +696,13 @@ async fn history_data(
     _start_date: &str,
     _end_date: &str,
 ) -> Result<Vec<Value>, String> {
-    Err("真气网历史空气质量接口要求读取页面动态 akb33/akb34/akb35/akb36/akb48 并执行随站点变化的 AES/DES 加解密；项目现有 crypto.js/outcrypto.js 是 JavaScript 资产，但 Rust 服务没有 JavaScript 执行器，因此无法安全地产生接口参数或解密响应。".to_string())
+    let has_embedded_scripts = ["crypto.js", "outcrypto.js"]
+        .iter()
+        .all(|name| crate::shared::data::akshare_assets::get(name).is_some());
+    if !has_embedded_scripts {
+        return Err("真气网历史空气质量接口缺少内置加解密脚本".to_string());
+    }
+    Err("真气网历史空气质量接口要求读取页面动态 akb33/akb34/akb35/akb36/akb48 并执行随站点变化的 AES/DES 加解密；crypto.js/outcrypto.js 已嵌入 Rust 服务，但当前没有 JavaScript 执行器，无法安全地产生接口参数或解密响应。".to_string())
 }
 
 fn json_response(data: Result<Vec<Value>, String>) -> HttpResponse {

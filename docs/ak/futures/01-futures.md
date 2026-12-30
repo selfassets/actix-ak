@@ -1659,6 +1659,59 @@ curl -X GET "{{baseUrl}}/ak/futures/foreign/GC/detail" \
   -H "Authorization: Bearer {{token}}"
 ```
 
+## AkShare 增补数据接口
+
+以下接口对照 `akshare/futures` 中对应的公开函数实现。按接口需要传入 `symbol`、`date`、`start_date`、`end_date`、`market`、`period`、`indicator` 或 `vars`；不适用的参数可省略。
+
+### 品种、库存与行情
+
+| 接口 | 说明 |
+| :--- | :--- |
+| `/comex_inventory` | COMEX 黄金/白银库存 |
+| `/inventory_em` | 东方财富期货库存 |
+| `/news_shmet` | 上海金属网资讯 |
+| `/index_ccidx` | 中证商品期货指数 |
+| `/rule_em` | 东方财富期货规则 |
+| `/spot_stock` | 期货与现货股票对照 |
+| `/global_realtime_em` | 国际期货实时行情 |
+| `/global_hist_em` | 国际期货历史行情 |
+| `/hist_table_em` | 东方财富期货合约代码表 |
+| `/hist_em` | 东方财富期货历史行情 |
+| `/settlement_price_sgx` | SGX 结算价 |
+| `/spot_sys` | 生意社现期图（`indicator`：市场价格、基差率或主力基差） |
+| `/hog_core`、`/hog_cost`、`/hog_supply` | 玄田生猪核心、成本与供应数据 |
+| `/hog_spot_price` | 行情宝生猪价格指数 |
+
+### 持仓报告、手续费与交易参数
+
+| 接口 | 说明 |
+| :--- | :--- |
+| `/cftc_currency_noncommercial_holding_js` | CFTC 外汇非商业持仓 |
+| `/cftc_commodity_noncommercial_holding_js` | CFTC 商品非商业持仓 |
+| `/cftc_currency_commercial_holding_js` | CFTC 外汇商业持仓 |
+| `/cftc_commodity_commercial_holding_js` | CFTC 商品商业持仓 |
+| `/cme_metal_volume_js` | CME 贵金属成交量 |
+| `/fee_js` | 金十期货手续费（`date` 为 YYYYMMDD） |
+| `/rule_change_cec` | CEC 期货参数变更（`symbol` 默认全部） |
+| `/contract_detail_em` | 东方财富单个期货合约详情 |
+| `/contract_info_cffex`、`/contract_info_czce`、`/contract_info_dce` | 中金所、郑商所、大商所合约交易参数 |
+| `/contract_info_gfex`、`/contract_info_ine`、`/contract_info_shfe` | 广期所、能源中心、上期所合约交易参数 |
+
+### 结算、期转现与持仓排名
+
+| 接口 | 说明 |
+| :--- | :--- |
+| `/settle/cffex`、`/settle/czce`、`/settle/dce` | 中金所、郑商所、大商所结算参数 |
+| `/settle/gfex`、`/settle/ine`、`/settle/shfe` | 广期所、能源中心、上期所结算参数 |
+| `/settle` | 指定 `market` 的结算参数 |
+| `/to_spot/shfe`、`/to_spot/dce`、`/to_spot/czce` | 上期所、大商所、郑商所期转现数据 |
+| `/position_rank/dce`、`/position_rank/dce_other` | 大商所持仓排名及补充排名 |
+| `/position_rank/gfex` | 广期所持仓排名 |
+| `/foreign_commodity_subscribe_exchange_symbol` | 新浪可订阅外盘期货代码 |
+| `/foreign_realtime_sina` | 新浪外盘期货实时行情（`symbol` 为逗号分隔的代码） |
+
+CEC 参数变更数据来自 China Exchange Circulars，按其 CC BY 4.0 许可提供。
+
 ---
 
 [返回首页](../../01-index.md)

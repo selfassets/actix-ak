@@ -22,3 +22,24 @@ pub struct EnergyItem {
     pub amount: Option<f64>,
     pub city: Option<String>,
 }
+
+/// 湖北碳排放权交易中心配额每日概况
+#[derive(Debug, Deserialize, Serialize, Clone)]
+#[cfg_attr(feature = "swagger", derive(utoipa::ToSchema))]
+pub struct EnergyCarbonHbItem {
+    /// 日期
+    #[serde(rename = "日期")]
+    pub date: Option<String>,
+    /// 成交价
+    #[serde(rename = "成交价")]
+    pub deal_price: Option<f64>,
+    /// 成交量
+    #[serde(rename = "成交量")]
+    pub volume: Option<f64>,
+    /// 最新价
+    #[serde(rename = "最新")]
+    pub latest: Option<f64>,
+    /// 涨跌
+    #[serde(rename = "涨跌")]
+    pub change: Option<f64>,
+}

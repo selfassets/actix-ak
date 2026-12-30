@@ -55,6 +55,10 @@ use crate::modules::ak::futures::service::{
 use crate::shared::dto::ApiResponse;
 use actix_web::{web, HttpResponse, Result};
 
+#[path = "api_extras.rs"]
+mod extras;
+pub use extras::*;
+
 /// 获取单个期货合约实时数据
 ///
 /// GET /api/v1/ak/futures/{symbol}
@@ -963,6 +967,7 @@ pub fn config(cfg: &mut web::ServiceConfig) {
                 "/foreign/{symbol}/detail",
                 web::get().to(get_foreign_detail),
             )
+            .configure(extras::config)
             // 品种实时数据
             .route("/realtime/{symbol}", web::get().to(get_realtime_by_symbol))
             // 单个合约

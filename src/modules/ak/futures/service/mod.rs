@@ -23,6 +23,7 @@
 #![allow(unused_imports)]
 
 mod common;
+mod extra_data;
 mod fees;
 mod foreign;
 mod inventory;
@@ -36,6 +37,14 @@ mod warehouse;
 
 // 重新导出公共类型和函数（这些是公共 API，供外部使用）
 pub use common::get_beijing_time;
+pub use extra_data::{
+    futures_cftc_commodity_commercial_holding_js, futures_cftc_commodity_noncommercial_holding_js,
+    futures_cftc_currency_commercial_holding_js, futures_cftc_currency_noncommercial_holding_js,
+    futures_cme_metal_volume_js, futures_contract_detail_em, futures_contract_info, futures_fee_js,
+    futures_global_hist_em, futures_hist_em, futures_hist_table_em, futures_hog_core,
+    futures_hog_cost, futures_hog_spot_price, futures_hog_supply, futures_rule_change_cec,
+    futures_spot_sys,
+};
 pub use fees::{get_futures_comm_info, get_futures_fees_info, get_futures_rule};
 pub use foreign::{
     futures_global_spot_em, get_foreign_futures_realtime, get_foreign_futures_symbols,

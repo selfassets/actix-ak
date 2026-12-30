@@ -1,0 +1,7 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### 获取新浪财经历史交易日历
+GET {{baseUrl}}/ak/calendar/trade_date_hist_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json

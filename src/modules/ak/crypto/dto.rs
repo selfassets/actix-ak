@@ -10,6 +10,30 @@ pub struct CryptoQuery {
     pub date: Option<String>,
 }
 
+/// 金十数据加密货币实时行情
+#[derive(Debug, Serialize, Deserialize, Clone)]
+#[cfg_attr(feature = "swagger", derive(utoipa::ToSchema))]
+pub struct CryptoRealtimeJsItem {
+    /// 交易市场
+    pub market: Option<String>,
+    /// 交易品种
+    pub currency_pair: Option<String>,
+    /// 最近报价
+    pub price: Option<f64>,
+    /// 涨跌额
+    pub change: Option<f64>,
+    /// 涨跌幅
+    pub change_rate: Option<f64>,
+    /// 24 小时最高价
+    pub highest_price: Option<f64>,
+    /// 24 小时最低价
+    pub lowest_price: Option<f64>,
+    /// 24 小时成交量
+    pub volume: Option<f64>,
+    /// 更新时间
+    pub reported_at: Option<String>,
+}
+
 /// CME 比特币成交量及未平仓合约报告条目
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[cfg_attr(feature = "swagger", derive(utoipa::ToSchema))]

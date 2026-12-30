@@ -1,0 +1,66 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### 金十上海黄金交易所日报
+GET {{baseUrl}}/ak/spot/spot_sge_report_js
+Authorization: Bearer {{token}}
+
+### 99期货交易所与品种列表
+GET {{baseUrl}}/ak/spot/spot_price_table_qh
+Authorization: Bearer {{token}}
+
+### 99期货期现走势
+GET {{baseUrl}}/ak/spot/spot_price_qh?symbol=%E8%9E%BA%E7%BA%B9%E9%92%A2
+Authorization: Bearer {{token}}
+
+### 上金所品种列表
+GET {{baseUrl}}/ak/spot/spot_symbol_table_sge
+Authorization: Bearer {{token}}
+
+### 上金所实时行情
+GET {{baseUrl}}/ak/spot/spot_realtime_sge?symbol=Au99.99
+Authorization: Bearer {{token}}
+
+### 上金所历史行情
+GET {{baseUrl}}/ak/spot/spot_hist_sge?symbol=Au99.99
+Authorization: Bearer {{token}}
+
+### 上海金早晚盘基准价
+GET {{baseUrl}}/ak/spot/spot_golden_benchmark_sge
+Authorization: Bearer {{token}}
+
+### 上海银早晚盘基准价
+GET {{baseUrl}}/ak/spot/spot_silver_benchmark_sge
+Authorization: Bearer {{token}}
+
+### 搜猪省份生猪价格排行
+GET {{baseUrl}}/ak/spot/spot_hog_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪全国生猪年度价格走势
+GET {{baseUrl}}/ak/spot/spot_hog_year_trend_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪瘦肉型肉猪价格走势
+GET {{baseUrl}}/ak/spot/spot_hog_lean_price_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪三元仔猪价格走势
+GET {{baseUrl}}/ak/spot/spot_hog_three_way_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪后备二元母猪价格走势
+GET {{baseUrl}}/ak/spot/spot_hog_crossbred_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪玉米价格走势
+GET {{baseUrl}}/ak/spot/spot_corn_price_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪豆粕价格走势
+GET {{baseUrl}}/ak/spot/spot_soybean_price_soozhu
+Authorization: Bearer {{token}}
+
+### 搜猪育肥猪混合饲料走势
+GET {{baseUrl}}/ak/spot/spot_mixed_feed_soozhu
+Authorization: Bearer {{token}}

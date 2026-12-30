@@ -12,6 +12,8 @@ mod products;
 pub use products::*;
 mod portfolio;
 pub use portfolio::*;
+mod extras;
+pub use extras::*;
 
 pub fn config(cfg: &mut web::ServiceConfig) {
     cfg.service(
@@ -155,6 +157,120 @@ pub fn config(cfg: &mut web::ServiceConfig) {
             .route(
                 "/scale_close_sina",
                 web::get().to(get_fund_scale_close_sina),
+            )
+            .route("/abs_amac", web::get().to(get_fund_abs_amac))
+            .route(
+                "/account_info_amac",
+                web::get().to(get_fund_account_info_amac),
+            )
+            .route("/aoin_info_amac", web::get().to(get_fund_aoin_info_amac))
+            .route(
+                "/etf_dividend_sina",
+                web::get().to(get_fund_etf_dividend_sina),
+            )
+            .route("/etf_hist_min_em", web::get().to(get_fund_etf_hist_min_em))
+            .route("/etf_hist_sina", web::get().to(get_fund_etf_hist_sina))
+            .route("/etf_holdings_tx", web::get().to(get_fund_etf_holdings_tx))
+            .route("/etf_pcf", web::get().to(get_fund_etf_pcf))
+            .route("/etf_spot_ths", web::get().to(get_fund_etf_spot_ths))
+            .route("/exchange_nav_em", web::get().to(get_fund_exchange_nav_em))
+            .route(
+                "/exchange_nav_hist_em",
+                web::get().to(get_fund_exchange_nav_hist_em),
+            )
+            .route(
+                "/financial_nav_hist_em",
+                web::get().to(get_fund_financial_nav_hist_em),
+            )
+            .route(
+                "/futures_info_amac",
+                web::get().to(get_fund_futures_info_amac),
+            )
+            .route(
+                "/gold_etf_holding_js",
+                web::get().to(get_fund_gold_etf_holding_js),
+            )
+            .route(
+                "/graded_nav_hist_em",
+                web::get().to(get_fund_graded_nav_hist_em),
+            )
+            .route("/hk_fund_hist_em", web::get().to(get_fund_hk_fund_hist_em))
+            .route(
+                "/individual_detail_info_xq",
+                web::get().to(get_fund_individual_detail_info_xq),
+            )
+            .route("/lof_hist_min_em", web::get().to(get_fund_lof_hist_min_em))
+            .route(
+                "/manager_cancelled_info_amac",
+                web::get().to(get_fund_manager_cancelled_info_amac),
+            )
+            .route(
+                "/manager_classify_info_amac",
+                web::get().to(get_fund_manager_classify_info_amac),
+            )
+            .route(
+                "/member_sub_info_amac",
+                web::get().to(get_fund_member_sub_info_amac),
+            )
+            .route("/money_yield_em", web::get().to(get_fund_money_yield_em))
+            .route(
+                "/money_yield_hist_em",
+                web::get().to(get_fund_money_yield_hist_em),
+            )
+            .route(
+                "/open_fund_info_em",
+                web::get().to(get_fund_open_fund_info_em),
+            )
+            .route("/open_nav_em", web::get().to(get_fund_open_nav_em))
+            .route(
+                "/person_bond_org_list_amac",
+                web::get().to(get_fund_person_bond_org_list_amac),
+            )
+            .route(
+                "/person_fund_org_list_amac",
+                web::get().to(get_fund_person_fund_org_list_amac),
+            )
+            .route(
+                "/private_fund_info_amac",
+                web::get().to(get_fund_private_fund_info_amac),
+            )
+            .route(
+                "/private_sub_fund_info_amac",
+                web::get().to(get_fund_private_sub_fund_info_amac),
+            )
+            .route(
+                "/qdii_a_index_jsl",
+                web::get().to(get_fund_qdii_a_index_jsl),
+            )
+            .route(
+                "/qdii_e_commodity_jsl",
+                web::get().to(get_fund_qdii_e_commodity_jsl),
+            )
+            .route(
+                "/qdii_e_index_jsl",
+                web::get().to(get_fund_qdii_e_index_jsl),
+            )
+            .route("/reits_hist_em", web::get().to(get_fund_reits_hist_em))
+            .route(
+                "/reits_hist_min_em",
+                web::get().to(get_fund_reits_hist_min_em),
+            )
+            .route("/reits_spot_em", web::get().to(get_fund_reits_spot_em))
+            .route(
+                "/scale_daily_szse",
+                web::get().to(get_fund_scale_daily_szse),
+            )
+            .route(
+                "/scale_structured_sina",
+                web::get().to(get_fund_scale_structured_sina),
+            )
+            .route(
+                "/securities_info_amac",
+                web::get().to(get_fund_securities_info_amac),
+            )
+            .route(
+                "/silver_etf_holding_js",
+                web::get().to(get_fund_silver_etf_holding_js),
             ),
     );
 }

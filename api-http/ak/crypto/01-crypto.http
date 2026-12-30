@@ -5,6 +5,11 @@
 ### 加密货币行情与持仓接口
 ### ============================================================
 
+### 金十数据主流加密货币实时行情
+GET {{baseUrl}}/ak/crypto/realtime_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
 ### CME 比特币成交量及持仓报告
 GET {{baseUrl}}/ak/crypto/bitcoin_cme?date=20230830
 Authorization: Bearer {{token}}

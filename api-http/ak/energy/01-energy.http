@@ -20,6 +20,11 @@ GET {{baseUrl}}/ak/energy/carbon_domestic?symbol=湖北
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
+### 湖北碳交易配额每日概况
+GET {{baseUrl}}/ak/energy/carbon_hb
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
 ### 北京碳交易所公开交易数据
 GET {{baseUrl}}/ak/energy/carbon_bj
 Authorization: Bearer {{token}}

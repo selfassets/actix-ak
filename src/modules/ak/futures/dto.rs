@@ -654,3 +654,35 @@ impl SinaHoldPosType {
         }
     }
 }
+
+/// 期货扩展接口的可选查询参数
+#[derive(Debug, Deserialize)]
+#[cfg_attr(feature = "swagger", derive(utoipa::ToSchema, utoipa::IntoParams))]
+pub struct FuturesExtraQuery {
+    /// 品种、合约或数据类别
+    pub symbol: Option<String>,
+    /// 查询日期（通常为 YYYYMMDD）
+    pub date: Option<String>,
+    /// 开始日期
+    pub start_date: Option<String>,
+    /// 结束日期
+    pub end_date: Option<String>,
+    /// 交易所或市场
+    pub market: Option<String>,
+    /// 指标类型
+    pub indicator: Option<String>,
+    /// 频率
+    pub period: Option<String>,
+    /// 展期收益率计算类型
+    pub type_method: Option<String>,
+    /// 合约代码
+    pub contract: Option<String>,
+    /// 第一个合约
+    pub symbol1: Option<String>,
+    /// 第二个合约
+    pub symbol2: Option<String>,
+    /// 品种代码列表，逗号分隔
+    pub symbols: Option<String>,
+    /// 品种代码列表，逗号分隔
+    pub vars: Option<String>,
+}

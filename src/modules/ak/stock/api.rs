@@ -3,6 +3,7 @@
 //! 提供股票数据的 HTTP API 端点
 
 use crate::modules::ak::stock::dto::{StockHistoryData, StockInfo, StockQuery};
+use crate::modules::ak::stock::functions::{self, StockParams};
 use crate::modules::ak::stock::service as stock;
 use crate::shared::dto::ApiResponse;
 use actix_web::{web, HttpResponse, Result};
@@ -107,8 +108,42 @@ pub async fn list_stocks(query: web::Query<StockQuery>) -> Result<HttpResponse> 
     }
 }
 
+/// Dispatches a public AkShare stock function by name.
+#[cfg_attr(
+    feature = "swagger",
+    utoipa::path(
+        get,
+        path = "/ak/stock/{function}",
+        tag = "stocks",
+        params(
+            ("function" = String, Path, description = "AkShare stock_* 函数名")
+        ),
+        responses(
+            (status = 200, description = "股票数据"),
+            (status = 400, description = "不支持的接口名称"),
+            (status = 500, description = "上游数据源错误")
+        )
+    )
+)]
+pub async fn get_stock_function(
+    function: web::Path<String>,
+    query: web::Query<StockParams>,
+) -> Result<HttpResponse> {
+    let function = function.into_inner();
+    match functions::dispatch(&function, &query.into_inner()).await {
+        Ok(Some(data)) => Ok(HttpResponse::Ok().json(ApiResponse::success(data))),
+        Ok(None) => Ok(
+            HttpResponse::BadRequest().json(ApiResponse::<()>::error(format!(
+                "不支持的 AkShare Stock 接口: {function}"
+            ))),
+        ),
+        Err(error) => Ok(HttpResponse::InternalServerError().json(ApiResponse::<()>::error(error))),
+    }
+}
+
 /// 配置股票相关路由
 pub fn config(cfg: &mut web::ServiceConfig) {
+    cfg.service(web::scope("/stock").route("/{function}", web::get().to(get_stock_function)));
     cfg.service(
         web::scope("/stocks")
             .route("", web::get().to(list_stocks)) // 股票列表

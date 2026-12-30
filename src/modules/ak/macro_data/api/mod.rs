@@ -1,5 +1,19 @@
 //! 宏观经济数据 HTTP 处理器
+use crate::modules::ak::macro_data::service as macro_service;
 use actix_web::web;
+
+#[derive(serde::Deserialize)]
+#[cfg_attr(feature = "swagger", derive(utoipa::IntoParams))]
+pub struct AkshareMacroQuery {
+    /// 日期，YYYYMMDD；用于经济日历接口，默认为当天。
+    date: Option<String>,
+    /// NBS 数据类别。
+    kind: Option<String>,
+    /// NBS 指标路径。
+    path: Option<String>,
+    /// NBS 地区名称。
+    region: Option<String>,
+}
 
 mod china;
 pub use china::*;
@@ -7,6 +21,123 @@ mod usa;
 pub use usa::*;
 mod international;
 pub use international::*;
+
+/// 获取 AkShare 东方财富宏观数据集
+#[cfg_attr(
+    feature = "swagger",
+    utoipa::path(
+        get,
+        path = "/ak/macro/akshare/{function}",
+        params(
+            ("function" = String, Path, description = "AkShare macro 模块中的函数名"),
+            AkshareMacroQuery
+        ),
+        tag = "macro",
+        responses(
+            (status = 200, description = "成功获取宏观数据", body = crate::shared::dto::ApiResponse<Vec<crate::modules::ak::macro_data::dto::MacroItem>>),
+            (status = 400, description = "不支持的接口名称")
+        )
+    )
+)]
+pub async fn get_macro_akshare(
+    function: web::Path<String>,
+    query: web::Query<AkshareMacroQuery>,
+) -> actix_web::Result<actix_web::HttpResponse> {
+    let function = function.into_inner();
+    let query = query.into_inner();
+    let special_source = matches!(
+        function.as_str(),
+        "macro_calendar_baidu"
+            | "macro_calendar_ws"
+            | "macro_china_freight_index"
+            | "macro_china_leverage_nifd"
+            | "macro_china_social_financing"
+            | "macro_china_nbs_nation"
+            | "macro_china_nbs_region"
+            | "macro_china_urban_unemployment"
+            | "macro_usa_crude_production"
+    );
+    if !special_source
+        && !macro_service::is_supported_akshare_macro_source(&function)
+        && !macro_service::is_supported_caixin_macro(&function)
+        && !macro_service::is_supported_sina_macro(&function)
+        && !macro_service::is_supported_ths_macro(&function)
+    {
+        return Ok(actix_web::HttpResponse::BadRequest().json(
+            crate::shared::dto::ApiResponse::<()>::error(format!(
+                "不支持的 AkShare 宏观接口: {function}"
+            )),
+        ));
+    }
+
+    if matches!(
+        function.as_str(),
+        "macro_calendar_baidu" | "macro_calendar_ws"
+    ) && query
+        .date
+        .as_deref()
+        .is_some_and(|date| chrono::NaiveDate::parse_from_str(date, "%Y%m%d").is_err())
+    {
+        return Ok(actix_web::HttpResponse::BadRequest().json(
+            crate::shared::dto::ApiResponse::<()>::error("日历日期必须为 YYYYMMDD".to_string()),
+        ));
+    }
+
+    let date = query
+        .date
+        .unwrap_or_else(|| chrono::Utc::now().format("%Y%m%d").to_string());
+    let result = match function.as_str() {
+        "macro_calendar_baidu" => macro_service::fetch_baidu_macro_calendar(&date).await,
+        "macro_calendar_ws" => {
+            if chrono::NaiveDate::parse_from_str(&date, "%Y%m%d").is_err() {
+                Err("华尔街见闻日历日期必须为 YYYYMMDD".to_string())
+            } else {
+                macro_service::get_macro_info_ws(&date).await
+            }
+        }
+        "macro_china_freight_index" => macro_service::fetch_china_freight_index().await,
+        "macro_china_leverage_nifd" => {
+            crate::modules::ak::macro_cnbs::service::get_macro_cnbs().await
+        }
+        "macro_china_nbs_nation" => {
+            let kind = query.kind.as_deref().unwrap_or("月度数据");
+            let path = query.path.as_deref().unwrap_or("A0101");
+            crate::modules::ak::macro_cnbs::service::get_macro_china_nbs_nation(kind, path).await
+        }
+        "macro_china_nbs_region" => {
+            let kind = query.kind.as_deref().unwrap_or("分省月度数据");
+            let path = query.path.as_deref().unwrap_or("A0101");
+            crate::modules::ak::macro_cnbs::service::get_macro_china_nbs_region(
+                kind,
+                path,
+                query.region.clone(),
+            )
+            .await
+        }
+        "macro_china_social_financing" => macro_service::fetch_china_social_financing().await,
+        "macro_china_urban_unemployment" => {
+            macro_service::get_macro_china_urban_unemployment().await
+        }
+        "macro_usa_crude_production" => macro_service::fetch_usa_crude_production().await,
+        _ if macro_service::is_supported_caixin_macro(&function) => {
+            macro_service::fetch_caixin_macro(&function).await
+        }
+        _ if macro_service::is_supported_sina_macro(&function) => {
+            macro_service::fetch_sina_macro(&function).await
+        }
+        _ if macro_service::is_supported_ths_macro(&function) => {
+            macro_service::fetch_ths_macro(&function).await
+        }
+        _ => macro_service::fetch_akshare_macro_source(&function).await,
+    };
+    match result {
+        Ok(data) => {
+            Ok(actix_web::HttpResponse::Ok().json(crate::shared::dto::ApiResponse::success(data)))
+        }
+        Err(error) => Ok(actix_web::HttpResponse::InternalServerError()
+            .json(crate::shared::dto::ApiResponse::<()>::error(error))),
+    }
+}
 
 /// 配置宏观数据路由
 ///
@@ -402,6 +533,7 @@ pub fn config(cfg: &mut web::ServiceConfig) {
             )
             .route("/rmb_loan", web::get().to(get_macro_rmb_loan))
             .route("/rmb_deposit", web::get().to(get_macro_rmb_deposit))
-            .route("/info_ws", web::get().to(get_macro_info_ws)),
+            .route("/info_ws", web::get().to(get_macro_info_ws))
+            .route("/akshare/{function}", web::get().to(get_macro_akshare)),
     );
 }

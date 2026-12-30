@@ -5,6 +5,27 @@ use crate::modules::ak::crypto::service as crypto;
 use crate::shared::dto::ApiResponse;
 use actix_web::{web, HttpResponse, Result};
 
+/// 获取金十数据主流加密货币实时行情
+///
+/// GET /api/v1/ak/crypto/realtime_js
+#[cfg_attr(
+    feature = "swagger",
+    utoipa::path(
+        get,
+        path = "/ak/crypto/realtime_js",
+        tag = "crypto",
+        responses(
+            (status = 200, description = "成功获取加密货币实时行情", body = ApiResponse<Vec<crate::modules::ak::crypto::dto::CryptoRealtimeJsItem>>)
+        )
+    )
+)]
+pub async fn get_crypto_realtime_js() -> Result<HttpResponse> {
+    match crypto::get_crypto_realtime_js().await {
+        Ok(data) => Ok(HttpResponse::Ok().json(ApiResponse::success(data))),
+        Err(err) => Ok(HttpResponse::InternalServerError().json(ApiResponse::<()>::error(err))),
+    }
+}
+
 /// 获取芝加哥商业交易所 (CME) 比特币成交量及持仓报告
 ///
 /// GET /api/v1/ak/crypto/bitcoin_cme
@@ -56,6 +77,7 @@ pub async fn get_crypto_bitcoin_hold_report() -> Result<HttpResponse> {
 pub fn config(cfg: &mut web::ServiceConfig) {
     cfg.service(
         web::scope("/crypto")
+            .route("/realtime_js", web::get().to(get_crypto_realtime_js))
             .route("/bitcoin_cme", web::get().to(get_crypto_bitcoin_cme))
             .route(
                 "/bitcoin_hold_report",

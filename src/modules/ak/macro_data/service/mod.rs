@@ -3,6 +3,19 @@
 use crate::modules::ak::macro_data::dto::MacroItem;
 use std::collections::HashMap;
 
+pub mod akshare;
+pub use akshare::{fetch_akshare_macro_source, is_supported_akshare_macro_source};
+pub mod caixin;
+pub use caixin::{fetch_caixin_macro, is_supported_caixin_macro};
+pub mod sina_macro;
+pub use sina_macro::{fetch_sina_macro, is_supported_sina_macro};
+pub mod special_sources;
+pub use special_sources::{
+    fetch_baidu_macro_calendar, fetch_china_freight_index, fetch_china_social_financing,
+    fetch_usa_crude_production,
+};
+pub mod ths_macro;
+pub use ths_macro::{fetch_ths_macro, is_supported_ths_macro};
 pub mod china;
 pub use china::*;
 pub mod usa;

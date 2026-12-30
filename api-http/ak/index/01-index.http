@@ -1,0 +1,342 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### A 股指数
+GET {{baseUrl}}/ak/index/index_zh_spot_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_zh_spot_em?symbol=上证系列指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_zh_daily_sina?symbol=sh000922
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_zh_daily_tx?symbol=sz980017
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_zh_daily_em?symbol=csi931151&start_date=20260101&end_date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_code_id_map_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_zh_hist_em?symbol=000859&period=daily&start_date=20260101&end_date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_zh_hist_min_em?symbol=399006&period=1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 港股、美股与全球指数
+GET {{baseUrl}}/ak/index/index_hk_spot_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hk_daily_sina?symbol=CES100
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hk_spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hk_daily_em?symbol=HSTECF2L
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_us_daily_sina?symbol=.INX
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_us_sp500_min?year=2026
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_us_sox_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_global_spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_global_hist_em?symbol=美元指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_global_name_table
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_global_hist_sina?symbol=OMX
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中证、国证、成分与权重
+GET {{baseUrl}}/ak/index/index_all_csindex
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hist_csindex?symbol=000928&start_date=20260101&end_date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_value_csindex?symbol=H30374
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_all_cni
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hist_cni?symbol=399001&start_date=20260101&end_date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_detail_cni?symbol=399001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_detail_hist_cni?symbol=399001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_stock_cons_sina?symbol=000300
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_stock_info
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_stock_cons?symbol=399639
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_stock_cons_csindex?symbol=000300
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_stock_cons_weight_csindex?symbol=000300
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 申万指数
+GET {{baseUrl}}/ak/index/index_first_info_sw
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_second_info_sw
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_third_info_sw
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_third_cons_sw?symbol=801120.SI
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hist_sw?symbol=801030&period=day
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_min_sw?symbol=801001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_component_sw?symbol=801001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_spot_sw?symbol=二级行业
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_analysis_daily_sw?symbol=市场表征&start_date=20261230&end_date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_analysis_week_month_sw?symbol=month
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_analysis_weekly_sw?symbol=市场表征&date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_analysis_monthly_sw?symbol=市场表征&date=20261230
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_spot_fund_sw?symbol=基础一级
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_hist_fund_sw?symbol=807200&period=day
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 波动率指数（Qvix）
+GET {{baseUrl}}/ak/index/index_option_50etf_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_50etf_min_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_300etf_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_300etf_min_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_500etf_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_500etf_min_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_cyb_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_cyb_min_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_kcb_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_kcb_min_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_100etf_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_100etf_min_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_300index_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_1000index_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_option_50index_qvix
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 其他行业、物流、商品指数
+GET {{baseUrl}}/ak/index/index_price_cflp?symbol=周指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_volume_cflp?symbol=月指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_commodity_price_sina?symbol=波罗的海干散货指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_wci_drewry?symbol=composite
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_kq_fashion?symbol=时尚创意指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_sugar_msweet
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_inner_quota_sugar_msweet
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/ak/index/index_outer_quota_sugar_msweet
+Authorization: Bearer {{token}}
+Content-Type: application/json

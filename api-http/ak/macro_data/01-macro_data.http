@@ -1,5 +1,6 @@
 @baseUrl = http://0.0.0.0:8080/api/v1
 @token = 12345678
+@date = 20250101
 
 ### ============================================================
 ### 宏观经济接口
@@ -645,5 +646,663 @@ Content-Type: application/json
 
 ### 万得宏观数据
 GET {{baseUrl}}/ak/macro/info_ws
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### AkShare macro 包 - 东方财富数据集
+### function 值需使用 docs 中列出的完整 macro_* 函数名
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_bank_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_cpi_qoq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_ppi_qoq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_retail_sales_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_australia_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_bank_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_core_cpi_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_core_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_cpi_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_gdp_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_house_starts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_retail_sales_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_canada_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_agricultural_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_agricultural_product
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_bank_financing
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_bdti_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_bsi_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_cgpi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_commodity_price_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_construction_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_construction_price_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_consumer_confidence
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_consumer_goods_retail
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_cpi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_customs_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_deposit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_energy_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_enterprise_boom_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_fdi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_fiscal_revenue
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_fixed_asset_investment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_fx_gold_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_fx_loan
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_gdp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_industrial_value_added
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_insurance_income
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_lpi_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_mobile_number
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_money_supply_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_national_tax_receipts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_new_financial_credit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_new_house_price
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_ppi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_real_estate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_reserve_requirement_ratio
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_stock_market_cap
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_vegetable_basket
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_yw_electronic_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_pending_home_sales_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_halifax_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_halifax_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_bank_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_core_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_core_cpi_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_cpi_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_retail_sales_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_retail_sales_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_rightmove_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_rightmove_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_gdp_qoq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_gdp_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_uk_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_cpi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_gdp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_gdp_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_building_volume
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_building_amount
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_trade_balance_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_hk_ppi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_japan_bank_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_japan_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_japan_core_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_japan_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_japan_leading_indicator
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_swiss_svme
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_swiss_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_swiss_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_swiss_gdp_qoq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_swiss_gdp_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_swiss_bank_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_ifo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_cpi_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_trade_adjusted
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_gdp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_retail_sales_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_retail_sales_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_germany_zew
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_ism_pmi_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_ism_services_pmi_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_non_farm_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_trade_balance_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_unemployment_rate_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_ppi_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_core_ppi_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_core_ppi_yoy_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_retail_sales_ex_auto_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_retail_sales_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_cpi_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_core_cpi_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_core_cpi_yoy_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_housing_starts_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_michigan_consumer_sentiment_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_existing_home_sales_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_durable_goods_orders_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_cb_consumer_confidence_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_gdp_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_fed_funds_target_upper_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_fed_funds_target_lower_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_euro_core_hicp_mom_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_euro_ecb_rate_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_euro_trade_balance_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_euro_gdp_yoy_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_ai_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_awpr_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_bei_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_cci_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_ci_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_li_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_neaw_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_neei_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_nei_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_pmi_composite_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_pmi_manufacturing_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_pmi_services_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_qli_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_ti_cx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_calendar_baidu?date={{date}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_calendar_ws?date={{date}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_freight_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_leverage_nifd
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_social_financing
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_usa_crude_production
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_nbs_nation?kind=月度数据&path=A0101
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_nbs_region?kind=分省月度数据&path=A0101&region=北京市
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_urban_unemployment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_central_bank_balance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_fx_gold_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_insurance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_international_tourism_fx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_money_supply_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_passenger_load_factor
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_postal_telecommunicational
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_retail_price_index
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_rmb_deposit_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_rmb_loan_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_society_electricity
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_society_traffic_volume
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_china_stock_financing_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_shipping_bci
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_shipping_bcti
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_shipping_bdi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/macro/akshare/macro_shipping_bpi
 Authorization: Bearer {{token}}
 Content-Type: application/json

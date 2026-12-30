@@ -311,3 +311,181 @@ Content-Type: application/json
 GET {{baseUrl}}/ak/fund/scale_close_sina
 Authorization: Bearer {{token}}
 Content-Type: application/json
+
+### ============================================================
+### ETF、LOF、场内基金及 REITs 补充接口
+### ============================================================
+
+### 新浪 ETF 分红
+GET {{baseUrl}}/ak/fund/etf_dividend_sina?symbol=sh510050
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪 ETF 历史行情
+GET {{baseUrl}}/ak/fund/etf_hist_sina?symbol=sh510050
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富 ETF 分钟行情
+GET {{baseUrl}}/ak/fund/etf_hist_min_em?symbol=159707&start_date=2026-06-01%2009:32:00&end_date=2026-06-30%2015:00:00&period=5&adjust=
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富 LOF 分钟行情
+GET {{baseUrl}}/ak/fund/lof_hist_min_em?symbol=166009&start_date=2026-06-01%2009:32:00&end_date=2026-06-30%2015:00:00&period=5&adjust=
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ETF 申购赎回清单
+GET {{baseUrl}}/ak/fund/etf_pcf?symbol=510300
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ETF 成分证券及持仓估值
+GET {{baseUrl}}/ak/fund/etf_holdings_tx?symbol=510300
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 同花顺 ETF 实时行情
+GET {{baseUrl}}/ak/fund/etf_spot_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 场内基金净值列表及历史净值
+GET {{baseUrl}}/ak/fund/exchange_nav_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/exchange_nav_hist_em?fund=511280&start_date=20260101&end_date=20261231
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 理财型、分级及香港基金历史净值
+GET {{baseUrl}}/ak/fund/financial_nav_hist_em?symbol=000134
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/graded_nav_hist_em?symbol=150232
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/hk_fund_hist_em?symbol=1002200683&indicator=历史净值明细
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 开放式及货币基金净值/收益
+GET {{baseUrl}}/ak/fund/open_nav_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/open_fund_info_em?symbol=710001&indicator=单位净值走势&period=成立来
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/money_yield_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/money_yield_hist_em?symbol=000009
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### REITs 行情
+GET {{baseUrl}}/ak/fund/reits_spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/reits_hist_em?symbol=508097
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/reits_hist_min_em?symbol=508097
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### 基金业协会、QDII 及补充规模接口
+### ============================================================
+
+### 基金业协会管理人、会员、人员及产品公示
+GET {{baseUrl}}/ak/fund/person_fund_org_list_amac?symbol=公募基金管理公司
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/person_bond_org_list_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/member_sub_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/manager_classify_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/manager_cancelled_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/private_fund_info_amac?start_page=1&end_page=5
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/private_sub_fund_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/account_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/abs_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/aoin_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/securities_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/futures_info_amac
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 集思录 QDII 行情；可在请求头中附加登录后的 Cookie
+GET {{baseUrl}}/ak/fund/qdii_e_index_jsl
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/qdii_e_commodity_jsl
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/qdii_a_index_jsl
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 雪球基金费率、贵金属 ETF 持仓及规模
+GET {{baseUrl}}/ak/fund/individual_detail_info_xq?symbol=000001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/gold_etf_holding_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/silver_etf_holding_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/scale_daily_szse?start_date=20260601&end_date=20260630&symbol=ETF
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/fund/scale_structured_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json

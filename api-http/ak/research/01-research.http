@@ -1,0 +1,42 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### EPU 指数
+GET {{baseUrl}}/ak/research/research_epu_index?symbol=China
+Authorization: Bearer {{token}}
+
+### Fama-French 研究因子和组合
+GET {{baseUrl}}/ak/research/research_ff_crr
+Authorization: Bearer {{token}}
+
+### FRED-MD 指定 vintage
+GET {{baseUrl}}/ak/research/research_fred_md?date=2023-03
+Authorization: Bearer {{token}}
+
+### FRED-QD 指定 vintage
+GET {{baseUrl}}/ak/research/research_fred_qd?date=2023-03
+Authorization: Bearer {{token}}
+
+### 股票分钟 OHLC
+GET {{baseUrl}}/ak/research/research_rv_input_stock_em?symbol=000001&start_date=2024-01-02%2009:30:00&end_date=2024-01-03%2015:00:00&period=5&adjust=
+Authorization: Bearer {{token}}
+
+### 期货分钟 OHLC
+GET {{baseUrl}}/ak/research/research_rv_input_futures_sina?symbol=IF2008&period=5
+Authorization: Bearer {{token}}
+
+### Chicago Booth Risk Lab RV
+GET {{baseUrl}}/ak/research/research_rv_rlab?symbol=39693
+Authorization: Bearer {{token}}
+
+### 逐日 Yang-Zhang RV
+POST {{baseUrl}}/ak/research/research_yz_rv
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[
+  { "date": "2024-01-02 09:30:00", "open": 10.0, "high": 10.5, "low": 9.8, "close": 10.2 },
+  { "date": "2024-01-02 09:35:00", "open": 10.2, "high": 10.8, "low": 10.1, "close": 10.6 },
+  { "date": "2024-01-03 09:30:00", "open": 10.5, "high": 10.9, "low": 10.2, "close": 10.4 },
+  { "date": "2024-01-03 09:35:00", "open": 10.4, "high": 10.7, "low": 10.1, "close": 10.3 }
+]

@@ -4,6 +4,27 @@ use crate::modules::ak::energy::service as energy;
 use crate::shared::dto::ApiResponse;
 use actix_web::{web, HttpResponse, Result};
 
+/// 获取湖北碳排放权交易每日概况
+///
+/// GET /api/v1/ak/energy/carbon_hb
+#[cfg_attr(
+    feature = "swagger",
+    utoipa::path(
+        get,
+        path = "/ak/energy/carbon_hb",
+        tag = "energy",
+        responses(
+            (status = 200, description = "成功获取湖北碳交易每日概况", body = ApiResponse<Vec<crate::modules::ak::energy::dto::EnergyCarbonHbItem>>)
+        )
+    )
+)]
+pub async fn get_energy_carbon_hb() -> Result<HttpResponse> {
+    match energy::energy_carbon_hb().await {
+        Ok(data) => Ok(HttpResponse::Ok().json(ApiResponse::success(data))),
+        Err(err) => Ok(HttpResponse::InternalServerError().json(ApiResponse::<()>::error(err))),
+    }
+}
+
 /// 获取汽柴油历史调价信息
 ///
 /// GET /api/v1/ak/energy/oil_hist
@@ -146,6 +167,7 @@ pub fn config(cfg: &mut web::ServiceConfig) {
                 "/carbon_domestic",
                 web::get().to(get_energy_carbon_domestic),
             )
+            .route("/carbon_hb", web::get().to(get_energy_carbon_hb))
             .route("/carbon_bj", web::get().to(get_energy_carbon_bj))
             .route("/carbon_sz", web::get().to(get_energy_carbon_sz))
             .route("/carbon_eu", web::get().to(get_energy_carbon_eu)),

@@ -3,6 +3,10 @@
 提供九期网商品期权手续费及合约行情查询能力，数据来源为九期网：
 <https://www.9qihuo.com/qiquanshouxufei>
 
+Rust 服务通过 `GET /api/v1/ak/option/option_fee_symbol_9qihuo` 查询品种列表，
+并通过 `GET /api/v1/ak/option/option_fee_9qihuo?symbol=工业硅期权` 查询手续费。
+完整期权接口目录见[期权数据接口](01-option.md)。
+
 ## 函数
 
 ### 查询品种列表

@@ -5,8 +5,9 @@
 use super::dto::{EpuIndexQuery, FredQuery, OmanRvQuery, OmanRvShortQuery, RlabRvQuery};
 use super::service as ak;
 use super::{
-    alternative, bank, bond, cal, crypto, currency, energy, forex, fortune, fund, futures,
-    futures_settle, interest_rate, macro_cnbs, macro_data, migration, stock,
+    alternative, bank, bond, cal, calendar, crypto, currency, energy, forex, fortune, fund,
+    futures, futures_settle, fx, index, interest_rate, macro_cnbs, macro_data, migration, option,
+    research, spot, stock,
 };
 use crate::shared::dto::ApiResponse;
 use actix_web::{web, HttpResponse, Result};
@@ -205,16 +206,22 @@ pub fn config(cfg: &mut web::ServiceConfig) {
             .configure(bond::api::config)
             .configure(currency::api::config)
             .configure(cal::api::config)
+            .configure(calendar::api::config)
             .configure(interest_rate::api::config)
             .configure(crypto::api::config)
             .configure(energy::api::config)
             .configure(forex::api::config)
+            .configure(fx::api::config)
+            .configure(index::api::config)
             .configure(fortune::api::config)
             .configure(fund::api::config)
             .configure(futures_settle::api::config)
             .configure(macro_cnbs::api::config)
             .configure(migration::api::config)
             .configure(macro_data::api::config)
+            .configure(option::api::config)
+            .configure(research::api::config)
+            .configure(spot::api::config)
             .configure(alternative::api::config),
     );
 }

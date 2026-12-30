@@ -12,6 +12,26 @@ pub struct InterbankRateQuery {
     pub symbol: Option<String>,
     /// 期限指标：例如 "隔夜", "1周", "1月", "1年"（默认 "隔夜"）
     pub indicator: Option<String>,
+    /// 起始日期，部分中国外汇交易中心历史接口使用，格式 YYYYMMDD
+    pub start_date: Option<String>,
+    /// 结束日期，部分中国外汇交易中心历史接口使用，格式 YYYYMMDD
+    pub end_date: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[cfg_attr(feature = "swagger", derive(utoipa::IntoParams, utoipa::ToSchema))]
+pub struct InterestRateDateQuery {
+    /// 起始日期，格式 YYYYMMDD
+    pub start_date: Option<String>,
+    /// 结束日期，格式 YYYYMMDD
+    pub end_date: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[cfg_attr(feature = "swagger", derive(utoipa::IntoParams, utoipa::ToSchema))]
+pub struct InterestRateSymbolQuery {
+    /// 数据类型/品种名称
+    pub symbol: Option<String>,
 }
 
 /// 拆借利率数据记录条目

@@ -349,3 +349,195 @@ Content-Type: application/json
 GET {{baseUrl}}/ak/futures/warehouse/gfex?date=20240102
 Authorization: Bearer {{token}}
 Content-Type: application/json
+
+### ============================================================
+### AkShare 补充接口：库存、行情与生猪数据
+### ============================================================
+
+GET {{baseUrl}}/ak/futures/comex_inventory?symbol=黄金
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/inventory_em?symbol=A
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/news_shmet?symbol=全部
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/index_ccidx?symbol=中证商品期货指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/rule_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/spot_stock?symbol=能源
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/global_realtime_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/global_hist_em?symbol=HG00Y
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/hist_table_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/hist_em?symbol=热卷主连&period=daily&start_date=20261101&end_date=20261130
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settlement_price_sgx?date=20261107
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/spot_sys?symbol=铜&indicator=市场价格
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/hog_core?symbol=外三元
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/hog_cost?symbol=玉米
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/hog_supply?symbol=猪肉批发价
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/hog_spot_price
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### AkShare 补充接口：持仓报告、手续费与合约信息
+### ============================================================
+
+GET {{baseUrl}}/ak/futures/cftc_currency_noncommercial_holding_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/cftc_commodity_noncommercial_holding_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/cftc_currency_commercial_holding_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/cftc_commodity_commercial_holding_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/cme_metal_volume_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/fee_js?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/rule_change_cec?symbol=RB
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_detail_em?symbol=v2701F
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_info_cffex?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_info_czce?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_info_dce
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_info_gfex
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_info_ine?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/contract_info_shfe?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/foreign_commodity_subscribe_exchange_symbol
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/foreign_realtime_sina?symbol=GC,SI
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### AkShare 补充接口：结算、期转现与持仓排名
+### ============================================================
+
+GET {{baseUrl}}/ak/futures/settle/cffex?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settle/czce?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settle/dce?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settle/gfex?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settle/ine?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settle/shfe?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/settle?date=20261229&market=CFFEX
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/to_spot/shfe?date=202612
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/to_spot/dce?date=202612
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/to_spot/czce?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/position_rank/dce?date=20261229&vars=CU,AL
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/position_rank/dce_other?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+GET {{baseUrl}}/ak/futures/position_rank/gfex?date=20261229&vars=SI,LC
+Authorization: Bearer {{token}}
+Content-Type: application/json

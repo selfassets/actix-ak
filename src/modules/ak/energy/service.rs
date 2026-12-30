@@ -1,6 +1,56 @@
 //! 能源 (Energy) 相关数据服务
 
+use crate::modules::ak::energy::dto::EnergyCarbonHbItem;
+use chrono::NaiveDate;
 use serde_json::Value;
+
+fn parse_optional_number(value: Option<&Value>) -> Option<f64> {
+    value.and_then(|value| {
+        value
+            .as_f64()
+            .or_else(|| value.as_str().and_then(|text| text.parse().ok()))
+            .filter(|number: &f64| number.is_finite())
+    })
+}
+
+fn parse_carbon_hb_script(script: &str) -> Result<Vec<EnergyCarbonHbItem>, String> {
+    let marker = "cjj = '";
+    let start = script
+        .find(marker)
+        .map(|index| index + marker.len())
+        .ok_or_else(|| "湖北碳交易页面未找到每日概况数据".to_string())?;
+    let data = &script[start..];
+    let end = data
+        .find("';")
+        .ok_or_else(|| "湖北碳交易页面每日概况数据格式异常".to_string())?;
+    let rows: Vec<Value> = serde_json::from_str(&data[..end])
+        .map_err(|error| format!("解析湖北碳交易每日概况失败: {}", error))?;
+
+    rows.iter()
+        .enumerate()
+        .map(|(index, row)| {
+            let fields = row
+                .as_object()
+                .ok_or_else(|| format!("湖北碳交易数据第 {} 行格式异常", index + 1))?;
+            let date = fields
+                .get("riqi")
+                .and_then(Value::as_str)
+                .and_then(|date| {
+                    NaiveDate::parse_from_str(date, "%Y-%m-%d")
+                        .or_else(|_| NaiveDate::parse_from_str(date, "%Y/%m/%d"))
+                        .ok()
+                })
+                .map(|date| date.format("%Y-%m-%d").to_string());
+            Ok(EnergyCarbonHbItem {
+                date,
+                deal_price: parse_optional_number(fields.get("cjj")),
+                volume: parse_optional_number(fields.get("cjl")),
+                latest: parse_optional_number(fields.get("zx")),
+                change: parse_optional_number(fields.get("zd")),
+            })
+        })
+        .collect()
+}
 
 /// 全国汽柴油历史调价信息
 pub async fn energy_oil_hist() -> Result<Vec<Value>, String> {
@@ -105,6 +155,37 @@ pub async fn energy_carbon_domestic(symbol: &str) -> Result<Vec<Value>, String> 
     } else {
         Err(format!("找不到交易地点 {}", symbol))
     }
+}
+
+/// 湖北碳排放权交易中心-配额每日概况
+pub async fn energy_carbon_hb() -> Result<Vec<EnergyCarbonHbItem>, String> {
+    let client = reqwest::Client::builder()
+        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+        .build()
+        .map_err(|error| format!("构建 HTTP 客户端失败: {}", error))?;
+    let response = client
+        .get("https://www.hbets.cn/")
+        .header("Referer", "https://www.hbets.cn/")
+        .send()
+        .await
+        .map_err(|error| format!("请求湖北碳交易中心失败: {}", error))?;
+    if !response.status().is_success() {
+        return Err(format!("湖北碳交易中心响应状态码: {}", response.status()));
+    }
+    let html = response
+        .text()
+        .await
+        .map_err(|error| format!("读取湖北碳交易页面失败: {}", error))?;
+
+    let document = scraper::Html::parse_document(&html);
+    let selector = scraper::Selector::parse("div.threeLeft script")
+        .map_err(|error| format!("解析湖北碳交易脚本选择器失败: {}", error))?;
+    let script = document
+        .select(&selector)
+        .map(|element| element.text().collect::<String>())
+        .find(|script| script.contains("cjj = '"))
+        .ok_or_else(|| "湖北碳交易页面未找到每日概况脚本".to_string())?;
+    parse_carbon_hb_script(&script)
 }
 
 /// 4. 北京市碳排放交易公开交易行情
@@ -244,4 +325,25 @@ pub async fn energy_carbon_eu() -> Result<Vec<Value>, String> {
     }
 
     Ok(result)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_hubei_carbon_data_and_coerces_numeric_strings() {
+        let script = r#"var cjj = '[{"riqi":"2024-06-25","cjj":"21.50","cjl":"1200","zx":"21.50","zd":"0.25"}]';"#;
+        let rows = parse_carbon_hb_script(script).unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].date.as_deref(), Some("2024-06-25"));
+        assert_eq!(rows[0].deal_price, Some(21.5));
+        assert_eq!(rows[0].volume, Some(1200.0));
+        assert_eq!(rows[0].change, Some(0.25));
+    }
+
+    #[test]
+    fn rejects_missing_hubei_carbon_script_data() {
+        assert!(parse_carbon_hb_script("window.data = [];").is_err());
+    }
 }

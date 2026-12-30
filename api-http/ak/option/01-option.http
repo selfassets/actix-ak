@@ -1,0 +1,190 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### 东方财富行情、分析与龙虎榜
+GET {{baseUrl}}/ak/option/option_realtime_em
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_current_cffex_em
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_min_em?symbol=MO2404-P-4450
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_lhb_em?symbol=510050&indicator=期权交易情况-认沽交易量&date=20220121
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_premium_analysis_em
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_risk_analysis_em
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_value_analysis_em
+Authorization: Bearer {{token}}
+
+### 新浪中金所期权
+GET {{baseUrl}}/ak/option/option_cffex_sz50_list_sina
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_hs300_list_sina
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_zz1000_list_sina
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_sz50_realtime_sina?symbol=ho2303
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_hs300_realtime_sina?symbol=io2204
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_zz1000_realtime_sina?symbol=mo2208
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_sz50_daily_sina?symbol=ho2303P2350
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_hs300_daily_sina?symbol=io2202P4350
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_cffex_zz1000_daily_sina?symbol=mo2208P6200
+Authorization: Bearer {{token}}
+
+### 新浪上交所期权
+GET {{baseUrl}}/ak/option/option_sse_list_sina?symbol=50ETF&exchange=null
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_expire_day_sina?trade_date=202610&symbol=50ETF&exchange=null
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_codes_sina?symbol=看涨期权&trade_date=202610&underlying=510050
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_realtime_sina?symbol=10003720
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_underlying_realtime_sina?symbol=sh510300
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_greeks_sina?symbol=10003045
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_min_sina?symbol=10003720
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_sse_daily_sina?symbol=10003889
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_finance_min_sina?symbol=10002530
+Authorization: Bearer {{token}}
+
+### 新浪商品期权
+GET {{baseUrl}}/ak/option/option_commodity_contract_sina?symbol=玉米期权
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_commodity_contract_table_sina?symbol=黄金期权&contract=au2204
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_commodity_hist_sina?symbol=au2012C392
+Authorization: Bearer {{token}}
+
+### 交易所合约、日度行情与统计
+GET {{baseUrl}}/ak/option/option_contract_info_ctp
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_current_day_sse
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_current_day_szse
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_finance_underlying_sse?symbol=华夏科创50ETF期权
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_finance_board?symbol=嘉实沪深300ETF期权&end_month=2306
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_hist_dce?symbol=聚丙烯期权&date=20251016
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_hist_czce?symbol=白糖期权&date=20261113
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_hist_shfe?symbol=铝期权&date=20250418
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_vol_shfe?symbol=铝期权&date=20250418
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_hist_gfex?symbol=工业硅&date=20230724
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_vol_gfex?symbol=碳酸锂&date=20230724
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_hist_yearly_czce?symbol=SR&year=2025
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_daily_stats_sse?date=20240626
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_daily_stats_szse?date=20240626
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_risk_indicator_sse?date=20240626
+Authorization: Bearer {{token}}
+
+### 手续费与保证金
+GET {{baseUrl}}/ak/option/option_fee_symbol_9qihuo
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_fee_9qihuo?symbol=工业硅期权
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_margin_symbol
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/ak/option/option_margin?symbol=原油期权
+Authorization: Bearer {{token}}

@@ -350,7 +350,7 @@ async fn fetch_and_parse_fred_csv(url: &str) -> Result<Vec<FredItem>, String> {
 }
 
 /// 解析 FRED CSV 内容
-fn parse_fred_csv(csv_content: &str) -> Result<Vec<FredItem>, String> {
+pub(crate) fn parse_fred_csv(csv_content: &str) -> Result<Vec<FredItem>, String> {
     let mut reader = csv::ReaderBuilder::new()
         .flexible(true)
         .has_headers(true)
