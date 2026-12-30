@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>加密货币接口 - Actix-AK API Documentation</title>
+        <title>Alternative 数据源 - Actix-AK API Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -12,34 +12,34 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="../favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
-        <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-e96d0476.css">
-        <link rel="stylesheet" href="../css/chrome-d279d366.css">
-        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
-        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
-        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-f2fea76f.css">
+        <link rel="stylesheet" href="../../theme/custom-f2fea76f.css">
 
 
         <!-- Provide site root and default themes to javascript -->
         <script>
-            const path_to_root = "../";
+            const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-689a1923.js";
+            window.path_to_searchindex_js = "../../searchindex-a2da3778.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-1cb046e9.js"></script>
+        <script src="../../toc-585ccb14.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -106,7 +106,7 @@
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
-                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
             </noscript>
             <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -141,7 +141,7 @@
                     <h1 class="menu-title">Actix-AK API Documentation</h1>
 
                     <div class="right-buttons">
-                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
                             <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
                         <a href="https://github.com/dwx/actix-ak" title="Git repository" aria-label="Git repository">
@@ -178,45 +178,146 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="加密货币行情与持仓接口"><a class="header" href="#加密货币行情与持仓接口">加密货币行情与持仓接口</a></h1>
-<p>提供芝加哥商业交易所 (CME) 比特币成交量及全球机构/上市公司持仓报告。</p>
+                        <h1 id="alternative-数据源接口"><a class="header" href="#alternative-数据源接口">Alternative 数据源接口</a></h1>
+<p>提供 AkShare <code>alternative</code> 数据源中的空气质量、人口迁徙、监管处罚、汽车、财富、票房及其他专题数据。</p>
 <h2 id="基础路径"><a class="header" href="#基础路径">基础路径</a></h2>
-<p><code>/api/v1/ak/crypto</code></p>
-<hr>
-<h2 id="1-cme-比特币成交量及持仓报告"><a class="header" href="#1-cme-比特币成交量及持仓报告">1. CME 比特币成交量及持仓报告</a></h2>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/crypto/bitcoin_cme</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数"><a class="header" href="#请求参数">请求参数</a></h3>
+<p><code>/api/v1/ak/alternative</code></p>
+<p>所有接口均为 <code>GET</code> 请求并需要 Bearer Token，响应采用统一 JSON 包装。未另行说明时，表格数据以记录数组返回。</p>
+<h2 id="空气质量"><a class="header" href="#空气质量">空气质量</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>date</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"20230830"</code></td><td style="text-align: left">查询日期 YYYYMMDD</td></tr>
+<tr><td style="text-align: left"><code>/air_quality_hebei</code></td><td style="text-align: left">河北省全部地区的空气质量预报及监测点</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_city_table_zhenqi</code></td><td style="text-align: left">真气网空气质量历史查询城市表</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_quality_watch_point_zhenqi</code></td><td style="text-align: left">真气网城市监测点历史数据</td><td style="text-align: left"><code>city=杭州</code>；<code>start_date=20261112</code>；<code>end_date=20261113</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_quality_hist_zhenqi</code></td><td style="text-align: left">真气网城市历史空气质量</td><td style="text-align: left"><code>city=杭州</code>；<code>period=day</code>；<code>start_date=20260901</code>；<code>end_date=20261028</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_city_list_zhenqi</code></td><td style="text-align: left">真气网城市名称、拼音和省份列表</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_quality_point_zhenqi</code></td><td style="text-align: left">真气网全国监测点实时空气质量</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_quality_realtime_zhenqi</code></td><td style="text-align: left">真气网全国城市实时空气质量</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_quality_forecast_zhenqi</code></td><td style="text-align: left">真气网全国城市空气质量预报</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_air_quality_rank_zhenqi</code></td><td style="text-align: left">真气网城市 AQI 排行</td><td style="text-align: left"><code>date=</code>（空字符串，取实时排名）；也支持 <code>YYYYMMDD</code>、<code>YYYYMM</code> 或 <code>YYYY</code></td></tr>
 </tbody>
 </table>
 </div>
-<hr>
-<h2 id="2-全球机构及上市公司比特币持仓报告"><a class="header" href="#2-全球机构及上市公司比特币持仓报告">2. 全球机构及上市公司比特币持仓报告</a></h2>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/crypto/bitcoin_hold_report</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
+<p>历史数据日期使用 <code>YYYYMMDD</code> 格式。真气网历史接口受上游可查询时间范围限制；监测点历史接口的数据量可能较大。</p>
+<h2 id="百度迁徙"><a class="header" href="#百度迁徙">百度迁徙</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/migration_area_baidu</code></td><td style="text-align: left">指定地区迁入/迁出详情</td><td style="text-align: left"><code>area=重庆市</code>；<code>indicator=move_in</code>；<code>date=</code>（空字符串时尝试最近 7 天）</td></tr>
+<tr><td style="text-align: left"><code>/migration_scale_baidu</code></td><td style="text-align: left">指定地区迁徙规模历史曲线</td><td style="text-align: left"><code>area=广州市</code>；<code>indicator=move_in</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>area</code> 可使用完整省份或城市名称；<code>indicator</code> 为 <code>move_in</code> 或 <code>move_out</code>。显式查询日期使用 <code>YYYYMMDD</code>。</p>
+<h2 id="国家金融监督管理总局nfra"><a class="header" href="#国家金融监督管理总局nfra">国家金融监督管理总局（NFRA）</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/bank_fjcf_total_num</code></td><td style="text-align: left">行政处罚数据总数</td><td style="text-align: left"><code>item=分局本级</code></td></tr>
+<tr><td style="text-align: left"><code>/bank_fjcf_total_page</code></td><td style="text-align: left">行政处罚数据总页数</td><td style="text-align: left"><code>item=分局本级</code>；<code>begin=1</code></td></tr>
+<tr><td style="text-align: left"><code>/bank_fjcf_page_url</code></td><td style="text-align: left">行政处罚分页列表</td><td style="text-align: left"><code>page=5</code>；<code>item=分局本级</code>；<code>begin=1</code></td></tr>
+<tr><td style="text-align: left"><code>/bank_penalty_nfra</code></td><td style="text-align: left">行政处罚公开表详情</td><td style="text-align: left"><code>page=5</code>；<code>item=分局本级</code>；<code>begin=1</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>item</code> 可选 <code>机关</code>、<code>本级</code>、<code>分局本级</code>。</p>
+<h2 id="汽车市场cpca"><a class="header" href="#汽车市场cpca">汽车市场（CPCA）</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/alternative_car_market_total_cpca</code></td><td style="text-align: left">汽车市场总量</td><td style="text-align: left"><code>symbol=狭义乘用车</code>；<code>indicator=产量</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_car_market_man_rank_cpca</code></td><td style="text-align: left">汽车厂商排名</td><td style="text-align: left"><code>symbol=狭义乘用车-累计</code>；<code>indicator=批发</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_car_market_cate_cpca</code></td><td style="text-align: left">汽车市场类别数据</td><td style="text-align: left"><code>symbol=轿车</code>；<code>indicator=批发</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_car_market_country_cpca</code></td><td style="text-align: left">汽车国别市场数据</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_car_market_segment_cpca</code></td><td style="text-align: left">汽车细分市场数据</td><td style="text-align: left"><code>symbol=轿车</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_car_market_fuel_cpca</code></td><td style="text-align: left">汽车燃料类型市场数据</td><td style="text-align: left"><code>symbol=整体市场</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="财富榜"><a class="header" href="#财富榜">财富榜</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/rank_forbes</code></td><td style="text-align: left">福布斯榜单</td><td style="text-align: left"><code>symbol=2021福布斯中国创投人100</code></td></tr>
+<tr><td style="text-align: left"><code>/billionaires_hist_bloomberg</code></td><td style="text-align: left">彭博亿万富豪指数历史数据</td><td style="text-align: left"><code>year=2025</code></td></tr>
+<tr><td style="text-align: left"><code>/rank_hurun</code></td><td style="text-align: left">胡润各类排行榜</td><td style="text-align: left"><code>indicator=胡润百富榜</code>；<code>year=2023</code></td></tr>
+<tr><td style="text-align: left"><code>/rank_fortune</code></td><td style="text-align: left">财富中文网历年世界 500 强</td><td style="text-align: left"><code>year=2025</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="电影票房艺恩"><a class="header" href="#电影票房艺恩">电影票房（艺恩）</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/alternative_movie_boxoffice_realtime_yien</code></td><td style="text-align: left">实时票房</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_movie_boxoffice_daily_yien</code></td><td style="text-align: left">每日票房</td><td style="text-align: left"><code>date</code> 省略或为空时取前一日</td></tr>
+<tr><td style="text-align: left"><code>/alternative_movie_boxoffice_monthly_yien</code></td><td style="text-align: left">月度票房</td><td style="text-align: left"><code>date=20240218</code>（取该日期所在月份）</td></tr>
+<tr><td style="text-align: left"><code>/alternative_movie_boxoffice_yearly_yien</code></td><td style="text-align: left">年度票房</td><td style="text-align: left"><code>date=20240218</code>（取该日期所在年份）</td></tr>
+<tr><td style="text-align: left"><code>/alternative_movie_boxoffice_yearly_first_week_yien</code></td><td style="text-align: left">年度首周票房</td><td style="text-align: left"><code>date=20261113</code>（取该日期所在年份）</td></tr>
+<tr><td style="text-align: left"><code>/alternative_movie_boxoffice_cinema_daily_yien</code></td><td style="text-align: left">影院每日票房</td><td style="text-align: left"><code>date</code> 省略或为空时取前一日</td></tr>
+</tbody>
+</table>
+</div>
+<p>日期参数使用 <code>YYYYMMDD</code>。年度接口从日期前四位提取年份。</p>
+<h2 id="其他专题"><a class="header" href="#其他专题">其他专题</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/alternative_weibo_stock_time_js</code></td><td style="text-align: left">微博舆情报告时间段选项</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_weibo_stock_report_js</code></td><td style="text-align: left">指定时间段的微博舆情报告</td><td style="text-align: left"><code>time_period=CNHOUR12</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_nlp_answer</code></td><td style="text-align: left">思知智能问答</td><td style="text-align: left"><code>question=人工智能</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_game_hot_rank_taptap</code></td><td style="text-align: left">TapTap 游戏榜单</td><td style="text-align: left"><code>symbol=热玩榜</code>；可选 <code>热门榜</code>、<code>新品榜</code>、<code>预约榜</code>、<code>热卖榜</code></td></tr>
+<tr><td style="text-align: left"><code>/sunrise_city_list</code></td><td style="text-align: left">支持日出日落查询的城市列表</td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/alternative_sunrise_daily_tad</code></td><td style="text-align: left">指定城市指定日期的日出日落</td><td style="text-align: left"><code>date=20240428</code>；<code>city=beijing</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_sunrise_monthly_tad</code></td><td style="text-align: left">指定月份每日的日出日落</td><td style="text-align: left"><code>date=20240428</code>；<code>city=beijing</code></td></tr>
+<tr><td style="text-align: left"><code>/alternative_news_cctv</code></td><td style="text-align: left">央视《新闻联播》文字稿</td><td style="text-align: left"><code>date=20240424</code>；支持 <code>YYYYMMDD</code> 或 <code>YYYY-MM-DD</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>央视文字稿日期早于 <code>20160203</code> 时会返回参数错误。日出日落城市名使用 timeanddate.com 支持的英文小写名称。</p>
+<h2 id="请求示例"><a class="header" href="#请求示例">请求示例</a></h2>
+<pre><code class="language-bash">curl "http://localhost:8080/api/v1/ak/alternative/air_quality_hebei" \
+  -H "Authorization: Bearer &lt;token&gt;"
+
+curl "http://localhost:8080/api/v1/ak/alternative/alternative_air_quality_hist_zhenqi?city=杭州&amp;period=day&amp;start_date=20260901&amp;end_date=20261028" \
+  -H "Authorization: Bearer &lt;token&gt;"
+
+curl "http://localhost:8080/api/v1/ak/alternative/alternative_car_market_total_cpca?symbol=狭义乘用车&amp;indicator=产量" \
+  -H "Authorization: Bearer &lt;token&gt;"
+</code></pre>
+<p>上游参数或数据错误会通过统一错误响应返回。开发模式下可在 <a href="http://localhost:8080/swagger-ui/">Swagger UI</a> 查看完整请求和响应定义。</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../ak/interest_rate.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../ak/01-index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../ak/macro.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../ak/bank/01-bank.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -226,11 +327,11 @@
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../ak/interest_rate.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../ak/01-index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../ak/macro.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../ak/bank/01-bank.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
@@ -250,13 +351,13 @@
         </script>
 
 
-        <script src="../elasticlunr-ef4e11c1.min.js"></script>
-        <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-09f2665d.js"></script>
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
-        <script src="../clipboard-1626706a.min.js"></script>
-        <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-609e4cb8.js"></script>
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

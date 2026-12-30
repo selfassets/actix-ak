@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>期货接口 - Actix-AK API Documentation</title>
+        <title>期货行情接口 - Actix-AK API Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -12,34 +12,34 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="favicon-8114d1fc.png">
-        <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-e96d0476.css">
-        <link rel="stylesheet" href="css/chrome-d279d366.css">
-        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
-        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
-        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/custom-f2fea76f.css">
+        <link rel="stylesheet" href="../../theme/custom-f2fea76f.css">
 
 
         <!-- Provide site root and default themes to javascript -->
         <script>
-            const path_to_root = "";
+            const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-689a1923.js";
+            window.path_to_searchindex_js = "../../searchindex-a2da3778.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-1cb046e9.js"></script>
+        <script src="../../toc-585ccb14.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -106,7 +106,7 @@
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
-                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
             </noscript>
             <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -141,7 +141,7 @@
                     <h1 class="menu-title">Actix-AK API Documentation</h1>
 
                     <div class="right-buttons">
-                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
                             <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
                         <a href="https://github.com/dwx/actix-ak" title="Git repository" aria-label="Git repository">
@@ -195,10 +195,10 @@
 </ul>
 <hr>
 <h2 id="交易所和品种"><a class="header" href="#交易所和品种">交易所和品种</a></h2>
-<h3 id="get-futuresexchanges"><a class="header" href="#get-futuresexchanges">GET /futures/exchanges</a></h3>
+<h3 id="get-akfuturesexchanges"><a class="header" href="#get-akfuturesexchanges">GET /ak/futures/exchanges</a></h3>
 <p>获取支持的交易所列表。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/exchanges" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/exchanges" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -219,7 +219,7 @@
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresrankshfe"><a class="header" href="#get-futuresrankshfe">GET /futures/rank/shfe</a></h3>
+<h3 id="get-akfuturesrankshfe"><a class="header" href="#get-akfuturesrankshfe">GET /ak/futures/rank/shfe</a></h3>
 <p>获取上期所持仓排名表（按合约分组）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -227,40 +227,40 @@
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/shfe?date=20240102&amp;vars=CU,AL" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/shfe?date=20240102&amp;vars=CU,AL" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresrankcffex"><a class="header" href="#get-futuresrankcffex">GET /futures/rank/cffex</a></h3>
+<h3 id="get-akfuturesrankcffex"><a class="header" href="#get-akfuturesrankcffex">GET /ak/futures/rank/cffex</a></h3>
 <p>获取中金所持仓排名表（按合约分组）。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/cffex?date=20240102&amp;vars=IF,IC" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/cffex?date=20240102&amp;vars=IF,IC" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresrankdce"><a class="header" href="#get-futuresrankdce">GET /futures/rank/dce</a></h3>
+<h3 id="get-akfuturesrankdce"><a class="header" href="#get-akfuturesrankdce">GET /ak/futures/rank/dce</a></h3>
 <p>获取大商所持仓排名表（按合约分组）。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/dce?date=20240102&amp;vars=M,Y" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/dce?date=20240102&amp;vars=M,Y" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresrankczce"><a class="header" href="#get-futuresrankczce">GET /futures/rank/czce</a></h3>
+<h3 id="get-akfuturesrankczce"><a class="header" href="#get-akfuturesrankczce">GET /ak/futures/rank/czce</a></h3>
 <p>获取郑商所持仓排名表（按合约分组）。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/czce?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/czce?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresrankgfex"><a class="header" href="#get-futuresrankgfex">GET /futures/rank/gfex</a></h3>
+<h3 id="get-akfuturesrankgfex"><a class="header" href="#get-akfuturesrankgfex">GET /ak/futures/rank/gfex</a></h3>
 <p>获取广期所持仓排名表（按合约分组）。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/gfex?date=20240102&amp;vars=SI,LC" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/gfex?date=20240102&amp;vars=SI,LC" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresranksum"><a class="header" href="#get-futuresranksum">GET /futures/rank/sum</a></h3>
+<h3 id="get-akfuturesranksum"><a class="header" href="#get-akfuturesranksum">GET /ak/futures/rank/sum</a></h3>
 <p>获取持仓排名汇总（单日）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>date</code>: 交易日期（YYYYMMDD）</li>
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/sum?date=20240102&amp;vars=CU,AL" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/sum?date=20240102&amp;vars=CU,AL" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresranksum_daily"><a class="header" href="#get-futuresranksum_daily">GET /futures/rank/sum_daily</a></h3>
+<h3 id="get-akfuturesranksum_daily"><a class="header" href="#get-akfuturesranksum_daily">GET /ak/futures/rank/sum_daily</a></h3>
 <p>获取持仓排名汇总（日期区间）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -268,13 +268,13 @@
 <li><code>end_date</code>: 结束日期（YYYYMMDD）</li>
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rank/sum_daily?start_date=20240102&amp;end_date=20240110&amp;vars=CU,AL" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rank/sum_daily?start_date=20240102&amp;end_date=20240110&amp;vars=CU,AL" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuressymbols"><a class="header" href="#get-futuressymbols">GET /futures/symbols</a></h3>
+<h3 id="get-akfuturessymbols"><a class="header" href="#get-akfuturessymbols">GET /ak/futures/symbols</a></h3>
 <p>获取所有品种映射表（从新浪 JS 动态解析）。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/symbols" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/symbols" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -295,14 +295,14 @@
   "error": null
 }
 </code></pre>
-<h3 exchange="" id="get-futuressymbols-1"><a class="header" href="#get-futuressymbols-1">GET /futures/symbols/</a></h3>
+<h3 exchange="" id="get-akfuturessymbols-1"><a class="header" href="#get-akfuturessymbols-1">GET /ak/futures/symbols/</a></h3>
 <p>获取指定交易所的品种列表。</p>
 <p><strong>路径参数</strong>：</p>
 <ul>
 <li><code>exchange</code>: 交易所代码（SHFE/DCE/CZCE/CFFEX）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/symbols/SHFE" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/symbols/SHFE" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -325,14 +325,14 @@
 </code></pre>
 <hr>
 <h2 id="实时行情"><a class="header" href="#实时行情">实时行情</a></h2>
-<h3 symbol="" id="get-futures"><a class="header" href="#get-futures">GET /futures/</a></h3>
+<h3 symbol="" id="get-akfutures"><a class="header" href="#get-akfutures">GET /ak/futures/</a></h3>
 <p>获取单个合约实时数据。</p>
 <p><strong>路径参数</strong>：</p>
 <ul>
 <li><code>symbol</code>: 合约代码（如 CU2602, RB2605, IF2603）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/CU2602" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/CU2602" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -356,11 +356,11 @@
   "error": null
 }
 </code></pre>
-<h3 id="post-futuresbatch"><a class="header" href="#post-futuresbatch">POST /futures/batch</a></h3>
+<h3 id="post-akfuturesbatch"><a class="header" href="#post-akfuturesbatch">POST /ak/futures/batch</a></h3>
 <p>批量获取期货实时数据。</p>
 <p><strong>请求体</strong>：合约代码数组</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X POST "{{baseUrl}}/futures/batch" \
+<pre><code class="language-bash">curl -X POST "{{baseUrl}}/ak/futures/batch" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["CU2602", "AL2602", "RB2605", "AU2602"]'
@@ -393,14 +393,14 @@
   "error": null
 }
 </code></pre>
-<h3 symbol="" id="get-futuresrealtime"><a class="header" href="#get-futuresrealtime">GET /futures/realtime/</a></h3>
+<h3 symbol="" id="get-akfuturesrealtime"><a class="header" href="#get-akfuturesrealtime">GET /ak/futures/realtime/</a></h3>
 <p>获取品种所有合约实时数据（按品种名称）。</p>
 <p><strong>路径参数</strong>：</p>
 <ul>
 <li><code>symbol</code>: 品种名称（如 沪铜、螺纹钢）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/realtime/沪铜" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/realtime/沪铜" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -429,7 +429,7 @@
   "error": null
 }
 </code></pre>
-<h3 id="get-futures-1"><a class="header" href="#get-futures-1">GET /futures</a></h3>
+<h3 id="get-akfutures-1"><a class="header" href="#get-akfutures-1">GET /ak/futures</a></h3>
 <p>获取期货列表（按交易所筛选）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -437,7 +437,7 @@
 <li><code>limit</code>: 返回数量限制（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures?exchange=SHFE&amp;limit=10" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures?exchange=SHFE&amp;limit=10" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -458,10 +458,10 @@
   "error": null
 }
 </code></pre>
-<h3 id="get-futuressymboldetail"><a class="header" href="#get-futuressymboldetail">GET /futures/{symbol}/detail</a></h3>
+<h3 id="get-akfuturessymboldetail"><a class="header" href="#get-akfuturessymboldetail">GET /ak/futures/{symbol}/detail</a></h3>
 <p>获取合约详情。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/CU2602/detail" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/CU2602/detail" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -485,14 +485,14 @@
 </code></pre>
 <hr>
 <h2 id="k-线数据"><a class="header" href="#k-线数据">K 线数据</a></h2>
-<h3 id="get-futuressymbolhistory"><a class="header" href="#get-futuressymbolhistory">GET /futures/{symbol}/history</a></h3>
+<h3 id="get-akfuturessymbolhistory"><a class="header" href="#get-akfuturessymbolhistory">GET /ak/futures/{symbol}/history</a></h3>
 <p>获取日 K 线历史数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>limit</code>: 返回数量限制（可选，默认 30）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/CU2602/history?limit=10" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/CU2602/history?limit=10" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -515,7 +515,7 @@
   "error": null
 }
 </code></pre>
-<h3 id="get-futuressymbolminute"><a class="header" href="#get-futuressymbolminute">GET /futures/{symbol}/minute</a></h3>
+<h3 id="get-akfuturessymbolminute"><a class="header" href="#get-akfuturessymbolminute">GET /ak/futures/{symbol}/minute</a></h3>
 <p>获取分钟 K 线数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -523,11 +523,11 @@
 </ul>
 <p><strong>请求示例</strong></p>
 <pre><code class="language-bash"># 5分钟K线
-curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=5" \
+curl -X GET "{{baseUrl}}/ak/futures/CU2602/minute?period=5" \
   -H "Authorization: Bearer {{token}}"
 
 # 60分钟K线
-curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
+curl -X GET "{{baseUrl}}/ak/futures/CU2602/minute?period=60" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -552,10 +552,10 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
 </code></pre>
 <hr>
 <h2 id="主力连续合约"><a class="header" href="#主力连续合约">主力连续合约</a></h2>
-<h3 id="get-futuresmaindisplay"><a class="header" href="#get-futuresmaindisplay">GET /futures/main/display</a></h3>
+<h3 id="get-akfuturesmaindisplay"><a class="header" href="#get-akfuturesmaindisplay">GET /ak/futures/main/display</a></h3>
 <p>获取主力连续合约一览表。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/main/display" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/main/display" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -576,10 +576,10 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
   "error": null
 }
 </code></pre>
-<h3 exchange="" id="get-futuresmain"><a class="header" href="#get-futuresmain">GET /futures/main/</a></h3>
+<h3 exchange="" id="get-akfuturesmain"><a class="header" href="#get-akfuturesmain">GET /ak/futures/main/</a></h3>
 <p>获取指定交易所的主力合约列表。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/main/SHFE" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/main/SHFE" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -589,7 +589,7 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresmainsymboldaily"><a class="header" href="#get-futuresmainsymboldaily">GET /futures/main/{symbol}/daily</a></h3>
+<h3 id="get-akfuturesmainsymboldaily"><a class="header" href="#get-akfuturesmainsymboldaily">GET /ak/futures/main/{symbol}/daily</a></h3>
 <p>获取主力连续日 K 线数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -597,7 +597,7 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
 <li><code>end_date</code>: 结束日期（YYYYMMDD）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/main/RB0/daily?start_date=20240101&amp;end_date=20240301" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/main/RB0/daily?start_date=20240101&amp;end_date=20240301" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -621,7 +621,7 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
 </code></pre>
 <hr>
 <h2 id="持仓排名"><a class="header" href="#持仓排名">持仓排名</a></h2>
-<h3 id="get-futureshold_pos"><a class="header" href="#get-futureshold_pos">GET /futures/hold_pos</a></h3>
+<h3 id="get-akfutureshold_pos"><a class="header" href="#get-akfutureshold_pos">GET /ak/futures/hold_pos</a></h3>
 <p>获取期货持仓排名数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -631,7 +631,7 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
 </ul>
 <p><strong>请求示例</strong></p>
 <pre><code class="language-bash"># 成交量排名
-curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&amp;date=20250107" \
+curl -X GET "{{baseUrl}}/ak/futures/hold_pos?pos_type=volume&amp;contract=RB2510&amp;date=20250107" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -656,7 +656,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 </code></pre>
 <hr>
 <h2 id="仓单日报"><a class="header" href="#仓单日报">仓单日报</a></h2>
-<h3 id="get-futureswarehouseczce"><a class="header" href="#get-futureswarehouseczce">GET /futures/warehouse/czce</a></h3>
+<h3 id="get-akfutureswarehouseczce"><a class="header" href="#get-akfutureswarehouseczce">GET /ak/futures/warehouse/czce</a></h3>
 <p>获取郑商所仓单日报。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -664,7 +664,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/czce?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/czce?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -686,7 +686,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futureswarehousedce"><a class="header" href="#get-futureswarehousedce">GET /futures/warehouse/dce</a></h3>
+<h3 id="get-akfutureswarehousedce"><a class="header" href="#get-akfutureswarehousedce">GET /ak/futures/warehouse/dce</a></h3>
 <p>获取大商所仓单日报。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -694,7 +694,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/dce?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/dce?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -714,7 +714,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futureswarehouseshfe"><a class="header" href="#get-futureswarehouseshfe">GET /futures/warehouse/shfe</a></h3>
+<h3 id="get-akfutureswarehouseshfe"><a class="header" href="#get-akfutureswarehouseshfe">GET /ak/futures/warehouse/shfe</a></h3>
 <p>获取上期所仓单日报。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -722,7 +722,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/shfe?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/shfe?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -747,7 +747,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futureswarehousegfex"><a class="header" href="#get-futureswarehousegfex">GET /futures/warehouse/gfex</a></h3>
+<h3 id="get-akfutureswarehousegfex"><a class="header" href="#get-akfutureswarehousegfex">GET /ak/futures/warehouse/gfex</a></h3>
 <p>获取广期所仓单日报。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -755,7 +755,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 <li><code>vars</code>: 品种代码列表，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/gfex?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/gfex?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -780,10 +780,12 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 </code></pre>
 <hr>
 <h2 id="交易费用和规则"><a class="header" href="#交易费用和规则">交易费用和规则</a></h2>
-<h3 id="get-futuresfees"><a class="header" href="#get-futuresfees">GET /futures/fees</a></h3>
+<p>期货手续费与商品期权手续费是独立接口；商品期权品种和费用查询请参阅
+<a href="../option/01-option-fees.html">商品期权手续费文档</a>。</p>
+<h3 id="get-akfuturesfees"><a class="header" href="#get-akfuturesfees">GET /ak/futures/fees</a></h3>
 <p>获取期货交易费用参照表。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/fees" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/fees" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -804,14 +806,14 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futurescomm_info"><a class="header" href="#get-futurescomm_info">GET /futures/comm_info</a></h3>
+<h3 id="get-akfuturescomm_info"><a class="header" href="#get-akfuturescomm_info">GET /ak/futures/comm_info</a></h3>
 <p>获取期货手续费信息（九期网）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>exchange</code>: 交易所名称（可选，如 上期所）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/comm_info?exchange=上期所" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/comm_info?exchange=上期所" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -835,14 +837,14 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresrule"><a class="header" href="#get-futuresrule">GET /futures/rule</a></h3>
+<h3 id="get-akfuturesrule"><a class="header" href="#get-akfuturesrule">GET /ak/futures/rule</a></h3>
 <p>获取期货交易规则。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>date</code>: 日期（YYYYMMDD，可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rule?date=20250328" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rule?date=20250328" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -867,10 +869,10 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 </code></pre>
 <hr>
 <h2 id="库存数据"><a class="header" href="#库存数据">库存数据</a></h2>
-<h3 id="get-futuresinventory99symbols"><a class="header" href="#get-futuresinventory99symbols">GET /futures/inventory99/symbols</a></h3>
+<h3 id="get-akfuturesinventory99symbols"><a class="header" href="#get-akfuturesinventory99symbols">GET /ak/futures/inventory99/symbols</a></h3>
 <p>获取 99 期货网品种映射表。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/inventory99/symbols" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/inventory99/symbols" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -891,14 +893,14 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresinventory99"><a class="header" href="#get-futuresinventory99">GET /futures/inventory99</a></h3>
+<h3 id="get-akfuturesinventory99"><a class="header" href="#get-akfuturesinventory99">GET /ak/futures/inventory99</a></h3>
 <p>获取 99 期货网库存数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>symbol</code>: 品种名称（如 豆一）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/inventory99?symbol=豆一" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/inventory99?symbol=豆一" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -921,7 +923,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 </code></pre>
 <hr>
 <h2 id="现货价格及基差"><a class="header" href="#现货价格及基差">现货价格及基差</a></h2>
-<h3 id="get-futuresspot_price"><a class="header" href="#get-futuresspot_price">GET /futures/spot_price</a></h3>
+<h3 id="get-akfuturesspot_price"><a class="header" href="#get-akfuturesspot_price">GET /ak/futures/spot_price</a></h3>
 <p>获取现货价格及基差数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -929,7 +931,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 <li><code>symbols</code>: 品种代码，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/spot_price?date=20240430&amp;symbols=RB,CU" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/spot_price?date=20240430&amp;symbols=RB,CU" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -951,14 +953,14 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresspot_price_previous"><a class="header" href="#get-futuresspot_price_previous">GET /futures/spot_price_previous</a></h3>
+<h3 id="get-akfuturesspot_price_previous"><a class="header" href="#get-akfuturesspot_price_previous">GET /ak/futures/spot_price_previous</a></h3>
 <p>获取现货价格历史数据（含 180 日统计）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>date</code>: 日期（YYYYMMDD）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/spot_price_previous?date=20240430" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/spot_price_previous?date=20240430" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -980,7 +982,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresspot_price_daily"><a class="header" href="#get-futuresspot_price_daily">GET /futures/spot_price_daily</a></h3>
+<h3 id="get-akfuturesspot_price_daily"><a class="header" href="#get-akfuturesspot_price_daily">GET /ak/futures/spot_price_daily</a></h3>
 <p>获取现货价格日线数据（日期范围）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -989,7 +991,7 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 <li><code>symbols</code>: 品种代码，逗号分隔（可选）</li>
 </ul>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/spot_price_daily?start_date=20240101&amp;end_date=20240105&amp;symbols=RB,CU" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/spot_price_daily?start_date=20240101&amp;end_date=20240105&amp;symbols=RB,CU" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -1008,10 +1010,10 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
 </code></pre>
 <hr>
 <h2 id="外盘期货"><a class="header" href="#外盘期货">外盘期货</a></h2>
-<h3 id="get-futuresforeignsymbols"><a class="header" href="#get-futuresforeignsymbols">GET /futures/foreign/symbols</a></h3>
+<h3 id="get-akfuturesforeignsymbols"><a class="header" href="#get-akfuturesforeignsymbols">GET /ak/futures/foreign/symbols</a></h3>
 <p>获取外盘期货品种列表。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/foreign/symbols" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/foreign/symbols" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -1030,12 +1032,12 @@ curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&am
   "error": null
 }
 </code></pre>
-<h3 id="post-futuresforeignrealtime"><a class="header" href="#post-futuresforeignrealtime">POST /futures/foreign/realtime</a></h3>
+<h3 id="post-akfuturesforeignrealtime"><a class="header" href="#post-akfuturesforeignrealtime">POST /ak/futures/foreign/realtime</a></h3>
 <p>获取外盘期货实时行情。</p>
 <p><strong>请求体</strong>：品种代码数组</p>
 <p><strong>请求示例</strong></p>
 <pre><code class="language-bash"># 贵金属
-curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
+curl -X POST "{{baseUrl}}/ak/futures/foreign/realtime" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["GC", "SI", "XAU", "XAG"]'
@@ -1057,10 +1059,10 @@ curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresforeignsymbolhistory"><a class="header" href="#get-futuresforeignsymbolhistory">GET /futures/foreign/{symbol}/history</a></h3>
+<h3 id="get-akfuturesforeignsymbolhistory"><a class="header" href="#get-akfuturesforeignsymbolhistory">GET /ak/futures/foreign/{symbol}/history</a></h3>
 <p>获取外盘期货历史数据（日 K 线）。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/foreign/GC/history" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/foreign/GC/history" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -1079,10 +1081,10 @@ curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
   "error": null
 }
 </code></pre>
-<h3 id="get-futuresforeignsymboldetail"><a class="header" href="#get-futuresforeignsymboldetail">GET /futures/foreign/{symbol}/detail</a></h3>
+<h3 id="get-akfuturesforeignsymboldetail"><a class="header" href="#get-akfuturesforeignsymboldetail">GET /ak/futures/foreign/{symbol}/detail</a></h3>
 <p>获取外盘期货合约详情。</p>
 <p><strong>请求示例</strong></p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/foreign/GC/detail" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/foreign/GC/detail" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <p><strong>响应示例</strong></p>
@@ -1104,7 +1106,7 @@ curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
 }
 </code></pre>
 <hr>
-<p><a href="index">返回首页</a></p>
+<p><a href="../../01-index.html">返回首页</a></p>
 <h1 id="期货接口-1"><a class="header" href="#期货接口-1">期货接口</a></h1>
 <p>提供国内期货和外盘期货的实时行情、历史数据、持仓排名等信息。</p>
 <h2 id="目录-1"><a class="header" href="#目录-1">目录</a></h2>
@@ -1122,118 +1124,118 @@ curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
 </ul>
 <hr>
 <h2 id="交易所和品种-1"><a class="header" href="#交易所和品种-1">交易所和品种</a></h2>
-<h3 id="get-futuresexchanges-1"><a class="header" href="#get-futuresexchanges-1">GET /futures/exchanges</a></h3>
+<h3 id="get-akfuturesexchanges-1"><a class="header" href="#get-akfuturesexchanges-1">GET /ak/futures/exchanges</a></h3>
 <p>获取支持的交易所列表。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/exchanges" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/exchanges" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuressymbols-2"><a class="header" href="#get-futuressymbols-2">GET /futures/symbols</a></h3>
+<h3 id="get-akfuturessymbols-2"><a class="header" href="#get-akfuturessymbols-2">GET /ak/futures/symbols</a></h3>
 <p>获取所有品种映射表（从新浪 JS 动态解析）。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/symbols" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/symbols" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 exchange="" id="get-futuressymbols-3"><a class="header" href="#get-futuressymbols-3">GET /futures/symbols/</a></h3>
+<h3 exchange="" id="get-akfuturessymbols-3"><a class="header" href="#get-akfuturessymbols-3">GET /ak/futures/symbols/</a></h3>
 <p>获取指定交易所的品种列表。</p>
 <p><strong>路径参数</strong>：</p>
 <ul>
 <li><code>exchange</code>: 交易所代码（SHFE/DCE/CZCE/CFFEX）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/symbols/SHFE" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/symbols/SHFE" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="实时行情-1"><a class="header" href="#实时行情-1">实时行情</a></h2>
-<h3 symbol="" id="get-futures-2"><a class="header" href="#get-futures-2">GET /futures/</a></h3>
+<h3 symbol="" id="get-akfutures-2"><a class="header" href="#get-akfutures-2">GET /ak/futures/</a></h3>
 <p>获取单个合约实时数据。</p>
 <p><strong>路径参数</strong>：</p>
 <ul>
 <li><code>symbol</code>: 合约代码（如 CU2602, RB2605, IF2603）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/CU2602" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/CU2602" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="post-futuresbatch-1"><a class="header" href="#post-futuresbatch-1">POST /futures/batch</a></h3>
+<h3 id="post-akfuturesbatch-1"><a class="header" href="#post-akfuturesbatch-1">POST /ak/futures/batch</a></h3>
 <p>批量获取期货实时数据。</p>
 <p><strong>请求体</strong>：合约代码数组</p>
-<pre><code class="language-bash">curl -X POST "{{baseUrl}}/futures/batch" \
+<pre><code class="language-bash">curl -X POST "{{baseUrl}}/ak/futures/batch" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["CU2602", "AL2602", "RB2605", "AU2602"]'
 </code></pre>
-<h3 symbol="" id="get-futuresrealtime-1"><a class="header" href="#get-futuresrealtime-1">GET /futures/realtime/</a></h3>
+<h3 symbol="" id="get-akfuturesrealtime-1"><a class="header" href="#get-akfuturesrealtime-1">GET /ak/futures/realtime/</a></h3>
 <p>获取品种所有合约实时数据（按品种名称）。</p>
 <p><strong>路径参数</strong>：</p>
 <ul>
 <li><code>symbol</code>: 品种名称（如 沪铜、螺纹钢）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/realtime/沪铜" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/realtime/沪铜" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futures-3"><a class="header" href="#get-futures-3">GET /futures</a></h3>
+<h3 id="get-akfutures-3"><a class="header" href="#get-akfutures-3">GET /ak/futures</a></h3>
 <p>获取期货列表（按交易所筛选）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>exchange</code>: 交易所代码（可选）</li>
 <li><code>limit</code>: 返回数量限制（可选）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures?exchange=SHFE&amp;limit=10" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures?exchange=SHFE&amp;limit=10" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuressymboldetail-1"><a class="header" href="#get-futuressymboldetail-1">GET /futures/{symbol}/detail</a></h3>
+<h3 id="get-akfuturessymboldetail-1"><a class="header" href="#get-akfuturessymboldetail-1">GET /ak/futures/{symbol}/detail</a></h3>
 <p>获取合约详情。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/CU2602/detail" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/CU2602/detail" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="k-线数据-1"><a class="header" href="#k-线数据-1">K 线数据</a></h2>
-<h3 id="get-futuressymbolhistory-1"><a class="header" href="#get-futuressymbolhistory-1">GET /futures/{symbol}/history</a></h3>
+<h3 id="get-akfuturessymbolhistory-1"><a class="header" href="#get-akfuturessymbolhistory-1">GET /ak/futures/{symbol}/history</a></h3>
 <p>获取日 K 线历史数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>limit</code>: 返回数量限制（可选，默认 30）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/CU2602/history?limit=10" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/CU2602/history?limit=10" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuressymbolminute-1"><a class="header" href="#get-futuressymbolminute-1">GET /futures/{symbol}/minute</a></h3>
+<h3 id="get-akfuturessymbolminute-1"><a class="header" href="#get-akfuturessymbolminute-1">GET /ak/futures/{symbol}/minute</a></h3>
 <p>获取分钟 K 线数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>period</code>: K 线周期（1/5/15/30/60，默认 5）</li>
 </ul>
 <pre><code class="language-bash"># 5分钟K线
-curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=5" \
+curl -X GET "{{baseUrl}}/ak/futures/CU2602/minute?period=5" \
   -H "Authorization: Bearer {{token}}"
 
 # 60分钟K线
-curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
+curl -X GET "{{baseUrl}}/ak/futures/CU2602/minute?period=60" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="主力连续合约-1"><a class="header" href="#主力连续合约-1">主力连续合约</a></h2>
-<h3 id="get-futuresmaindisplay-1"><a class="header" href="#get-futuresmaindisplay-1">GET /futures/main/display</a></h3>
+<h3 id="get-akfuturesmaindisplay-1"><a class="header" href="#get-akfuturesmaindisplay-1">GET /ak/futures/main/display</a></h3>
 <p>获取主力连续合约一览表。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/main/display" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/main/display" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 exchange="" id="get-futuresmain-1"><a class="header" href="#get-futuresmain-1">GET /futures/main/</a></h3>
+<h3 exchange="" id="get-akfuturesmain-1"><a class="header" href="#get-akfuturesmain-1">GET /ak/futures/main/</a></h3>
 <p>获取指定交易所的主力合约列表。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/main/SHFE" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/main/SHFE" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresmainsymboldaily-1"><a class="header" href="#get-futuresmainsymboldaily-1">GET /futures/main/{symbol}/daily</a></h3>
+<h3 id="get-akfuturesmainsymboldaily-1"><a class="header" href="#get-akfuturesmainsymboldaily-1">GET /ak/futures/main/{symbol}/daily</a></h3>
 <p>获取主力连续日 K 线数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>start_date</code>: 开始日期（YYYYMMDD）</li>
 <li><code>end_date</code>: 结束日期（YYYYMMDD）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/main/RB0/daily?start_date=20240101&amp;end_date=20240301" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/main/RB0/daily?start_date=20240101&amp;end_date=20240301" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="持仓排名-1"><a class="header" href="#持仓排名-1">持仓排名</a></h2>
-<h3 id="get-futureshold_pos-1"><a class="header" href="#get-futureshold_pos-1">GET /futures/hold_pos</a></h3>
+<h3 id="get-akfutureshold_pos-1"><a class="header" href="#get-akfutureshold_pos-1">GET /ak/futures/hold_pos</a></h3>
 <p>获取期货持仓排名数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -1242,107 +1244,107 @@ curl -X GET "{{baseUrl}}/futures/CU2602/minute?period=60" \
 <li><code>date</code>: 日期（YYYYMMDD）</li>
 </ul>
 <pre><code class="language-bash"># 成交量排名
-curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=volume&amp;contract=RB2510&amp;date=20250107" \
+curl -X GET "{{baseUrl}}/ak/futures/hold_pos?pos_type=volume&amp;contract=RB2510&amp;date=20250107" \
   -H "Authorization: Bearer {{token}}"
 
 # 多头持仓排名
-curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=long&amp;contract=RB2510&amp;date=20250107" \
+curl -X GET "{{baseUrl}}/ak/futures/hold_pos?pos_type=long&amp;contract=RB2510&amp;date=20250107" \
   -H "Authorization: Bearer {{token}}"
 
 # 空头持仓排名
-curl -X GET "{{baseUrl}}/futures/hold_pos?pos_type=short&amp;contract=RB2510&amp;date=20250107" \
+curl -X GET "{{baseUrl}}/ak/futures/hold_pos?pos_type=short&amp;contract=RB2510&amp;date=20250107" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="仓单日报-1"><a class="header" href="#仓单日报-1">仓单日报</a></h2>
-<h3 id="get-futureswarehouseczce-1"><a class="header" href="#get-futureswarehouseczce-1">GET /futures/warehouse/czce</a></h3>
+<h3 id="get-akfutureswarehouseczce-1"><a class="header" href="#get-akfutureswarehouseczce-1">GET /ak/futures/warehouse/czce</a></h3>
 <p>获取郑商所仓单日报。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/czce?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/czce?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futureswarehousedce-1"><a class="header" href="#get-futureswarehousedce-1">GET /futures/warehouse/dce</a></h3>
+<h3 id="get-akfutureswarehousedce-1"><a class="header" href="#get-akfutureswarehousedce-1">GET /ak/futures/warehouse/dce</a></h3>
 <p>获取大商所仓单日报。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/dce?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/dce?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futureswarehouseshfe-1"><a class="header" href="#get-futureswarehouseshfe-1">GET /futures/warehouse/shfe</a></h3>
+<h3 id="get-akfutureswarehouseshfe-1"><a class="header" href="#get-akfutureswarehouseshfe-1">GET /ak/futures/warehouse/shfe</a></h3>
 <p>获取上期所仓单日报。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/shfe?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/shfe?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futureswarehousegfex-1"><a class="header" href="#get-futureswarehousegfex-1">GET /futures/warehouse/gfex</a></h3>
+<h3 id="get-akfutureswarehousegfex-1"><a class="header" href="#get-akfutureswarehousegfex-1">GET /ak/futures/warehouse/gfex</a></h3>
 <p>获取广期所仓单日报。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/warehouse/gfex?date=20240102" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/warehouse/gfex?date=20240102" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="交易费用和规则-1"><a class="header" href="#交易费用和规则-1">交易费用和规则</a></h2>
-<h3 id="get-futuresfees-1"><a class="header" href="#get-futuresfees-1">GET /futures/fees</a></h3>
+<h3 id="get-akfuturesfees-1"><a class="header" href="#get-akfuturesfees-1">GET /ak/futures/fees</a></h3>
 <p>获取期货交易费用参照表。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/fees" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/fees" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futurescomm_info-1"><a class="header" href="#get-futurescomm_info-1">GET /futures/comm_info</a></h3>
+<h3 id="get-akfuturescomm_info-1"><a class="header" href="#get-akfuturescomm_info-1">GET /ak/futures/comm_info</a></h3>
 <p>获取期货手续费信息（九期网）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>exchange</code>: 交易所名称（可选，如 上期所）</li>
 </ul>
 <pre><code class="language-bash"># 所有交易所
-curl -X GET "{{baseUrl}}/futures/comm_info" \
+curl -X GET "{{baseUrl}}/ak/futures/comm_info" \
   -H "Authorization: Bearer {{token}}"
 
 # 指定交易所
-curl -X GET "{{baseUrl}}/futures/comm_info?exchange=上期所" \
+curl -X GET "{{baseUrl}}/ak/futures/comm_info?exchange=上期所" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresrule-1"><a class="header" href="#get-futuresrule-1">GET /futures/rule</a></h3>
+<h3 id="get-akfuturesrule-1"><a class="header" href="#get-akfuturesrule-1">GET /ak/futures/rule</a></h3>
 <p>获取期货交易规则。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>date</code>: 日期（YYYYMMDD，可选）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/rule?date=20250328" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/rule?date=20250328" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="库存数据-1"><a class="header" href="#库存数据-1">库存数据</a></h2>
-<h3 id="get-futuresinventory99symbols-1"><a class="header" href="#get-futuresinventory99symbols-1">GET /futures/inventory99/symbols</a></h3>
+<h3 id="get-akfuturesinventory99symbols-1"><a class="header" href="#get-akfuturesinventory99symbols-1">GET /ak/futures/inventory99/symbols</a></h3>
 <p>获取 99 期货网品种映射表。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/inventory99/symbols" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/inventory99/symbols" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresinventory99-1"><a class="header" href="#get-futuresinventory99-1">GET /futures/inventory99</a></h3>
+<h3 id="get-akfuturesinventory99-1"><a class="header" href="#get-akfuturesinventory99-1">GET /ak/futures/inventory99</a></h3>
 <p>获取 99 期货网库存数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>symbol</code>: 品种名称（如 豆一）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/inventory99?symbol=豆一" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/inventory99?symbol=豆一" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="现货价格及基差-1"><a class="header" href="#现货价格及基差-1">现货价格及基差</a></h2>
-<h3 id="get-futuresspot_price-1"><a class="header" href="#get-futuresspot_price-1">GET /futures/spot_price</a></h3>
+<h3 id="get-akfuturesspot_price-1"><a class="header" href="#get-akfuturesspot_price-1">GET /ak/futures/spot_price</a></h3>
 <p>获取现货价格及基差数据。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>date</code>: 日期（YYYYMMDD）</li>
 <li><code>symbols</code>: 品种代码，逗号分隔（可选）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/spot_price?date=20240430&amp;symbols=RB,CU" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/spot_price?date=20240430&amp;symbols=RB,CU" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresspot_price_previous-1"><a class="header" href="#get-futuresspot_price_previous-1">GET /futures/spot_price_previous</a></h3>
+<h3 id="get-akfuturesspot_price_previous-1"><a class="header" href="#get-akfuturesspot_price_previous-1">GET /ak/futures/spot_price_previous</a></h3>
 <p>获取现货价格历史数据（含 180 日统计）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
 <li><code>date</code>: 日期（YYYYMMDD）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/spot_price_previous?date=20240430" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/spot_price_previous?date=20240430" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresspot_price_daily-1"><a class="header" href="#get-futuresspot_price_daily-1">GET /futures/spot_price_daily</a></h3>
+<h3 id="get-akfuturesspot_price_daily-1"><a class="header" href="#get-akfuturesspot_price_daily-1">GET /ak/futures/spot_price_daily</a></h3>
 <p>获取现货价格日线数据（日期范围）。</p>
 <p><strong>查询参数</strong>：</p>
 <ul>
@@ -1350,65 +1352,130 @@ curl -X GET "{{baseUrl}}/futures/comm_info?exchange=上期所" \
 <li><code>end_date</code>: 结束日期（YYYYMMDD）</li>
 <li><code>symbols</code>: 品种代码，逗号分隔（可选）</li>
 </ul>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/spot_price_daily?start_date=20240101&amp;end_date=20240105&amp;symbols=RB,CU" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/spot_price_daily?start_date=20240101&amp;end_date=20240105&amp;symbols=RB,CU" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
 <hr>
 <h2 id="外盘期货-1"><a class="header" href="#外盘期货-1">外盘期货</a></h2>
-<h3 id="get-futuresforeignsymbols-1"><a class="header" href="#get-futuresforeignsymbols-1">GET /futures/foreign/symbols</a></h3>
+<h3 id="get-akfuturesforeignsymbols-1"><a class="header" href="#get-akfuturesforeignsymbols-1">GET /ak/futures/foreign/symbols</a></h3>
 <p>获取外盘期货品种列表。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/foreign/symbols" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/foreign/symbols" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="post-futuresforeignrealtime-1"><a class="header" href="#post-futuresforeignrealtime-1">POST /futures/foreign/realtime</a></h3>
+<h3 id="post-akfuturesforeignrealtime-1"><a class="header" href="#post-akfuturesforeignrealtime-1">POST /ak/futures/foreign/realtime</a></h3>
 <p>获取外盘期货实时行情。</p>
 <p><strong>请求体</strong>：品种代码数组</p>
 <pre><code class="language-bash"># 贵金属
-curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
+curl -X POST "{{baseUrl}}/ak/futures/foreign/realtime" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["GC", "SI", "XAU", "XAG"]'
 
 # 原油
-curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
+curl -X POST "{{baseUrl}}/ak/futures/foreign/realtime" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["CL", "OIL"]'
 
 # LME金属
-curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
+curl -X POST "{{baseUrl}}/ak/futures/foreign/realtime" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["CAD", "AHD", "ZSD", "NID"]'
 
 # 农产品
-curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
+curl -X POST "{{baseUrl}}/ak/futures/foreign/realtime" \
   -H "Authorization: Bearer {{token}}" \
   -H "Content-Type: application/json" \
   -d '["S", "C", "W", "BO", "SM"]'
 </code></pre>
-<h3 id="get-futuresforeignsymbolhistory-1"><a class="header" href="#get-futuresforeignsymbolhistory-1">GET /futures/foreign/{symbol}/history</a></h3>
+<h3 id="get-akfuturesforeignsymbolhistory-1"><a class="header" href="#get-akfuturesforeignsymbolhistory-1">GET /ak/futures/foreign/{symbol}/history</a></h3>
 <p>获取外盘期货历史数据（日 K 线）。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/foreign/GC/history" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/foreign/GC/history" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
-<h3 id="get-futuresforeignsymboldetail-1"><a class="header" href="#get-futuresforeignsymboldetail-1">GET /futures/foreign/{symbol}/detail</a></h3>
+<h3 id="get-akfuturesforeignsymboldetail-1"><a class="header" href="#get-akfuturesforeignsymboldetail-1">GET /ak/futures/foreign/{symbol}/detail</a></h3>
 <p>获取外盘期货合约详情。</p>
-<pre><code class="language-bash">curl -X GET "{{baseUrl}}/futures/foreign/GC/detail" \
+<pre><code class="language-bash">curl -X GET "{{baseUrl}}/ak/futures/foreign/GC/detail" \
   -H "Authorization: Bearer {{token}}"
 </code></pre>
+<h2 id="akshare-增补数据接口"><a class="header" href="#akshare-增补数据接口">AkShare 增补数据接口</a></h2>
+<p>以下接口对照 <code>akshare/futures</code> 中对应的公开函数实现。按接口需要传入 <code>symbol</code>、<code>date</code>、<code>start_date</code>、<code>end_date</code>、<code>market</code>、<code>period</code>、<code>indicator</code> 或 <code>vars</code>；不适用的参数可省略。</p>
+<h3 id="品种库存与行情"><a class="header" href="#品种库存与行情">品种、库存与行情</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/comex_inventory</code></td><td style="text-align: left">COMEX 黄金/白银库存</td></tr>
+<tr><td style="text-align: left"><code>/inventory_em</code></td><td style="text-align: left">东方财富期货库存</td></tr>
+<tr><td style="text-align: left"><code>/news_shmet</code></td><td style="text-align: left">上海金属网资讯</td></tr>
+<tr><td style="text-align: left"><code>/index_ccidx</code></td><td style="text-align: left">中证商品期货指数</td></tr>
+<tr><td style="text-align: left"><code>/rule_em</code></td><td style="text-align: left">东方财富期货规则</td></tr>
+<tr><td style="text-align: left"><code>/spot_stock</code></td><td style="text-align: left">期货与现货股票对照</td></tr>
+<tr><td style="text-align: left"><code>/global_realtime_em</code></td><td style="text-align: left">国际期货实时行情</td></tr>
+<tr><td style="text-align: left"><code>/global_hist_em</code></td><td style="text-align: left">国际期货历史行情</td></tr>
+<tr><td style="text-align: left"><code>/hist_table_em</code></td><td style="text-align: left">东方财富期货合约代码表</td></tr>
+<tr><td style="text-align: left"><code>/hist_em</code></td><td style="text-align: left">东方财富期货历史行情</td></tr>
+<tr><td style="text-align: left"><code>/settlement_price_sgx</code></td><td style="text-align: left">SGX 结算价</td></tr>
+<tr><td style="text-align: left"><code>/spot_sys</code></td><td style="text-align: left">生意社现期图（<code>indicator</code>：市场价格、基差率或主力基差）</td></tr>
+<tr><td style="text-align: left"><code>/hog_core</code>、<code>/hog_cost</code>、<code>/hog_supply</code></td><td style="text-align: left">玄田生猪核心、成本与供应数据</td></tr>
+<tr><td style="text-align: left"><code>/hog_spot_price</code></td><td style="text-align: left">行情宝生猪价格指数</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="持仓报告手续费与交易参数"><a class="header" href="#持仓报告手续费与交易参数">持仓报告、手续费与交易参数</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/cftc_currency_noncommercial_holding_js</code></td><td style="text-align: left">CFTC 外汇非商业持仓</td></tr>
+<tr><td style="text-align: left"><code>/cftc_commodity_noncommercial_holding_js</code></td><td style="text-align: left">CFTC 商品非商业持仓</td></tr>
+<tr><td style="text-align: left"><code>/cftc_currency_commercial_holding_js</code></td><td style="text-align: left">CFTC 外汇商业持仓</td></tr>
+<tr><td style="text-align: left"><code>/cftc_commodity_commercial_holding_js</code></td><td style="text-align: left">CFTC 商品商业持仓</td></tr>
+<tr><td style="text-align: left"><code>/cme_metal_volume_js</code></td><td style="text-align: left">CME 贵金属成交量</td></tr>
+<tr><td style="text-align: left"><code>/fee_js</code></td><td style="text-align: left">金十期货手续费（<code>date</code> 为 YYYYMMDD）</td></tr>
+<tr><td style="text-align: left"><code>/rule_change_cec</code></td><td style="text-align: left">CEC 期货参数变更（<code>symbol</code> 默认全部）</td></tr>
+<tr><td style="text-align: left"><code>/contract_detail_em</code></td><td style="text-align: left">东方财富单个期货合约详情</td></tr>
+<tr><td style="text-align: left"><code>/contract_info_cffex</code>、<code>/contract_info_czce</code>、<code>/contract_info_dce</code></td><td style="text-align: left">中金所、郑商所、大商所合约交易参数</td></tr>
+<tr><td style="text-align: left"><code>/contract_info_gfex</code>、<code>/contract_info_ine</code>、<code>/contract_info_shfe</code></td><td style="text-align: left">广期所、能源中心、上期所合约交易参数</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="结算期转现与持仓排名"><a class="header" href="#结算期转现与持仓排名">结算、期转现与持仓排名</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/settle/cffex</code>、<code>/settle/czce</code>、<code>/settle/dce</code></td><td style="text-align: left">中金所、郑商所、大商所结算参数</td></tr>
+<tr><td style="text-align: left"><code>/settle/gfex</code>、<code>/settle/ine</code>、<code>/settle/shfe</code></td><td style="text-align: left">广期所、能源中心、上期所结算参数</td></tr>
+<tr><td style="text-align: left"><code>/settle</code></td><td style="text-align: left">指定 <code>market</code> 的结算参数</td></tr>
+<tr><td style="text-align: left"><code>/to_spot/shfe</code>、<code>/to_spot/dce</code>、<code>/to_spot/czce</code></td><td style="text-align: left">上期所、大商所、郑商所期转现数据</td></tr>
+<tr><td style="text-align: left"><code>/position_rank/dce</code>、<code>/position_rank/dce_other</code></td><td style="text-align: left">大商所持仓排名及补充排名</td></tr>
+<tr><td style="text-align: left"><code>/position_rank/gfex</code></td><td style="text-align: left">广期所持仓排名</td></tr>
+<tr><td style="text-align: left"><code>/foreign_commodity_subscribe_exchange_symbol</code></td><td style="text-align: left">新浪可订阅外盘期货代码</td></tr>
+<tr><td style="text-align: left"><code>/foreign_realtime_sina</code></td><td style="text-align: left">新浪外盘期货实时行情（<code>symbol</code> 为逗号分隔的代码）</td></tr>
+</tbody>
+</table>
+</div>
+<p>CEC 参数变更数据来自 China Exchange Circulars，按其 CC BY 4.0 许可提供。</p>
 <hr>
-<p><a href="index">返回首页</a></p>
+<p><a href="../../01-index.html">返回首页</a></p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="ak/macro.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../ak/fund/01-fund.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="stocks.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../ak/futures_settle/01-futures_settle.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -1418,11 +1485,11 @@ curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="ak/macro.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../ak/fund/01-fund.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="stocks.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../ak/futures_settle/01-futures_settle.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
@@ -1442,13 +1509,13 @@ curl -X POST "{{baseUrl}}/futures/foreign/realtime" \
         </script>
 
 
-        <script src="elasticlunr-ef4e11c1.min.js"></script>
-        <script src="mark-09e88c2c.min.js"></script>
-        <script src="searcher-09f2665d.js"></script>
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
-        <script src="clipboard-1626706a.min.js"></script>
-        <script src="highlight-abc7f01d.js"></script>
-        <script src="book-609e4cb8.js"></script>
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

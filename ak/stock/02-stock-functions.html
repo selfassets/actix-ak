@@ -1,0 +1,743 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>AkShare 股票函数清单 - Actix-AK API Documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/custom-f2fea76f.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-a2da3778.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-585ccb14.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Actix-AK API Documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/dwx/actix-ak" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="akshare-股票函数清单"><a class="header" href="#akshare-股票函数清单">AkShare 股票函数清单</a></h1>
+<p>本页列出 <code>akshare/__init__.py</code> 中公开导出的 393 个 <code>stock_*</code> 函数。统一请求入口为 <code>GET /api/v1/ak/stock/{function}</code>；将函数参数按查询参数传入。参数标记为“必填/可选”依据对应 Python 函数签名，函数实现会应用默认值。</p>
+<p>响应采用 <code>{ "success": true, "data": ..., "error": null }</code> 结构。表格数据以 JSON 行数组返回。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">子目录</th><th style="text-align: right">接口数量</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>board</code></td><td style="text-align: right">49</td></tr>
+<tr><td style="text-align: left"><code>finance</code></td><td style="text-align: right">46</td></tr>
+<tr><td style="text-align: left"><code>flow</code></td><td style="text-align: right">63</td></tr>
+<tr><td style="text-align: left"><code>holder</code></td><td style="text-align: right">31</td></tr>
+<tr><td style="text-align: left"><code>issue</code></td><td style="text-align: right">51</td></tr>
+<tr><td style="text-align: left"><code>other</code></td><td style="text-align: right">16</td></tr>
+<tr><td style="text-align: left"><code>quote</code></td><td style="text-align: right">79</td></tr>
+<tr><td style="text-align: left"><code>research</code></td><td style="text-align: right">38</td></tr>
+<tr><td style="text-align: left"><code>valuation</code></td><td style="text-align: right">20</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="board-49"><a class="header" href="#board-49">board (49)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_board_change_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_cons_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_hist_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_index_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_info_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_name_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_name_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_spot_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_concept_summary_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_cons_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_hist_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_index_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_info_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_name_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_name_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_spot_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_board_industry_summary_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_changes_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_classify_sina</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_comment_detail_scrd_desire_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_comment_detail_scrd_focus_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_comment_detail_zhpj_lspf_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_comment_detail_zlkp_jgcyd_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_comment_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hot_rank_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hot_rank_detail_realtime_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hot_rank_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hot_rank_latest_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_deal_xq</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_follow_xq</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_keyword_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_rank_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_rank_detail_realtime_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_rank_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hot_rank_latest_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_rank_relate_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_search_baidu</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code>, <code>time (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_tweet_xq</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hot_up_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_inner_trade_xq</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_benefit_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_irm_ans_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_irm_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sector_detail</code></td><td style="text-align: left"><code>sector (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sector_spot</code></td><td style="text-align: left"><code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sns_sseinfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_xgsr_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="finance-46"><a class="header" href="#finance-46">finance (46)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_allotment_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_balance_sheet_by_report_delisted_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_balance_sheet_by_report_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_balance_sheet_by_yearly_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_balance_sheet_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cash_flow_sheet_by_quarterly_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cash_flow_sheet_by_report_delisted_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cash_flow_sheet_by_report_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cash_flow_sheet_by_yearly_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cash_flow_sheet_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_hk_analysis_indicator_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_hk_report_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_key_indicator_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_us_analysis_indicator_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_us_report_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_industry_category_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_industry_change_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_summary_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lrb_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_management_change_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profile_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_sheet_by_quarterly_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_sheet_by_report_delisted_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_sheet_by_report_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_sheet_by_yearly_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_sheet_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_report_disclosure</code></td><td style="text-align: left"><code>market (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_share_change_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_shareholder_change_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sy_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sy_hy_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sy_jz_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sy_profile_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_sy_yq_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_xjll_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_yjbb_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_yjkb_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_yjyg_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_yysj_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zcfz_bj_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zcfz_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_disclosure_relation_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>market (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_disclosure_report_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>market (可选)</code>, <code>keyword (可选)</code>, <code>category (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_gbjg_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zygc_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zyjs_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="flow-63"><a class="header" href="#flow-63">flow (63)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_account_statistics_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_cyq_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_hygtj</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_hyyybtj</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_mrmx</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_mrtj</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_sctj</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_dzjy_yybph</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_big_deal_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_concept_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_concept_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_individual_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>market (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_individual_rank_em</code></td><td style="text-align: left"><code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_individual_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_industry_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_main_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_market_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_sector_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_sector_rank_em</code></td><td style="text-align: left"><code>indicator (可选)</code>, <code>sector_type (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_flow_sector_summary_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_ggt_components_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_fund_flow_summary_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_fund_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_individual_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_individual_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_institution_statistics_em</code></td><td style="text-align: left"><code>market (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_stock_statistics_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lh_yyb_capital</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_lh_yyb_control</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_lh_yyb_most</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_detail_daily_sina</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_detail_em</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_ggtj_sina</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_hyyyb_em</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_jgmmtj_em</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_jgmx_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_jgstatistic_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_jgzz_sina</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_stock_detail_date_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_stock_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code>, <code>flag (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_stock_statistic_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_traderstatistic_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_yyb_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_yybph_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_lhb_yytj_sina</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_account_info</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_margin_bse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_detail_bse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_detail_sse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_detail_szse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_ratio_pa</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_sse</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_sse_js</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_margin_szse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_szse_js</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_margin_underlying_info_bse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_margin_underlying_info_szse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sgt_reference_exchange_rate_sse</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_sgt_reference_exchange_rate_szse</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_sgt_settlement_exchange_rate_sse</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_sgt_settlement_exchange_rate_szse</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="holder-31"><a class="header" href="#holder-31">holder (31)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_gddh_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_free_holding_analyse_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_free_holding_change_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_free_holding_detail_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_free_holding_statistics_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_free_holding_teamwork_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_free_top_10_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_holding_analyse_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_holding_change_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_holding_detail_em</code></td><td style="text-align: left"><code>date (可选)</code>, <code>indicator (可选)</code>, <code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_holding_statistics_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_holding_teamwork_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gdfx_top_10_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_ggcg_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_distribute_statistics_bank_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_distribute_statistics_company_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_individual_pledge_ratio_detail_em</code></td><td style="text-align: left"><code>symbol (必填)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_industry_data_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_pledge_ratio_chinaclear</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_pledge_ratio_detail_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_pledge_ratio_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gpzy_profile_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_institute_hold</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_institute_hold_detail</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>quarter (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_jgdy_detail_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_jgdy_tj_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_report_fund_hold</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_report_fund_hold_detail</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_yzxdr_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_gdhs</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_gdhs_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="issue-51"><a class="header" href="#issue-51">issue (51)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_add_stock</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_calendar_dividend_baidu</code></td><td style="text-align: left"><code>date (可选)</code>, <code>cookie (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_calendar_report_baidu</code></td><td style="text-align: left"><code>date (可选)</code>, <code>cookie (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_calendar_suspend_baidu</code></td><td style="text-align: left"><code>date (可选)</code>, <code>cookie (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_circulate_stock_holder</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dividend_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_dxsyl_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_fhps_detail_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fhps_detail_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fhps_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_abstract</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_analysis_indicator</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_year (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_analysis_indicator_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_financial_report_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_fund_stock_holder</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_gsrl_gsdt_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_history_dividend</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_history_dividend_detail</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_fhpx_detail_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_info_a_code_name</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_info_bj_name_code</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_info_change_name</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_info_sh_delist</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_info_sh_name_code</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_info_sz_change_name</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_info_sz_delist</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_info_sz_name_code</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_declare_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_hk_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_info</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_review_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_ipo_tutor_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_main_stock_holder</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_pg_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_qbzf_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_all_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_bj</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_cyb</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_db</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_kcb</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_sh</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_register_sz</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_repurchase_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_restricted_release_detail_em</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_restricted_release_queue_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_restricted_release_queue_sina</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_restricted_release_stockholder_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_restricted_release_summary_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_tfp_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_xgsglb_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="other-16"><a class="header" href="#other-16">other (16)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_a_code_to_symbol</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_esg_hz_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_esg_msci_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_esg_rft_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_esg_zd_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_cxd_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_rank_cxfl_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_cxg_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_rank_cxsl_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_ljqd_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_ljqs_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_lxsz_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_lxxd_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_rank_xstp_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_rank_xxtp_ths</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_rank_xzjp_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="quote-79"><a class="header" href="#quote-79">quote (79)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_area_summary_szse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_bid_ask_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_bj_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_cy_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_deal_daily_sse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_company_profile_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_dividend_payout_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_famous_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_financial_indicator_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_growth_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hist_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_hist_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_main_board_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_scale_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_security_profile_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_spot_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_valuation_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hsgt_sh_hk_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_individual_basic_info_hk_xq</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>token (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_individual_basic_info_us_xq</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>token (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_individual_basic_info_xq</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>token (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_individual_info_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_individual_spot_xq</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>token (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_intraday_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_intraday_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_kc_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_new_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_sector_summary_szse</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sh_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_summary_sse</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_summary_szse</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_sz_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_us_famous_spot_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_us_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_us_hist_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_us_hist_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_us_name_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_us_pink_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_us_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_us_spot_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_cdr_hist_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_hist_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_hist_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_hist_min_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_hist_pre_min_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_time (可选)</code>, <code>end_time (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_hist_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_hist_tx</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_new</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_new_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_spot_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_spot_tx</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_st_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_stop_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_a_tick_tx</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_ab_comparison_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_ah_daily_tx</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_year (可选)</code>, <code>end_year (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_ah_name_tx</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_ah_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_ah_spot_tx</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_b_hist_min_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_b_hist_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_b_spot_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_b_spot_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_dupont_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_growth_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_kcb_hist_sina</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>period (可选)</code>, <code>adjust (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_kcb_report_em</code></td><td style="text-align: left"><code>start_page (可选)</code>, <code>end_page (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_kcb_spot_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_zh_scale_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_valuation_comparison_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zt_pool_dtgc_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zt_pool_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zt_pool_previous_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zt_pool_strong_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zt_pool_sub_new_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zt_pool_zbgc_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="research-38"><a class="header" href="#research-38">research (38)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_analyst_detail_em</code></td><td style="text-align: left"><code>analyst_id (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_analyst_rank_em</code></td><td style="text-align: left"><code>year (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cg_equity_mortgage_cninfo</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cg_guarantee_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_cg_lawsuit_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_profit_forecast_et</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hold_control_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hold_management_detail_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hold_management_detail_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hold_management_person_em</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>name (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hold_num_cninfo</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_individual_notice_report</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_industry_clf_hist_sw</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_industry_pe_ratio_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_institute_recommend</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_institute_recommend_detail</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_new_gh_cninfo</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_new_ipo_cninfo</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_news_cjzc_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_news_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_news_global_cls</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_news_global_em</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_news_global_futu</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_news_global_sina</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_news_global_ths</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_news_main_cx</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_notice_report</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_forecast_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_profit_forecast_ths</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_qsjy_em</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_rating_forecast_cninfo</code></td><td style="text-align: left"><code>date (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_research_report_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_share_change_all_cninfo</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_share_hold_change_bse</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_share_hold_change_sse</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_share_hold_change_szse</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_target_price_js</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zdhtmx_em</code></td><td style="text-align: left"><code>start_date (可选)</code>, <code>end_date (可选)</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="valuation-20"><a class="header" href="#valuation-20">valuation (20)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">函数名</th><th style="text-align: left">参数</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>stock_a_all_pb</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_a_below_net_asset_statistics</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_a_congestion_lg</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_a_gxl_lg</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_a_high_low_statistics</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_a_ttm_lyr</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_buffett_index_lg</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_ebs_lg</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_gxl_lg</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_hk_indicator_eniu</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_hk_valuation_baidu</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_index_pb_lg</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_index_pe_lg</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_market_activity_legu</code></td><td style="text-align: left">无（使用默认值）</td></tr>
+<tr><td style="text-align: left"><code>stock_market_pb_lg</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_market_pe_lg</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_us_valuation_baidu</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_value_em</code></td><td style="text-align: left"><code>symbol (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_valuation_baidu</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code>, <code>period (可选)</code></td></tr>
+<tr><td style="text-align: left"><code>stock_zh_vote_baidu</code></td><td style="text-align: left"><code>symbol (可选)</code>, <code>indicator (可选)</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="01-stocks.html">返回股票接口说明</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../ak/stock/01-stocks.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../registry/01-registry.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../ak/stock/01-stocks.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../registry/01-registry.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

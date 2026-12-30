@@ -12,34 +12,34 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="../favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
-        <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-e96d0476.css">
-        <link rel="stylesheet" href="../css/chrome-d279d366.css">
-        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
-        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
-        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-f2fea76f.css">
+        <link rel="stylesheet" href="../../theme/custom-f2fea76f.css">
 
 
         <!-- Provide site root and default themes to javascript -->
         <script>
-            const path_to_root = "../";
+            const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-689a1923.js";
+            window.path_to_searchindex_js = "../../searchindex-a2da3778.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-1cb046e9.js"></script>
+        <script src="../../toc-585ccb14.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -106,7 +106,7 @@
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
-                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
             </noscript>
             <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -141,7 +141,7 @@
                     <h1 class="menu-title">Actix-AK API Documentation</h1>
 
                     <div class="right-buttons">
-                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
                             <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
                         <a href="https://github.com/dwx/actix-ak" title="Git repository" aria-label="Git repository">
@@ -425,7 +425,7 @@
 <tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"评级等级"</code></td><td style="text-align: left">查询指标分类：选择范围 <code>{"主承销商", "债券类型", "息票类型", "发行年份", "评级等级"}</code></td></tr>
+<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"债券类型"</code></td><td style="text-align: left">查询指标分类：选择范围 <code>{"主承销商", "债券类型", "息票类型", "发行年份", "评级等级"}</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -443,10 +443,18 @@
 <tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">债券代码进行精确或模糊匹配过滤</td></tr>
+<tr><td style="text-align: left"><code>bond_name</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">债券名称</td></tr>
+<tr><td style="text-align: left"><code>bond_code</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">债券代码</td></tr>
+<tr><td style="text-align: left"><code>bond_issue</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">发行人/受托机构</td></tr>
+<tr><td style="text-align: left"><code>bond_type</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">债券类型；可用 <code>/info_cm_query?symbol=债券类型</code> 查询</td></tr>
+<tr><td style="text-align: left"><code>coupon_type</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">息票类型；可用 <code>/info_cm_query?symbol=息票类型</code> 查询</td></tr>
+<tr><td style="text-align: left"><code>issue_year</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">发行年份</td></tr>
+<tr><td style="text-align: left"><code>underwriter</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">主承销商名称</td></tr>
+<tr><td style="text-align: left"><code>grade</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>""</code></td><td style="text-align: left">评级等级</td></tr>
 </tbody>
 </table>
 </div>
+<p>至少提供 <code>bond_type</code>、<code>bond_name</code> 或 <code>bond_code</code> 之一。</p>
 <hr>
 <h2 id="23-中国银行间市场交易商协会-nafmii-非金融企业债务融资工具注册信息"><a class="header" href="#23-中国银行间市场交易商协会-nafmii-非金融企业债务融资工具注册信息">23. 中国银行间市场交易商协会 (NAFMII) 非金融企业债务融资工具注册信息</a></h2>
 <ul>
@@ -479,7 +487,7 @@
 <tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"egfjh08154"</code></td><td style="text-align: left">债券定义代码 bondDefinedCode</td></tr>
+<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"24国开10"</code></td><td style="text-align: left">债券简称；服务先查询债券定义代码再请求详情</td></tr>
 </tbody>
 </table>
 </div>
@@ -639,16 +647,53 @@
 </tbody>
 </table>
 </div>
+<hr>
+<h2 id="与-akshare-bond-公共函数对应的补充接口"><a class="header" href="#与-akshare-bond-公共函数对应的补充接口">与 AkShare <code>bond</code> 公共函数对应的补充接口</a></h2>
+<p>以下接口按 Python 公共函数名提供独立路径；先前的简短兼容路径继续保留。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">查询参数及默认值</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>/bond_available_index_cbond</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/bond_index_general_cbond</code></td><td style="text-align: left"><code>index_category=新综合指数</code>；<code>indicator=全价</code>；<code>period=总值</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_treasury_index_cbond</code></td><td style="text-align: left"><code>indicator=财富</code>；<code>period=5Y</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_new_composite_index_cbond</code></td><td style="text-align: left"><code>indicator=财富</code>；<code>period=总值</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_composite_index_cbond</code></td><td style="text-align: left"><code>indicator=财富</code>；<code>period=总值</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_zh_close_yield_map_cm</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/bond_zh_close_yield_cm</code></td><td style="text-align: left"><code>symbol=国债</code>；<code>period=1</code>；<code>start_date=20231101</code>；<code>end_date=20231101</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_zh_us_yield_em</code></td><td style="text-align: left"><code>start_date=19901219</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_gb_zh_sina</code></td><td style="text-align: left"><code>symbol=中国10年期国债</code></td></tr>
+<tr><td style="text-align: left"><code>/bond_gb_us_sina</code></td><td style="text-align: left"><code>symbol=美国10年期国债</code></td></tr>
+<tr><td style="text-align: left"><code>/treasury_issue_cninfo</code></td><td style="text-align: left"><code>start_date=20260914</code>；<code>end_date=20261113</code></td></tr>
+<tr><td style="text-align: left"><code>/local_government_issue_cninfo</code></td><td style="text-align: left"><code>start_date=20260914</code>；<code>end_date=20261113</code></td></tr>
+<tr><td style="text-align: left"><code>/corporate_issue_cninfo</code></td><td style="text-align: left"><code>start_date=20260914</code>；<code>end_date=20261113</code></td></tr>
+<tr><td style="text-align: left"><code>/cb_issue_cninfo</code></td><td style="text-align: left"><code>start_date=20260914</code>；<code>end_date=20261113</code></td></tr>
+<tr><td style="text-align: left"><code>/cb_conversion_cninfo</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/cb_list_ths</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/cb_jsl</code></td><td style="text-align: left"><code>cookie</code> 可选</td></tr>
+<tr><td style="text-align: left"><code>/cb_realtime_sina</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/cb_hist_min_em</code></td><td style="text-align: left"><code>symbol=sz128039</code>；<code>period=15</code>；<code>adjust=""</code>；<code>start_date=1979-09-01 09:32:00</code>；<code>end_date=2222-01-01 09:32:00</code></td></tr>
+<tr><td style="text-align: left"><code>/cb_pre_min_em</code></td><td style="text-align: left"><code>symbol=sh113570</code></td></tr>
+<tr><td style="text-align: left"><code>/cb_list_em</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/cb_info_em</code></td><td style="text-align: left"><code>symbol=123121</code>；<code>indicator=基本信息</code></td></tr>
+<tr><td style="text-align: left"><code>/zh_hs_page_count</code></td><td style="text-align: left">无</td></tr>
+<tr><td style="text-align: left"><code>/zh_hs_realtime_sina</code></td><td style="text-align: left"><code>start_page=1</code>；<code>end_page=10</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>日期参数使用 <code>YYYYMMDD</code>。指数类接口的可选类别、指标和期限参数以 Swagger 为准。</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../ak/bank.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../ak/bank/01-bank.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../ak/currency.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../ak/cal/01-cal.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -658,11 +703,11 @@
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../ak/bank.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../ak/bank/01-bank.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../ak/currency.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../ak/cal/01-cal.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
@@ -682,13 +727,13 @@
         </script>
 
 
-        <script src="../elasticlunr-ef4e11c1.min.js"></script>
-        <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-09f2665d.js"></script>
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
-        <script src="../clipboard-1626706a.min.js"></script>
-        <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-609e4cb8.js"></script>
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>AK 模块接口 - Actix-AK API Documentation</title>
+        <title>基金接口 - Actix-AK API Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -12,34 +12,34 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="../favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
-        <link rel="stylesheet" href="../css/variables-8adf115d.css">
-        <link rel="stylesheet" href="../css/general-e96d0476.css">
-        <link rel="stylesheet" href="../css/chrome-d279d366.css">
-        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
-        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
-        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="../theme/custom-f2fea76f.css">
+        <link rel="stylesheet" href="../../theme/custom-f2fea76f.css">
 
 
         <!-- Provide site root and default themes to javascript -->
         <script>
-            const path_to_root = "../";
+            const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-689a1923.js";
+            window.path_to_searchindex_js = "../../searchindex-a2da3778.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-1cb046e9.js"></script>
+        <script src="../../toc-585ccb14.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -106,7 +106,7 @@
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
-                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
             </noscript>
             <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -141,7 +141,7 @@
                     <h1 class="menu-title">Actix-AK API Documentation</h1>
 
                     <div class="right-buttons">
-                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
                             <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
                         <a href="https://github.com/dwx/actix-ak" title="Git repository" aria-label="Git repository">
@@ -178,202 +178,195 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="akshare-ak-模块接口"><a class="header" href="#akshare-ak-模块接口">AkShare (AK) 模块接口</a></h1>
-<p>AK 模块提供 AkShare 基础元数据信息以及文章/宏观不确定性指数等数据接口。</p>
+                        <h1 id="基金接口"><a class="header" href="#基金接口">基金接口</a></h1>
+<p>提供基金名称、行情、净值、规模、评级、持仓、公告和管理人信息等数据。</p>
 <h2 id="基础路径"><a class="header" href="#基础路径">基础路径</a></h2>
-<p><code>/api/v1/ak</code></p>
-<hr>
-<h2 id="1-获取-ak-模块信息"><a class="header" href="#1-获取-ak-模块信息">1. 获取 AK 模块信息</a></h2>
-<p>获取服务元数据、版本以及支持的数据分类列表。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/info</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数"><a class="header" href="#请求参数">请求参数</a></h3>
-<p>无</p>
-<h3 id="响应示例"><a class="header" href="#响应示例">响应示例</a></h3>
-<pre><code class="language-json">{
-  "success": true,
-  "data": {
-    "name": "AkShare Rust Service",
-    "version": "0.1.0",
-    "description": "AkShare financial data service API in Rust",
-    "categories": [
-      "stocks",
-      "futures",
-      "bond",
-      "fx",
-      "crypto",
-      "index",
-      "macro",
-      "article"
-    ]
-  },
-  "error": null
-}
-</code></pre>
-<hr>
-<h2 id="2-经济政策不确定性指数-epu-index"><a class="header" href="#2-经济政策不确定性指数-epu-index">2. 经济政策不确定性指数 (EPU Index)</a></h2>
-<p>获取指定国家或地区的经济政策不确定性指数历史数据。数据来源于 <a href="https://www.policyuncertainty.com/index.html">Economic Policy Uncertainty</a>。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/article_epu_index</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数-1"><a class="header" href="#请求参数-1">请求参数</a></h3>
+<p><code>/api/v1/ak/fund</code></p>
+<p>本模块接口均为 <code>GET</code> 请求并需要 Bearer Token。部分接口接受可选的 <code>symbol</code> 或 <code>indicator</code> 查询参数；具体适用接口和取值以 <a href="http://localhost:8080/swagger-ui/">Swagger UI</a> 为准。</p>
+<h2 id="基金名称行情与净值"><a class="header" href="#基金名称行情与净值">基金名称、行情与净值</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"China"</code></td><td style="text-align: left">指定国家或地区名称，如 <code>"China"</code>, <code>"USA"</code>, <code>"Hong Kong"</code>, <code>"Germany"</code> 等</td></tr>
+<tr><td style="text-align: left"><code>/name_em</code></td><td style="text-align: left">基金名称列表</td></tr>
+<tr><td style="text-align: left"><code>/purchase_em</code></td><td style="text-align: left">基金申购状态</td></tr>
+<tr><td style="text-align: left"><code>/etf_spot_em</code></td><td style="text-align: left">ETF 实时行情</td></tr>
+<tr><td style="text-align: left"><code>/lof_spot_em</code></td><td style="text-align: left">LOF 实时行情</td></tr>
+<tr><td style="text-align: left"><code>/etf_hist_em</code></td><td style="text-align: left">ETF 历史行情</td></tr>
+<tr><td style="text-align: left"><code>/lof_hist_em</code></td><td style="text-align: left">LOF 历史行情</td></tr>
+<tr><td style="text-align: left"><code>/etf_hist_sina</code></td><td style="text-align: left">新浪 ETF 历史行情</td></tr>
+<tr><td style="text-align: left"><code>/etf_hist_min_em</code></td><td style="text-align: left">东方财富 ETF 分钟行情</td></tr>
+<tr><td style="text-align: left"><code>/lof_hist_min_em</code></td><td style="text-align: left">东方财富 LOF 分钟行情</td></tr>
+<tr><td style="text-align: left"><code>/etf_dividend_sina</code></td><td style="text-align: left">新浪 ETF 分红数据</td></tr>
+<tr><td style="text-align: left"><code>/etf_spot_ths</code></td><td style="text-align: left">同花顺 ETF 实时行情</td></tr>
+<tr><td style="text-align: left"><code>/etf_pcf</code></td><td style="text-align: left">ETF 申购赎回清单</td></tr>
+<tr><td style="text-align: left"><code>/etf_holdings_tx</code></td><td style="text-align: left">ETF 成分证券及持仓估值</td></tr>
+<tr><td style="text-align: left"><code>/exchange_nav_em</code></td><td style="text-align: left">场内基金净值列表</td></tr>
+<tr><td style="text-align: left"><code>/exchange_nav_hist_em</code></td><td style="text-align: left">场内基金历史净值</td></tr>
+<tr><td style="text-align: left"><code>/financial_nav_hist_em</code></td><td style="text-align: left">理财型基金历史净值</td></tr>
+<tr><td style="text-align: left"><code>/graded_nav_hist_em</code></td><td style="text-align: left">分级基金历史净值</td></tr>
+<tr><td style="text-align: left"><code>/hk_fund_hist_em</code></td><td style="text-align: left">香港基金历史净值或分红明细</td></tr>
+<tr><td style="text-align: left"><code>/open_nav_em</code></td><td style="text-align: left">开放式基金净值列表</td></tr>
+<tr><td style="text-align: left"><code>/open_fund_info_em</code></td><td style="text-align: left">单只开放式基金净值或收益走势</td></tr>
+<tr><td style="text-align: left"><code>/money_yield_em</code></td><td style="text-align: left">货币基金收益排行</td></tr>
+<tr><td style="text-align: left"><code>/money_yield_hist_em</code></td><td style="text-align: left">单只货币基金历史收益</td></tr>
+<tr><td style="text-align: left"><code>/open_fund_daily_em</code></td><td style="text-align: left">开放式基金每日净值</td></tr>
+<tr><td style="text-align: left"><code>/money_fund_daily_em</code></td><td style="text-align: left">货币型基金每日收益</td></tr>
+<tr><td style="text-align: left"><code>/reits_spot_em</code></td><td style="text-align: left">REITs 实时行情</td></tr>
+<tr><td style="text-align: left"><code>/reits_hist_em</code></td><td style="text-align: left">REITs 日线行情</td></tr>
+<tr><td style="text-align: left"><code>/reits_hist_min_em</code></td><td style="text-align: left">REITs 分钟行情</td></tr>
+<tr><td style="text-align: left"><code>/value_estimation_em</code></td><td style="text-align: left">基金净值估算</td></tr>
+<tr><td style="text-align: left"><code>/info_index_em</code></td><td style="text-align: left">基金指数信息</td></tr>
+<tr><td style="text-align: left"><code>/overview_em</code></td><td style="text-align: left">基金市场概况</td></tr>
+<tr><td style="text-align: left"><code>/info_ths</code></td><td style="text-align: left">同花顺基金信息</td></tr>
+<tr><td style="text-align: left"><code>/individual_basic_info_xq</code></td><td style="text-align: left">雪球基金基本信息</td></tr>
+<tr><td style="text-align: left"><code>/individual_achievement_xq</code></td><td style="text-align: left">雪球基金业绩表现</td></tr>
+<tr><td style="text-align: left"><code>/individual_profit_probability_xq</code></td><td style="text-align: left">雪球基金盈利概率</td></tr>
+<tr><td style="text-align: left"><code>/individual_detail_hold_xq</code></td><td style="text-align: left">雪球基金持仓明细</td></tr>
+<tr><td style="text-align: left"><code>/individual_analysis_xq</code></td><td style="text-align: left">雪球基金综合分析</td></tr>
+<tr><td style="text-align: left"><code>/individual_detail_info_xq</code></td><td style="text-align: left">雪球基金费率及交易规则</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="响应示例-1"><a class="header" href="#响应示例-1">响应示例</a></h3>
-<pre><code class="language-json">{
-  "success": true,
-  "data": [
-    {
-      "year": 2023,
-      "month": 1,
-      "epu": 120.5,
-      "SCMP_China_EPU": 120.5
-    },
-    {
-      "year": 2023,
-      "month": 2,
-      "epu": 115.3,
-      "SCMP_China_EPU": 115.3
-    }
-  ],
-  "error": null
-}
-</code></pre>
-<hr>
-<h2 id="3-美联储-fred-md-月度-宏观经济数据"><a class="header" href="#3-美联储-fred-md-月度-宏观经济数据">3. 美联储 FRED-MD (月度) 宏观经济数据</a></h2>
-<p>获取美联储圣路易斯分行 (Federal Reserve Bank of St. Louis) 的 FRED-MD 月度宏观经济数据。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/fred_md</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数-2"><a class="header" href="#请求参数-2">请求参数</a></h3>
+<h2 id="排行评级与基金经理"><a class="header" href="#排行评级与基金经理">排行、评级与基金经理</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>date</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"2020-01"</code></td><td style="text-align: left">年月字符串，如 <code>"2020-03"</code>, <code>"2023-01"</code></td></tr>
+<tr><td style="text-align: left"><code>/open_fund_rank_em</code></td><td style="text-align: left">开放式基金排行</td></tr>
+<tr><td style="text-align: left"><code>/exchange_rank_em</code></td><td style="text-align: left">场内基金排行</td></tr>
+<tr><td style="text-align: left"><code>/money_rank_em</code></td><td style="text-align: left">货币型基金排行</td></tr>
+<tr><td style="text-align: left"><code>/lcx_rank_em</code></td><td style="text-align: left">理财型基金排行</td></tr>
+<tr><td style="text-align: left"><code>/hk_rank_em</code></td><td style="text-align: left">香港基金排行</td></tr>
+<tr><td style="text-align: left"><code>/rating_all</code></td><td style="text-align: left">基金评级汇总</td></tr>
+<tr><td style="text-align: left"><code>/rating_sh</code></td><td style="text-align: left">上海证券基金评级</td></tr>
+<tr><td style="text-align: left"><code>/rating_zs</code></td><td style="text-align: left">招商证券基金评级</td></tr>
+<tr><td style="text-align: left"><code>/rating_ja</code></td><td style="text-align: left">济安金信基金评级</td></tr>
+<tr><td style="text-align: left"><code>/manager_em</code></td><td style="text-align: left">基金经理信息</td></tr>
+<tr><td style="text-align: left"><code>/amac_member_info</code></td><td style="text-align: left">基金业协会会员信息</td></tr>
+<tr><td style="text-align: left"><code>/amac_manager_info</code></td><td style="text-align: left">基金业协会管理人信息</td></tr>
+<tr><td style="text-align: left"><code>/person_fund_org_list_amac</code></td><td style="text-align: left">基金业协会私募基金管理人名录</td></tr>
+<tr><td style="text-align: left"><code>/person_bond_org_list_amac</code></td><td style="text-align: left">基金业协会债券投资交易相关人员公示</td></tr>
+<tr><td style="text-align: left"><code>/member_sub_info_amac</code></td><td style="text-align: left">基金业协会会员机构公示</td></tr>
+<tr><td style="text-align: left"><code>/manager_classify_info_amac</code></td><td style="text-align: left">基金业协会管理人分类公示</td></tr>
+<tr><td style="text-align: left"><code>/manager_cancelled_info_amac</code></td><td style="text-align: left">基金业协会注销管理人公示</td></tr>
+<tr><td style="text-align: left"><code>/private_fund_info_amac</code></td><td style="text-align: left">基金业协会私募基金备案信息</td></tr>
+<tr><td style="text-align: left"><code>/private_sub_fund_info_amac</code></td><td style="text-align: left">基金业协会证券公司私募投资基金公示</td></tr>
+<tr><td style="text-align: left"><code>/account_info_amac</code></td><td style="text-align: left">基金业协会基金公司及子公司集合资管产品公示</td></tr>
+<tr><td style="text-align: left"><code>/abs_amac</code></td><td style="text-align: left">基金业协会资产支持专项计划管理人信息</td></tr>
+<tr><td style="text-align: left"><code>/aoin_info_amac</code></td><td style="text-align: left">基金业协会证券公司直投基金公示</td></tr>
+<tr><td style="text-align: left"><code>/securities_info_amac</code></td><td style="text-align: left">基金业协会证券公司集合资管产品公示</td></tr>
+<tr><td style="text-align: left"><code>/futures_info_amac</code></td><td style="text-align: left">基金业协会期货公司集合资管产品公示</td></tr>
 </tbody>
 </table>
 </div>
-<hr>
-<h2 id="4-美联储-fred-qd-季度-宏观经济数据"><a class="header" href="#4-美联储-fred-qd-季度-宏观经济数据">4. 美联储 FRED-QD (季度) 宏观经济数据</a></h2>
-<p>获取美联储圣路易斯分行的 FRED-QD 季度宏观经济数据。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/fred_qd</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数-3"><a class="header" href="#请求参数-3">请求参数</a></h3>
+<h2 id="规模分红与费率"><a class="header" href="#规模分红与费率">规模、分红与费率</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>date</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"2020-01"</code></td><td style="text-align: left">年月字符串，如 <code>"2020-03"</code>, <code>"2023-01"</code></td></tr>
+<tr><td style="text-align: left"><code>/aum_em</code></td><td style="text-align: left">基金规模</td></tr>
+<tr><td style="text-align: left"><code>/aum_trend_em</code></td><td style="text-align: left">基金规模变化趋势</td></tr>
+<tr><td style="text-align: left"><code>/aum_hist_em</code></td><td style="text-align: left">基金规模历史数据</td></tr>
+<tr><td style="text-align: left"><code>/scale_change_em</code></td><td style="text-align: left">基金规模变动</td></tr>
+<tr><td style="text-align: left"><code>/scale_open_sina</code></td><td style="text-align: left">新浪开放式基金规模</td></tr>
+<tr><td style="text-align: left"><code>/scale_close_sina</code></td><td style="text-align: left">新浪封闭式基金规模</td></tr>
+<tr><td style="text-align: left"><code>/scale_structured_sina</code></td><td style="text-align: left">新浪分级基金规模</td></tr>
+<tr><td style="text-align: left"><code>/scale_daily_szse</code></td><td style="text-align: left">深交所基金日频规模</td></tr>
+<tr><td style="text-align: left"><code>/etf_scale_sse</code></td><td style="text-align: left">上交所 ETF 规模</td></tr>
+<tr><td style="text-align: left"><code>/etf_scale_szse</code></td><td style="text-align: left">深交所 ETF 规模</td></tr>
+<tr><td style="text-align: left"><code>/new_found_em</code></td><td style="text-align: left">东方财富新发基金</td></tr>
+<tr><td style="text-align: left"><code>/new_found_ths</code></td><td style="text-align: left">同花顺新发基金</td></tr>
+<tr><td style="text-align: left"><code>/fh_em</code></td><td style="text-align: left">基金分红数据</td></tr>
+<tr><td style="text-align: left"><code>/fh_rank_em</code></td><td style="text-align: left">基金分红排行</td></tr>
+<tr><td style="text-align: left"><code>/fee_em</code></td><td style="text-align: left">基金费率</td></tr>
+<tr><td style="text-align: left"><code>/cf_em</code></td><td style="text-align: left">基金现金流数据</td></tr>
 </tbody>
 </table>
 </div>
-<hr>
-<h2 id="5-oxford-man-研究所-realized-volatility-数据"><a class="header" href="#5-oxford-man-研究所-realized-volatility-数据">5. Oxford-Man 研究所 Realized Volatility 数据</a></h2>
-<p>获取 Oxford-Man 研究所金融资产/指数的实际波动率序列数据。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/article_oman_rv</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数-4"><a class="header" href="#请求参数-4">请求参数</a></h3>
+<h2 id="持仓配置与公告"><a class="header" href="#持仓配置与公告">持仓、配置与公告</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"FTSE"</code></td><td style="text-align: left">指数/资产代码，如 <code>"FTSE"</code>, <code>"SPX"</code>, <code>"SSEC"</code> 等</td></tr>
-<tr><td style="text-align: left"><code>index</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"rk_th2"</code></td><td style="text-align: left">波动率计算指标类型，如 <code>"rk_th2"</code>, <code>"rv5"</code>, <code>"rv10"</code> 等</td></tr>
+<tr><td style="text-align: left"><code>/portfolio_hold_em</code></td><td style="text-align: left">基金持仓明细</td></tr>
+<tr><td style="text-align: left"><code>/portfolio_bond_hold_em</code></td><td style="text-align: left">基金债券持仓</td></tr>
+<tr><td style="text-align: left"><code>/portfolio_industry_allocation_em</code></td><td style="text-align: left">基金行业配置</td></tr>
+<tr><td style="text-align: left"><code>/portfolio_change_em</code></td><td style="text-align: left">基金持仓变动</td></tr>
+<tr><td style="text-align: left"><code>/hold_structure_em</code></td><td style="text-align: left">基金持有人结构</td></tr>
+<tr><td style="text-align: left"><code>/report_industry_allocation_cninfo</code></td><td style="text-align: left">巨潮资讯基金行业配置报告</td></tr>
+<tr><td style="text-align: left"><code>/report_asset_allocation_cninfo</code></td><td style="text-align: left">巨潮资讯基金资产配置报告</td></tr>
+<tr><td style="text-align: left"><code>/report_stock_cninfo</code></td><td style="text-align: left">巨潮资讯基金股票持仓报告</td></tr>
+<tr><td style="text-align: left"><code>/announcement_dividend_em</code></td><td style="text-align: left">基金分红公告</td></tr>
+<tr><td style="text-align: left"><code>/announcement_report_em</code></td><td style="text-align: left">基金定期报告公告</td></tr>
+<tr><td style="text-align: left"><code>/announcement_personnel_em</code></td><td style="text-align: left">基金人员变动公告</td></tr>
+<tr><td style="text-align: left"><code>/stock_position_lg</code></td><td style="text-align: left">基金股票持仓排行</td></tr>
+<tr><td style="text-align: left"><code>/balance_position_lg</code></td><td style="text-align: left">基金平衡持仓排行</td></tr>
+<tr><td style="text-align: left"><code>/linghuo_position_lg</code></td><td style="text-align: left">基金灵活持仓排行</td></tr>
 </tbody>
 </table>
 </div>
-<hr>
-<h2 id="6-oxford-man-研究所-realized-volatility-简易数据"><a class="header" href="#6-oxford-man-研究所-realized-volatility-简易数据">6. Oxford-Man 研究所 Realized Volatility 简易数据</a></h2>
-<p>获取 Oxford-Man 研究所首页的实际波动率简化折线数据。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/article_oman_rv_short</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数-5"><a class="header" href="#请求参数-5">请求参数</a></h3>
+<h2 id="etf-分类"><a class="header" href="#etf-分类">ETF 分类</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">接口</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"FTSE"</code></td><td style="text-align: left">指数/资产代码</td></tr>
+<tr><td style="text-align: left"><code>/etf_category_sina</code></td><td style="text-align: left">新浪 ETF 分类</td></tr>
+<tr><td style="text-align: left"><code>/etf_category_ths</code></td><td style="text-align: left">同花顺 ETF 分类</td></tr>
+<tr><td style="text-align: left"><code>/qdii_e_index_jsl</code></td><td style="text-align: left">集思录 QDII 指数型基金行情</td></tr>
+<tr><td style="text-align: left"><code>/qdii_e_commodity_jsl</code></td><td style="text-align: left">集思录 QDII 商品型基金行情</td></tr>
+<tr><td style="text-align: left"><code>/qdii_a_index_jsl</code></td><td style="text-align: left">集思录 QDII A 类指数基金行情</td></tr>
+<tr><td style="text-align: left"><code>/gold_etf_holding_js</code></td><td style="text-align: left">金十数据黄金 ETF 持仓</td></tr>
+<tr><td style="text-align: left"><code>/silver_etf_holding_js</code></td><td style="text-align: left">金十数据白银 ETF 持仓</td></tr>
 </tbody>
 </table>
 </div>
-<hr>
-<h2 id="7-修大成-risk-lab-realized-volatility-数据"><a class="header" href="#7-修大成-risk-lab-realized-volatility-数据">7. 修大成 Risk Lab Realized Volatility 数据</a></h2>
-<p>获取芝加哥大学修大成教授团队 Risk Lab 的资产实际波动率数据。</p>
-<ul>
-<li><strong>URL</strong>: <code>/api/v1/ak/article_rlab_rv</code></li>
-<li><strong>Method</strong>: <code>GET</code></li>
-<li><strong>Auth</strong>: 需要 Bearer Token</li>
-</ul>
-<h3 id="请求参数-6"><a class="header" href="#请求参数-6">请求参数</a></h3>
+<p><code>/etf_hist_sina</code> 保持 AkShare 接口语义，但新浪返回的历史数据依赖 JavaScript 解密；当前 Rust 实现使用东方财富日线数据作为兼容数据源。</p>
+<h2 id="补充接口参数"><a class="header" href="#补充接口参数">补充接口参数</a></h2>
+<p>未列出的查询参数均为可选，并在省略时使用 AkShare 对应接口的默认值：</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th style="text-align: left">参数名</th><th style="text-align: left">类型</th><th style="text-align: left">必填</th><th style="text-align: left">默认值</th><th style="text-align: left">说明</th></tr>
+<tr><th style="text-align: left">参数</th><th style="text-align: left">适用接口</th><th style="text-align: left">说明</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left">否</td><td style="text-align: left"><code>"39693"</code></td><td style="text-align: left">股票/品种 Ticker 代号</td></tr>
+<tr><td style="text-align: left"><code>symbol</code></td><td style="text-align: left">单只基金、ETF、LOF、REITs、雪球及协会分类接口</td><td style="text-align: left">基金代码；ETF 新浪接口使用带市场前缀代码，如 <code>sh510050</code></td></tr>
+<tr><td style="text-align: left"><code>fund</code></td><td style="text-align: left"><code>/exchange_nav_hist_em</code></td><td style="text-align: left">场内基金代码</td></tr>
+<tr><td style="text-align: left"><code>indicator</code></td><td style="text-align: left"><code>/open_fund_info_em</code>、<code>/hk_fund_hist_em</code></td><td style="text-align: left">净值/收益走势、历史净值或分红明细等指标</td></tr>
+<tr><td style="text-align: left"><code>period</code></td><td style="text-align: left"><code>/open_fund_info_em</code>、ETF/LOF 分钟行情</td><td style="text-align: left">净值区间或分钟周期</td></tr>
+<tr><td style="text-align: left"><code>adjust</code></td><td style="text-align: left">ETF/LOF 分钟行情</td><td style="text-align: left">复权方式</td></tr>
+<tr><td style="text-align: left"><code>start_date</code>、<code>end_date</code></td><td style="text-align: left">历史行情、场内净值及 <code>/scale_daily_szse</code></td><td style="text-align: left">查询日期范围；日期格式依接口而异。<code>/scale_daily_szse</code> 不接受超过 6 个月的范围</td></tr>
+<tr><td style="text-align: left"><code>date</code></td><td style="text-align: left"><code>/etf_spot_ths</code></td><td style="text-align: left">同花顺行情日期，默认当天</td></tr>
+<tr><td style="text-align: left"><code>start_page</code>、<code>end_page</code></td><td style="text-align: left"><code>/private_fund_info_amac</code></td><td style="text-align: left">私募基金备案分页范围</td></tr>
+<tr><td style="text-align: left"><code>Cookie</code> 请求头</td><td style="text-align: left">集思录 QDII 接口</td><td style="text-align: left">可选的集思录登录 Cookie；未登录时上游可能只返回部分数据。为避免凭据出现在 URL 中，不接受 Cookie 查询参数</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="响应示例-2"><a class="header" href="#响应示例-2">响应示例</a></h3>
-<pre><code class="language-json">{
-  "success": true,
-  "data": [
-    {
-      "date": "1996-01-02",
-      "value": 0.1234
-    },
-    {
-      "date": "1996-01-04",
-      "value": 0.5678
-    }
-  ],
-  "error": null
-}
+<p>基金业协会接口以其公开查询结果为准；深交所规模接口支持 <code>symbol=ETF</code>、<code>LOF</code> 或 <code>REITS</code>。
+以上列表覆盖 Python <code>akshare/fund</code> 中公开的数据接口。调用示例：</p>
+<pre><code class="language-bash">curl "http://localhost:8080/api/v1/ak/fund/etf_spot_em" \
+  -H "Authorization: Bearer &lt;token&gt;"
 </code></pre>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../health.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../ak/fortune/01-fortune.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../ak/bank.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../ak/futures/01-futures.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -383,11 +376,11 @@
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../health.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../ak/fortune/01-fortune.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../ak/bank.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../ak/futures/01-futures.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
@@ -407,13 +400,13 @@
         </script>
 
 
-        <script src="../elasticlunr-ef4e11c1.min.js"></script>
-        <script src="../mark-09e88c2c.min.js"></script>
-        <script src="../searcher-09f2665d.js"></script>
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
 
-        <script src="../clipboard-1626706a.min.js"></script>
-        <script src="../highlight-abc7f01d.js"></script>
-        <script src="../book-609e4cb8.js"></script>
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
