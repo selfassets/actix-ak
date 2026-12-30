@@ -1,0 +1,104 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 期货结算价接口
+### ============================================================
+
+### 中金所结算价
+GET {{baseUrl}}/ak/futures_settle/settle_cffex?date=20240102
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 郑商所结算价
+GET {{baseUrl}}/ak/futures_settle/settle_czce?date=20240102
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 大商所结算价
+GET {{baseUrl}}/ak/futures_settle/settle_dce?date=20240102
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 上期所结算价
+GET {{baseUrl}}/ak/futures_settle/settle_shfe?date=20240102
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 广期所结算价
+GET {{baseUrl}}/ak/futures_settle/settle_gfex?date=20240102
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 上海国际能源交易中心结算价
+GET {{baseUrl}}/ak/futures_settle/settle_ine?date=20240102
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新加坡交易所结算价
+GET {{baseUrl}}/ak/futures_settle/settlement_price_sgx?date=20231107
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### 期转现与现货数据接口
+### ============================================================
+
+### 上期所期转现明细（日期格式 YYYYMM）
+GET {{baseUrl}}/ak/futures_settle/to_spot_shfe?date=202312
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 大商所期转现明细（日期格式 YYYYMM）
+GET {{baseUrl}}/ak/futures_settle/to_spot_dce?date=202312
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 郑商所期转现明细（日期格式 YYYYMMDD）
+GET {{baseUrl}}/ak/futures_settle/to_spot_czce?date=20231228
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 大宗商品现货价格及期现基差
+GET {{baseUrl}}/ak/futures_settle/spot_price?date=20240430
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 期货与现货股票对照表
+GET {{baseUrl}}/ak/futures_settle/spot_stock?symbol=能源
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 全球外盘期货实时行情
+GET {{baseUrl}}/ak/futures_settle/global_spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### 库存、资讯与指数接口
+### ============================================================
+
+### COMEX 黄金堆存数据
+GET {{baseUrl}}/ak/futures_settle/comex_inventory?symbol=黄金
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富国内期货库存
+GET {{baseUrl}}/ak/futures_settle/inventory_em?symbol=a
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 上海金属网期货快讯
+GET {{baseUrl}}/ak/futures_settle/news_shmet?symbol=铜
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中证商品期货指数
+GET {{baseUrl}}/ak/futures_settle/index_ccidx?symbol=中证商品期货指数
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富期货交易规则与保证金参数
+GET {{baseUrl}}/ak/futures_settle/rule_em
+Authorization: Bearer {{token}}
+Content-Type: application/json

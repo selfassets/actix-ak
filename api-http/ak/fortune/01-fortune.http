@@ -1,0 +1,36 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 富豪榜与财富指数接口
+### ============================================================
+
+### 500 强历年排行
+GET {{baseUrl}}/ak/fortune/rank?year=2023
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 彭博亿万富豪指数
+GET {{baseUrl}}/ak/fortune/bloomberg_billionaires
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 历史彭博亿万富豪指数
+GET {{baseUrl}}/ak/fortune/bloomberg_billionaires_hist?year=2021
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 福布斯中国创投人榜单
+GET {{baseUrl}}/ak/fortune/forbes_rank?symbol=2021福布斯中国创投人100
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 胡润百富榜
+GET {{baseUrl}}/ak/fortune/hurun_rank?year=2023&indicator=胡润百富榜
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新财富 500 富人榜
+GET {{baseUrl}}/ak/fortune/xincaifu_rank?year=2022
+Authorization: Bearer {{token}}
+Content-Type: application/json

@@ -1,0 +1,26 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 国家统计局与宏观情绪接口
+### ============================================================
+
+### 中国宏观杠杆率
+GET {{baseUrl}}/ak/macro/cnbs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 外汇多空情绪
+GET {{baseUrl}}/ak/macro/fx_sentiment?start_date=20231011&end_date=20231017
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 国家统计局全国多维时间序列（月度数据）
+GET {{baseUrl}}/ak/macro/china_nbs_nation?kind=月度数据&path=A0101
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 国家统计局省级及城市多维数据
+GET {{baseUrl}}/ak/macro/china_nbs_region?kind=分省月度数据&path=A0101
+Authorization: Bearer {{token}}
+Content-Type: application/json

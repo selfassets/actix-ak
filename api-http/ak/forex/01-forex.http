@@ -1,0 +1,16 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 外汇行情接口
+### ============================================================
+
+### 东方财富外汇实时行情
+GET {{baseUrl}}/ak/forex/spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富外汇历史行情 - USDCNH
+GET {{baseUrl}}/ak/forex/hist_em?symbol=USDCNH
+Authorization: Bearer {{token}}
+Content-Type: application/json

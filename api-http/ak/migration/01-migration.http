@@ -1,0 +1,16 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 百度迁徙接口
+### ============================================================
+
+### 百度迁徙地区迁入/迁出 Top100
+GET {{baseUrl}}/ak/event/migration_area_baidu?area=重庆市&indicator=move_in&date=20230922
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 百度迁徙规模历史曲线
+GET {{baseUrl}}/ak/event/migration_scale_baidu?area=广州市&indicator=move_in
+Authorization: Bearer {{token}}
+Content-Type: application/json

@@ -1,0 +1,313 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 基金名称、申购与实时行情
+### ============================================================
+
+### 基金名称列表
+GET {{baseUrl}}/ak/fund/name_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金申购状态
+GET {{baseUrl}}/ak/fund/purchase_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ETF 实时行情
+GET {{baseUrl}}/ak/fund/etf_spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 开放式基金排行
+GET {{baseUrl}}/ak/fund/open_fund_rank_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金经理信息
+GET {{baseUrl}}/ak/fund/manager_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### LOF 实时行情
+GET {{baseUrl}}/ak/fund/lof_spot_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金持仓明细
+GET {{baseUrl}}/ak/fund/portfolio_hold_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金评级汇总
+GET {{baseUrl}}/ak/fund/rating_all
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金分红数据
+GET {{baseUrl}}/ak/fund/fh_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金规模
+GET {{baseUrl}}/ak/fund/aum_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金规模变化趋势
+GET {{baseUrl}}/ak/fund/aum_trend_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金净值估算
+GET {{baseUrl}}/ak/fund/value_estimation_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新发基金列表
+GET {{baseUrl}}/ak/fund/new_found_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金规模变动
+GET {{baseUrl}}/ak/fund/scale_change_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金持有人结构
+GET {{baseUrl}}/ak/fund/hold_structure_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金费率
+GET {{baseUrl}}/ak/fund/fee_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ETF 历史行情
+GET {{baseUrl}}/ak/fund/etf_hist_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### LOF 历史行情
+GET {{baseUrl}}/ak/fund/lof_hist_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金债券持仓
+GET {{baseUrl}}/ak/fund/portfolio_bond_hold_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金行业配置
+GET {{baseUrl}}/ak/fund/portfolio_industry_allocation_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 雪球基金基本信息
+GET {{baseUrl}}/ak/fund/individual_basic_info_xq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金指数信息
+GET {{baseUrl}}/ak/fund/info_index_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 开放式基金每日净值
+GET {{baseUrl}}/ak/fund/open_fund_daily_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 货币型基金每日收益
+GET {{baseUrl}}/ak/fund/money_fund_daily_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 场内基金排行
+GET {{baseUrl}}/ak/fund/exchange_rank_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金市场概况
+GET {{baseUrl}}/ak/fund/overview_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 雪球基金业绩表现
+GET {{baseUrl}}/ak/fund/individual_achievement_xq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 同花顺基金信息
+GET {{baseUrl}}/ak/fund/info_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 雪球基金盈利概率
+GET {{baseUrl}}/ak/fund/individual_profit_probability_xq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 雪球基金持仓明细
+GET {{baseUrl}}/ak/fund/individual_detail_hold_xq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### 基金排行榜与管理人信息
+### ============================================================
+
+### 货币型基金排行
+GET {{baseUrl}}/ak/fund/money_rank_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 理财型基金排行
+GET {{baseUrl}}/ak/fund/lcx_rank_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港基金排行
+GET {{baseUrl}}/ak/fund/hk_rank_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金业协会会员信息
+GET {{baseUrl}}/ak/fund/amac_member_info
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金业协会管理人信息
+GET {{baseUrl}}/ak/fund/amac_manager_info
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### 基金公告、报告与持仓变动
+### ============================================================
+
+### 基金分红公告
+GET {{baseUrl}}/ak/fund/announcement_dividend_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金定期报告公告
+GET {{baseUrl}}/ak/fund/announcement_report_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金人员变动公告
+GET {{baseUrl}}/ak/fund/announcement_personnel_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯基金行业配置报告
+GET {{baseUrl}}/ak/fund/report_industry_allocation_cninfo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金持仓变动
+GET {{baseUrl}}/ak/fund/portfolio_change_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### ETF 分类、规模与基金评级
+### ============================================================
+
+### 新浪 ETF 分类
+GET {{baseUrl}}/ak/fund/etf_category_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 上交所 ETF 规模
+GET {{baseUrl}}/ak/fund/etf_scale_sse
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 深交所 ETF 规模
+GET {{baseUrl}}/ak/fund/etf_scale_szse
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪开放式基金规模
+GET {{baseUrl}}/ak/fund/scale_open_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯基金资产配置报告
+GET {{baseUrl}}/ak/fund/report_asset_allocation_cninfo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯基金股票持仓报告
+GET {{baseUrl}}/ak/fund/report_stock_cninfo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金股票持仓排行
+GET {{baseUrl}}/ak/fund/stock_position_lg
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金平衡持仓排行
+GET {{baseUrl}}/ak/fund/balance_position_lg
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金灵活持仓排行
+GET {{baseUrl}}/ak/fund/linghuo_position_lg
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 上海证券基金评级
+GET {{baseUrl}}/ak/fund/rating_sh
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 招商证券基金评级
+GET {{baseUrl}}/ak/fund/rating_zs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 济安金信基金评级
+GET {{baseUrl}}/ak/fund/rating_ja
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金规模历史数据
+GET {{baseUrl}}/ak/fund/aum_hist_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 同花顺新发基金
+GET {{baseUrl}}/ak/fund/new_found_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 雪球基金综合分析
+GET {{baseUrl}}/ak/fund/individual_analysis_xq
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 同花顺 ETF 分类
+GET {{baseUrl}}/ak/fund/etf_category_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金现金流数据
+GET {{baseUrl}}/ak/fund/cf_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 基金分红排行
+GET {{baseUrl}}/ak/fund/fh_rank_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪封闭式基金规模
+GET {{baseUrl}}/ak/fund/scale_close_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json

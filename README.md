@@ -1,6 +1,6 @@
 # Actix-AK
 
-一个使用 Actix-web 框架开发的类似 GitHub akshare 的后端服务，提供股票和期货数据查询API。
+一个使用 Actix-web 框架开发的 AkShare 风格数据服务，提供股票、期货及银行、债券、外汇、宏观经济等金融数据 API。
 
 > ⚠️ **免责声明**: 本项目仅供学习和研究使用，不构成任何投资建议。数据来源于公开API，准确性和实时性不作保证，请勿用于实际交易决策。
 
@@ -10,6 +10,7 @@
 - 📊 股票信息查询
 - 🔮 期货实时数据查询（新浪数据源）
 - 🌍 外盘期货实时行情（LME金属、COMEX贵金属等）
+- 🏦 银行、债券、外汇、基金、数字货币及宏观经济等 AK 数据接口
 - 📈 历史数据获取
 - 🔍 股票/期货列表查询
 - 📋 商品期权手续费查询
@@ -69,19 +70,19 @@ GET /api/v1/ak/article_rlab_rv?symbol=39693
 #### 获取股票列表
 
 ```
-GET /api/v1/stocks?limit=10
+GET /api/v1/ak/stocks?limit=10
 ```
 
 #### 获取单个股票信息
 
 ```
-GET /api/v1/stocks/{symbol}
+GET /api/v1/ak/stocks/{symbol}
 ```
 
 #### 获取股票历史数据
 
 ```
-GET /api/v1/stocks/{symbol}/history?start_date=2024-01-01&end_date=2024-01-31&limit=30
+GET /api/v1/ak/stocks/{symbol}/history?limit=30
 ```
 
 ### 期货相关接口
@@ -89,31 +90,31 @@ GET /api/v1/stocks/{symbol}/history?start_date=2024-01-01&end_date=2024-01-31&li
 #### 获取期货列表（主力合约）
 
 ```
-GET /api/v1/futures?exchange=DCE&limit=10
+GET /api/v1/ak/futures?exchange=DCE&limit=10
 ```
 
 #### 获取单个期货合约信息
 
 ```
-GET /api/v1/futures/{symbol}
+GET /api/v1/ak/futures/{symbol}
 ```
 
 #### 获取期货历史数据
 
 ```
-GET /api/v1/futures/{symbol}/history?start_date=2024-01-01&end_date=2024-01-31&limit=30
+GET /api/v1/ak/futures/{symbol}/history?limit=30
 ```
 
 #### 获取支持的交易所列表
 
 ```
-GET /api/v1/futures/exchanges
+GET /api/v1/ak/futures/exchanges
 ```
 
 #### 批量获取期货数据
 
 ```
-POST /api/v1/futures/batch
+POST /api/v1/ak/futures/batch
 Content-Type: application/json
 
 ["CU2405", "AL2405", "ZN2405"]
@@ -122,13 +123,13 @@ Content-Type: application/json
 #### 获取外盘期货品种列表
 
 ```
-GET /api/v1/futures/foreign/symbols
+GET /api/v1/ak/futures/foreign/symbols
 ```
 
 #### 获取外盘期货实时行情
 
 ```
-POST /api/v1/futures/foreign/realtime
+POST /api/v1/ak/futures/foreign/realtime
 Content-Type: application/json
 
 ["CAD", "AHD", "ZSD", "NID"]
@@ -139,6 +140,17 @@ Content-Type: application/json
 - **LME金属**: CAD(伦铜), AHD(伦铝), ZSD(伦锌), NID(伦镍), PBD(伦铅), SND(伦锡)
 - **COMEX贵金属**: GC(黄金), SI(白银)
 - **NYMEX能源**: CL(原油)
+
+#### 期货结算与现货专题数据
+
+交易所结算价、期转现、期货库存及现货基差等接口统一使用 `/api/v1/ak/futures_settle` 路径前缀。
+
+```text
+GET /api/v1/ak/futures_settle/settle_shfe?date=20240102
+GET /api/v1/ak/futures_settle/spot_price?date=20240430
+```
+
+接口列表和参数说明见[期货结算与现货专题文档](docs/ak/futures_settle/01-futures_settle.md)。
 
 ### 商品期权手续费
 
@@ -156,7 +168,7 @@ fee_df = ak.option_fee_9qihuo(symbol="工业硅期权")
 print(fee_df)
 ```
 
-完整字段说明、参数规则及异常处理请参阅 [商品期权手续费文档](docs/04-option.md)。
+完整字段说明、参数规则及异常处理请参阅 [商品期权手续费文档](docs/ak/option/01-option-fees.md)。
 
 ## 期货合约代码说明
 
@@ -204,57 +216,58 @@ cargo run --features swagger
 curl http://127.0.0.1:8080/api/v1/health
 
 # 获取期货列表
-curl http://127.0.0.1:8080/api/v1/futures
+curl http://127.0.0.1:8080/api/v1/ak/futures
 
 # 获取铜期货主力合约信息
-curl http://127.0.0.1:8080/api/v1/futures/CU2405
+curl http://127.0.0.1:8080/api/v1/ak/futures/CU2405
 
 # 获取大商所期货列表
-curl "http://127.0.0.1:8080/api/v1/futures?exchange=DCE&limit=5"
+curl "http://127.0.0.1:8080/api/v1/ak/futures?exchange=DCE&limit=5"
 
 # 获取交易所列表
-curl http://127.0.0.1:8080/api/v1/futures/exchanges
+curl http://127.0.0.1:8080/api/v1/ak/futures/exchanges
 
 # 批量获取期货数据
-curl -X POST http://127.0.0.1:8080/api/v1/futures/batch \
+curl -X POST http://127.0.0.1:8080/api/v1/ak/futures/batch \
   -H "Content-Type: application/json" \
   -d '["CU2405", "AL2405", "ZN2405"]'
 
 # 获取外盘期货品种列表
-curl http://127.0.0.1:8080/api/v1/futures/foreign/symbols
+curl http://127.0.0.1:8080/api/v1/ak/futures/foreign/symbols
 
 # 获取外盘期货实时行情（LME金属）
-curl -X POST http://127.0.0.1:8080/api/v1/futures/foreign/realtime \
+curl -X POST http://127.0.0.1:8080/api/v1/ak/futures/foreign/realtime \
   -H "Content-Type: application/json" \
   -d '["CAD", "AHD", "ZSD", "NID"]'
 
 # 获取期货历史数据
-curl "http://127.0.0.1:8080/api/v1/futures/CU2405/history?limit=10"
+curl "http://127.0.0.1:8080/api/v1/ak/futures/CU2405/history?limit=10"
 ```
 
 ## 项目结构
 
 ```
 src/
-├── main.rs              # 应用入口
-├── config.rs            # 配置加载
-├── handlers/            # HTTP处理器
-│   ├── mod.rs
-│   ├── health.rs        # 健康检查
-│   ├── stock.rs         # 股票相关接口
-│   ├── futures.rs       # 期货相关接口
-│   └── openapi.rs       # OpenAPI 文档定义（swagger feature）
-├── middleware/          # 中间件
-│   └── api_key.rs       # API Key 认证
-├── models/              # 数据模型
-│   ├── mod.rs
-│   ├── stock.rs         # 股票数据结构
-│   ├── futures.rs       # 期货数据结构
-│   └── response.rs      # API响应结构
-└── services/            # 业务逻辑
-    ├── mod.rs
-    ├── stock.rs         # 股票数据服务
-    └── futures/         # 期货数据服务
+├── main.rs                  # 应用入口
+├── config.rs                # 配置加载
+├── modules/
+│   ├── mod.rs               # 挂载 /api/v1 路由
+│   ├── health/              # 健康检查模块
+│   ├── api_docs/            # OpenAPI 文档（swagger feature）
+│   └── ak/
+│       ├── api.rs           # AK 子模块路由聚合
+│       ├── dto.rs           # AK 通用 DTO
+│       ├── service.rs       # AK 通用业务逻辑
+│       ├── bank/            # 银行业务
+│       ├── bond/             # 债券业务
+│       ├── futures/          # 期货行情与数据
+│       ├── futures_settle/   # 期货结算及期现专题
+│       ├── stock/            # 股票业务
+│       └── ...               # 外汇、宏观、基金等业务模块
+└── shared/
+    ├── dto/                  # 通用响应 DTO
+    ├── middleware/           # 共享中间件
+    └── service/              # 共享服务
 ```
 
 ## 数据源说明
@@ -269,8 +282,7 @@ src/
 
 ### 股票数据
 
-- **当前版本**: 使用模拟数据
-- **扩展计划**: 可集成新浪、腾讯等股票API
+- **股票列表、实时行情与历史 K 线**: 通过新浪财经接口获取
 
 ## 扩展功能
 

@@ -4,18 +4,16 @@
 //! 数据来源：新浪财经、100ppi、99期货网等
 
 mod config; // 配置模块
-mod handlers; // HTTP 请求处理器
-mod middleware; // 中间件
-mod models; // 数据模型定义
-mod services; // 业务逻辑服务
+mod modules; // 按业务模块组织的接口、服务和 DTO
+mod shared; // 跨模块共享能力
 
 use actix_cors::Cors;
 use actix_web::{middleware::Logger, App, HttpServer};
 use env_logger::Env;
 
 use crate::config::AppConfig;
-use crate::middleware::ApiKeyMiddleware;
-use crate::services::registry_client::RegistryClient;
+use crate::shared::middleware::ApiKeyMiddleware;
+use crate::shared::service::registry_client::RegistryClient;
 
 // Swagger 相关导入（仅在启用 swagger feature 时编译）
 #[cfg(feature = "swagger")]
@@ -87,13 +85,13 @@ async fn main() -> std::io::Result<()> {
             .wrap(ApiKeyMiddleware::new(api_key.clone()))
             .wrap(Logger::default())
             .wrap(cors)
-            .configure(handlers::config);
+            .configure(modules::config);
 
         // 条件挂载 Swagger UI（仅在启用 swagger feature 时）
         #[cfg(feature = "swagger")]
         let app = app.service(SwaggerUi::new("/swagger-ui/{_:.*}").url(
             "/api-docs/openapi.json",
-            handlers::openapi::ApiDoc::openapi(),
+            modules::api_docs::openapi::ApiDoc::openapi(),
         ));
 
         app

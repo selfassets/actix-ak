@@ -1,0 +1,36 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 能源与碳交易接口
+### ============================================================
+
+### 汽柴油历史调价
+GET {{baseUrl}}/ak/energy/oil_hist
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 汽柴油调价地区明细
+GET {{baseUrl}}/ak/energy/oil_detail?date=2024-01-18
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 国内碳排放交易行情
+GET {{baseUrl}}/ak/energy/carbon_domestic?symbol=湖北
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 北京碳交易所公开交易数据
+GET {{baseUrl}}/ak/energy/carbon_bj
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 深圳碳交易所交易数据
+GET {{baseUrl}}/ak/energy/carbon_sz
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧盟碳交易数据
+GET {{baseUrl}}/ak/energy/carbon_eu
+Authorization: Bearer {{token}}
+Content-Type: application/json

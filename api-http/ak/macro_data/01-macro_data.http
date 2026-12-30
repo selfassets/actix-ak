@@ -1,0 +1,649 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### 宏观经济接口
+### ============================================================
+
+### 中国 GDP 增长数据
+GET {{baseUrl}}/ak/macro/china_gdp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 CPI 数据
+GET {{baseUrl}}/ak/macro/china_cpi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 PPI 数据
+GET {{baseUrl}}/ak/macro/china_ppi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 PMI 数据
+GET {{baseUrl}}/ak/macro/china_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国社会融资规模
+GET {{baseUrl}}/ak/macro/china_shrzgm
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 M2 货币供应量
+GET {{baseUrl}}/ak/macro/china_m2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 LPR 利率历史
+GET {{baseUrl}}/ak/macro/china_lpr
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国非农就业人口变动
+GET {{baseUrl}}/ak/macro/usa_non_farm
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国失业率
+GET {{baseUrl}}/ak/macro/usa_unemployment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 CPI 数据
+GET {{baseUrl}}/ak/macro/usa_cpi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 GDP 数据
+GET {{baseUrl}}/ak/macro/usa_gdp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国央行基准利率决议
+GET {{baseUrl}}/ak/macro/bank_china_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美联储基准利率决议
+GET {{baseUrl}}/ak/macro/bank_usa_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧洲央行基准利率决议
+GET {{baseUrl}}/ak/macro/bank_euro_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 日本央行基准利率决议
+GET {{baseUrl}}/ak/macro/bank_japan_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+### 新西兰联储利率决议
+GET {{baseUrl}}/ak/macro/bank_newzealand_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 瑞士央行利率决议
+GET {{baseUrl}}/ak/macro/bank_switzerland_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国央行利率决议
+GET {{baseUrl}}/ak/macro/bank_english_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 澳洲联储利率决议
+GET {{baseUrl}}/ak/macro/bank_australia_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 俄罗斯央行利率决议
+GET {{baseUrl}}/ak/macro/bank_russia_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 印度央行利率决议
+GET {{baseUrl}}/ak/macro/bank_india_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巴西央行利率决议
+GET {{baseUrl}}/ak/macro/bank_brazil_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国出口年率
+GET {{baseUrl}}/ak/macro/china_exports_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国进口年率
+GET {{baseUrl}}/ak/macro/china_imports_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国贸易帐
+GET {{baseUrl}}/ak/macro/china_trade_balance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国工业增加值年率
+GET {{baseUrl}}/ak/macro/china_industrial_production_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 ADP 就业人数
+GET {{baseUrl}}/ak/macro/usa_adp_employment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国初请失业金人数
+GET {{baseUrl}}/ak/macro/usa_initial_jobless
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 PPI 生产者物价指数
+GET {{baseUrl}}/ak/macro/usa_ppi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧元区 GDP 季率
+GET {{baseUrl}}/ak/macro/euro_gdp_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 黄金 ETF 持仓
+GET {{baseUrl}}/ak/macro/cons_gold
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ============================================================
+### 其余宏观指标
+### ============================================================
+
+### 中国财新制造业 PMI 年度数据
+GET {{baseUrl}}/ak/macro/china_cx_pmi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国财新服务业 PMI 年度数据
+GET {{baseUrl}}/ak/macro/china_cx_services_pmi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国非制造业 PMI
+GET {{baseUrl}}/ak/macro/china_non_man_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国外汇储备年度数据
+GET {{baseUrl}}/ak/macro/china_fx_reserves_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 ISM PMI
+GET {{baseUrl}}/ak/macro/usa_ism_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国零售销售
+GET {{baseUrl}}/ak/macro/usa_retail_sales
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国工业生产
+GET {{baseUrl}}/ak/macro/usa_industrial_production
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧元区 CPI 年率
+GET {{baseUrl}}/ak/macro/euro_cpi_yoy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国 IFO 商业景气指数
+GET {{baseUrl}}/ak/macro/germany_ifo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 GDP 季度数据
+GET {{baseUrl}}/ak/macro/uk_gdp_quarterly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 澳大利亚失业率
+GET {{baseUrl}}/ak/macro/australia_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 白银 ETF 持仓
+GET {{baseUrl}}/ak/macro/cons_silver
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### OPEC 月度数据
+GET {{baseUrl}}/ak/macro/cons_opec_month
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 CPI 月度数据
+GET {{baseUrl}}/ak/macro/usa_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国核心 CPI 月度数据
+GET {{baseUrl}}/ak/macro/usa_core_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国核心 PCE 物价指数
+GET {{baseUrl}}/ak/macro/usa_core_pce_price
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国贸易帐
+GET {{baseUrl}}/ak/macro/usa_trade_balance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 API 原油库存
+GET {{baseUrl}}/ak/macro/usa_api_crude_stock
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 PMI
+GET {{baseUrl}}/ak/macro/usa_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 ISM 非制造业 PMI
+GET {{baseUrl}}/ak/macro/usa_ism_non_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国新屋开工
+GET {{baseUrl}}/ak/macro/usa_house_starts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国新屋销售
+GET {{baseUrl}}/ak/macro/usa_new_home_sales
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国营建许可
+GET {{baseUrl}}/ak/macro/usa_building_permits
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国消费者信心指数
+GET {{baseUrl}}/ak/macro/usa_cb_consumer_confidence
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国密歇根消费者信心指数
+GET {{baseUrl}}/ak/macro/usa_michigan_consumer_sentiment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧元区工业生产月率
+GET {{baseUrl}}/ak/macro/euro_industrial_production_mom
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧元区制造业 PMI
+GET {{baseUrl}}/ak/macro/euro_manufacturing_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧元区服务业 PMI
+GET {{baseUrl}}/ak/macro/euro_services_pmi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧元区 ZEW 经济景气指数
+GET {{baseUrl}}/ak/macro/euro_zew_economic_sentiment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国 CPI 月率
+GET {{baseUrl}}/ak/macro/germany_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国 GDP
+GET {{baseUrl}}/ak/macro/germany_gdp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 CPI 月率
+GET {{baseUrl}}/ak/macro/uk_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国失业率
+GET {{baseUrl}}/ak/macro/uk_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 澳大利亚零售销售月率
+GET {{baseUrl}}/ak/macro/australia_retail_rate_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 澳大利亚 PPI 季率
+GET {{baseUrl}}/ak/macro/australia_ppi_quarterly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大失业率
+GET {{baseUrl}}/ak/macro/canada_unemployment_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 日本 CPI 年率
+GET {{baseUrl}}/ak/macro/japan_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 瑞士 CPI 年率
+GET {{baseUrl}}/ak/macro/swiss_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 瑞士采购经理人指数
+GET {{baseUrl}}/ak/macro/swiss_svme
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国城镇调查失业率
+GET {{baseUrl}}/ak/macro/china_urban_unemployment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国社会消费品零售总额
+GET {{baseUrl}}/ak/macro/china_consumer_goods_retail
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 CPI 月度数据
+GET {{baseUrl}}/ak/macro/china_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 PPI 年度数据
+GET {{baseUrl}}/ak/macro/china_ppi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 PMI 年度数据
+GET {{baseUrl}}/ak/macro/china_pmi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国 M2 年度数据
+GET {{baseUrl}}/ak/macro/china_m2_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国成屋签约销售指数
+GET {{baseUrl}}/ak/macro/usa_pending_home_sales
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国成屋销售
+GET {{baseUrl}}/ak/macro/usa_exist_home_sales
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国商业库存
+GET {{baseUrl}}/ak/macro/usa_business_inventories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国工厂订单
+GET {{baseUrl}}/ak/macro/usa_factory_orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大 CPI 年率
+GET {{baseUrl}}/ak/macro/canada_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 澳大利亚 CPI 季率
+GET {{baseUrl}}/ak/macro/australia_cpi_quarterly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国贸易帐
+GET {{baseUrl}}/ak/macro/uk_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 日本核心 CPI 年率
+GET {{baseUrl}}/ak/macro/japan_core_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 上市公司融资数据
+GET {{baseUrl}}/ak/macro/stock_finance
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港 CPI
+GET {{baseUrl}}/ak/macro/china_hk_cpi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港失业率
+GET {{baseUrl}}/ak/macro/china_hk_rate_of_unemployment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港 GDP
+GET {{baseUrl}}/ak/macro/china_hk_gbp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港贸易差额
+GET {{baseUrl}}/ak/macro/china_hk_trade_diff_ratio
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧洲央行存款利率
+GET {{baseUrl}}/ak/macro/euro_deposit_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 欧洲央行边际贷款利率
+GET {{baseUrl}}/ak/macro/euro_marginal_lending_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大央行基准利率
+GET {{baseUrl}}/ak/macro/bank_canada_interest_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国耐用品订单
+GET {{baseUrl}}/ak/macro/usa_durable_goods_orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国个人消费支出
+GET {{baseUrl}}/ak/macro/usa_personal_spending
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国固定资产投资
+GET {{baseUrl}}/ak/macro/china_gdzctz
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国进出口总额
+GET {{baseUrl}}/ak/macro/china_hgjck
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国财政收入
+GET {{baseUrl}}/ak/macro/china_czsr
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国外汇储备
+GET {{baseUrl}}/ak/macro/china_whxd
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国消费者信心指数
+GET {{baseUrl}}/ak/macro/china_xfzxx
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国存款准备金率
+GET {{baseUrl}}/ak/macro/china_reserve_requirement_ratio
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大零售销售月率
+GET {{baseUrl}}/ak/macro/canada_retail_rate_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国零售销售月率
+GET {{baseUrl}}/ak/macro/germany_retail_sale_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国零售销售月率
+GET {{baseUrl}}/ak/macro/uk_retail_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 瑞士贸易帐
+GET {{baseUrl}}/ak/macro/swiss_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国贸易帐（经季节调整）
+GET {{baseUrl}}/ak/macro/germany_trade_adjusted
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大贸易帐
+GET {{baseUrl}}/ak/macro/canada_trade
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 瑞士 GDP 年率
+GET {{baseUrl}}/ak/macro/swiss_gbd_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 Halifax 房价月率
+GET {{baseUrl}}/ak/macro/uk_halifax_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 Halifax 房价年率
+GET {{baseUrl}}/ak/macro/uk_halifax_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 Rightmove 房价月率
+GET {{baseUrl}}/ak/macro/uk_rightmove_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 Rightmove 房价年率
+GET {{baseUrl}}/ak/macro/uk_rightmove_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国零售销售年率
+GET {{baseUrl}}/ak/macro/germany_retail_sale_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大新屋开工率
+GET {{baseUrl}}/ak/macro/canada_new_house_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大央行利率
+GET {{baseUrl}}/ak/macro/canada_bank_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港私人住宅楼宇成交量
+GET {{baseUrl}}/ak/macro/china_hk_building_volume
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 香港私人住宅楼宇成交金额
+GET {{baseUrl}}/ak/macro/china_hk_building_amount
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大核心 CPI 年率
+GET {{baseUrl}}/ak/macro/canada_core_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大核心 CPI 月率
+GET {{baseUrl}}/ak/macro/canada_core_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 加拿大 CPI 月率
+GET {{baseUrl}}/ak/macro/canada_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国核心 CPI 年率
+GET {{baseUrl}}/ak/macro/uk_core_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国核心 CPI 月率
+GET {{baseUrl}}/ak/macro/uk_core_cpi_monthly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 英国 CPI 年率
+GET {{baseUrl}}/ak/macro/uk_cpi_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 德国 GDP 年率
+GET {{baseUrl}}/ak/macro/germany_gdp_yearly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国石油钻井总数
+GET {{baseUrl}}/ak/macro/usa_rig_count
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 美国 EIA 原油库存变化
+GET {{baseUrl}}/ak/macro/usa_eia_crude_rate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国人民币贷款数据
+GET {{baseUrl}}/ak/macro/rmb_loan
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国人民币存款数据
+GET {{baseUrl}}/ak/macro/rmb_deposit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 万得宏观数据
+GET {{baseUrl}}/ak/macro/info_ws
+Authorization: Bearer {{token}}
+Content-Type: application/json
