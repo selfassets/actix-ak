@@ -13,13 +13,91 @@
 开发模式下启动服务可访问在线接口文档：
 
 ```bash
-cargo run --features swagger
+cargo run -p actix-ak --features swagger
 ```
 
 - **Swagger UI**: <http://localhost:8080/swagger-ui/>
 - **OpenAPI JSON**: <http://localhost:8080/api-docs/openapi.json>
 
 > 注：Swagger UI 路径不需要 Token 认证
+
+## 本地启动
+
+项目包含 Rust API 后端和 Next.js Web 前端。当前需要安装 Rust、Cargo 和 pnpm。
+
+### 启动 API 后端
+
+在项目根目录执行：
+
+```bash
+cd /Users/macmima1234/Documents/GitHub/actix-ak
+cargo run -p actix-ak
+```
+
+启用 Swagger UI：
+
+```bash
+cargo run -p actix-ak --features swagger
+```
+
+服务默认监听 `http://127.0.0.1:8080`，配置文件为项目根目录下的 `config.json`。可以通过环境变量覆盖配置，例如：
+
+```bash
+API_KEY=12345678 SERVER_PORT=8080 cargo run -p actix-ak
+```
+
+验证服务：
+
+```bash
+curl http://127.0.0.1:8080/api/v1/health
+```
+
+### 启动 Web 前端
+
+新开一个终端，在项目根目录执行：
+
+```bash
+cd web
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+前端默认访问 <http://localhost:3000>。在 `.env.local` 中配置后端地址：
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+NEXT_PUBLIC_API_TOKEN=12345678
+```
+
+详细说明参见 [前端项目](web/01-web.md)。
+
+### 使用 Docker 启动后端和注册中心
+
+在项目根目录执行：
+
+```bash
+docker compose up --build
+```
+
+该命令会启动：
+
+- API 后端：<http://localhost:8080>
+- 注册中心：<http://localhost:8081>
+
+停止服务：
+
+```bash
+docker compose down
+```
+
+如只需启动注册中心：
+
+```bash
+cargo run -p registry-server
+```
+
+详细说明参见 [注册中心](registry/01-registry.md)。
 
 ## 目录
 
