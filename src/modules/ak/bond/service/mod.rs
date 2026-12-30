@@ -6,7 +6,7 @@ pub(super) use crate::modules::ak::bond::dto::{
     BondAvailableIndexItem, BondBuyBackItem, BondCbAdjLogJslItem, BondCbProfileItem,
     BondCbondIndexItem, BondCbondQuery, BondChinaCloseReturnItem, BondChinaMoneyItem,
     BondChinaYieldItem, BondCovComparisonItem, BondCovInfoThsItem, BondDebtNafmiiItem,
-    BondGbKlineItem, BondInfoCmItem, BondInfoCmQueryItem, BondInfoDetailCmItem,
+    BondGbKlineItem, BondInfoCmItem, BondInfoCmQuery, BondInfoCmQueryItem, BondInfoDetailCmItem,
     BondIssueCninfoItem, BondJslItem, BondQuery, BondSpotDealItem, BondSpotQuoteItem,
     BondSseSummaryItem, BondZhCovSpotItem, BondZhCovValueAnalysisItem, BondZhHsSpotItem,
     BondZhUsRateItem,
@@ -18,6 +18,9 @@ pub use market::*;
 pub mod rates;
 pub use rates::*;
 pub mod convertibles;
+pub mod extra_convertibles;
+pub mod extra_indices;
+pub mod extra_issue;
 pub use convertibles::*;
 pub mod information;
 pub use information::*;

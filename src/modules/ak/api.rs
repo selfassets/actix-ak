@@ -5,8 +5,8 @@
 use super::dto::{EpuIndexQuery, FredQuery, OmanRvQuery, OmanRvShortQuery, RlabRvQuery};
 use super::service as ak;
 use super::{
-    bank, bond, cal, crypto, currency, energy, forex, fortune, fund, futures, futures_settle,
-    interest_rate, macro_cnbs, macro_data, migration, stock,
+    alternative, bank, bond, cal, crypto, currency, energy, forex, fortune, fund, futures,
+    futures_settle, interest_rate, macro_cnbs, macro_data, migration, stock,
 };
 use crate::shared::dto::ApiResponse;
 use actix_web::{web, HttpResponse, Result};
@@ -214,6 +214,7 @@ pub fn config(cfg: &mut web::ServiceConfig) {
             .configure(futures_settle::api::config)
             .configure(macro_cnbs::api::config)
             .configure(migration::api::config)
-            .configure(macro_data::api::config),
+            .configure(macro_data::api::config)
+            .configure(alternative::api::config),
     );
 }

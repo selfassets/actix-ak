@@ -227,7 +227,7 @@
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `symbol` | `string` | 否 | `"评级等级"` | 查询指标分类：选择范围 `{"主承销商", "债券类型", "息票类型", "发行年份", "评级等级"}` |
+| `symbol` | `string` | 否 | `"债券类型"` | 查询指标分类：选择范围 `{"主承销商", "债券类型", "息票类型", "发行年份", "评级等级"}` |
 
 ---
 
@@ -241,7 +241,16 @@
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `symbol` | `string` | 否 | `""` | 债券代码进行精确或模糊匹配过滤 |
+| `bond_name` | `string` | 否 | `""` | 债券名称 |
+| `bond_code` | `string` | 否 | `""` | 债券代码 |
+| `bond_issue` | `string` | 否 | `""` | 发行人/受托机构 |
+| `bond_type` | `string` | 否 | `""` | 债券类型；可用 `/info_cm_query?symbol=债券类型` 查询 |
+| `coupon_type` | `string` | 否 | `""` | 息票类型；可用 `/info_cm_query?symbol=息票类型` 查询 |
+| `issue_year` | `string` | 否 | `""` | 发行年份 |
+| `underwriter` | `string` | 否 | `""` | 主承销商名称 |
+| `grade` | `string` | 否 | `""` | 评级等级 |
+
+至少提供 `bond_type`、`bond_name` 或 `bond_code` 之一。
 
 ---
 
@@ -269,7 +278,7 @@
 
 | 参数名 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `symbol` | `string` | 否 | `"egfjh08154"` | 债券定义代码 bondDefinedCode |
+| `symbol` | `string` | 否 | `"24国开10"` | 债券简称；服务先查询债券定义代码再请求详情 |
 
 ---
 
@@ -396,6 +405,40 @@
 | `start_date` | `string` | 否 | `"20231101"` | 开始日期 YYYYMMDD |
 | `end_date` | `string` | 否 | `"20231101"` | 结束日期 YYYYMMDD |
 
+---
+
+## 与 AkShare `bond` 公共函数对应的补充接口
+
+以下接口按 Python 公共函数名提供独立路径；先前的简短兼容路径继续保留。
+
+| 接口 | 查询参数及默认值 |
+| :--- | :--- |
+| `/bond_available_index_cbond` | 无 |
+| `/bond_index_general_cbond` | `index_category=新综合指数`；`indicator=全价`；`period=总值` |
+| `/bond_treasury_index_cbond` | `indicator=财富`；`period=5Y` |
+| `/bond_new_composite_index_cbond` | `indicator=财富`；`period=总值` |
+| `/bond_composite_index_cbond` | `indicator=财富`；`period=总值` |
+| `/bond_zh_close_yield_map_cm` | 无 |
+| `/bond_zh_close_yield_cm` | `symbol=国债`；`period=1`；`start_date=20231101`；`end_date=20231101` |
+| `/bond_zh_us_yield_em` | `start_date=19901219` |
+| `/bond_gb_zh_sina` | `symbol=中国10年期国债` |
+| `/bond_gb_us_sina` | `symbol=美国10年期国债` |
+| `/treasury_issue_cninfo` | `start_date=20260914`；`end_date=20261113` |
+| `/local_government_issue_cninfo` | `start_date=20260914`；`end_date=20261113` |
+| `/corporate_issue_cninfo` | `start_date=20260914`；`end_date=20261113` |
+| `/cb_issue_cninfo` | `start_date=20260914`；`end_date=20261113` |
+| `/cb_conversion_cninfo` | 无 |
+| `/cb_list_ths` | 无 |
+| `/cb_jsl` | `cookie` 可选 |
+| `/cb_realtime_sina` | 无 |
+| `/cb_hist_min_em` | `symbol=sz128039`；`period=15`；`adjust=""`；`start_date=1979-09-01 09:32:00`；`end_date=2222-01-01 09:32:00` |
+| `/cb_pre_min_em` | `symbol=sh113570` |
+| `/cb_list_em` | 无 |
+| `/cb_info_em` | `symbol=123121`；`indicator=基本信息` |
+| `/zh_hs_page_count` | 无 |
+| `/zh_hs_realtime_sina` | `start_page=1`；`end_page=10` |
+
+日期参数使用 `YYYYMMDD`。指数类接口的可选类别、指标和期限参数以 Swagger 为准。
 
 
 

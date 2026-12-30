@@ -106,12 +106,12 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 ### 中国货币网债券信息查询参数 (评级等级/主承销商等)
-GET {{baseUrl}}/ak/bond/info_cm_query?symbol=评级等级
+GET {{baseUrl}}/ak/bond/info_cm_query?symbol=债券类型
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 ### 中国货币网债券信息列表
-GET {{baseUrl}}/ak/bond/info_cm
+GET {{baseUrl}}/ak/bond/info_cm?bond_name=24国开10
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -121,7 +121,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 ### 中国货币网单只债券详情
-GET {{baseUrl}}/ak/bond/info_detail_cm?symbol=egfjh08154
+GET {{baseUrl}}/ak/bond/info_detail_cm?symbol=24国开10
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -167,5 +167,125 @@ Content-Type: application/json
 
 ### 中国外汇交易中心收盘收益率曲线历史数据
 GET {{baseUrl}}/ak/bond/china_close_return?symbol=CYCC000&start_date=20231101&end_date=20231101
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中债可选指数列表（AkShare 函数路径）
+GET {{baseUrl}}/ak/bond/bond_available_index_cbond
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中债通用指数历史数据（AkShare 函数路径）
+GET {{baseUrl}}/ak/bond/bond_index_general_cbond?index_category=新综合指数&indicator=全价&period=总值
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中债国债指数
+GET {{baseUrl}}/ak/bond/bond_treasury_index_cbond?indicator=财富&period=5Y
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中债新综合指数
+GET {{baseUrl}}/ak/bond/bond_new_composite_index_cbond?indicator=财富&period=总值
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中债综合指数
+GET {{baseUrl}}/ak/bond/bond_composite_index_cbond?indicator=财富&period=总值
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国货币网收益率曲线类型列表
+GET {{baseUrl}}/ak/bond/bond_zh_close_yield_map_cm
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中国货币网收盘收益率曲线
+GET {{baseUrl}}/ak/bond/bond_zh_close_yield_cm?symbol=国债&period=1&start_date=20231101&end_date=20231101
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 中美国债收益率（东方财富）
+GET {{baseUrl}}/ak/bond/bond_zh_us_yield_em?start_date=19901219
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪中国国债收益率（AkShare 函数路径）
+GET {{baseUrl}}/ak/bond/bond_gb_zh_sina?symbol=中国10年期国债
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪美国国债收益率（AkShare 函数路径）
+GET {{baseUrl}}/ak/bond/bond_gb_us_sina?symbol=美国10年期国债
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯国债发行数据
+GET {{baseUrl}}/ak/bond/treasury_issue_cninfo?start_date=20260914&end_date=20261113
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯地方政府债发行数据
+GET {{baseUrl}}/ak/bond/local_government_issue_cninfo?start_date=20260914&end_date=20261113
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯公司债发行数据
+GET {{baseUrl}}/ak/bond/corporate_issue_cninfo?start_date=20260914&end_date=20261113
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯可转债发行数据
+GET {{baseUrl}}/ak/bond/cb_issue_cninfo?start_date=20260914&end_date=20261113
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 巨潮资讯可转债转股数据
+GET {{baseUrl}}/ak/bond/cb_conversion_cninfo
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 同花顺可转债列表
+GET {{baseUrl}}/ak/bond/cb_list_ths
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 集思录可转债列表（cookie 可选）
+GET {{baseUrl}}/ak/bond/cb_jsl
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪可转债实时行情
+GET {{baseUrl}}/ak/bond/cb_realtime_sina
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富可转债分钟行情
+GET {{baseUrl}}/ak/bond/cb_hist_min_em?symbol=sz128039&period=15&adjust=&start_date=1979-09-01%2009:32:00&end_date=2222-01-01%2009:32:00
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富可转债盘前行情
+GET {{baseUrl}}/ak/bond/cb_pre_min_em?symbol=sh113570
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富可转债列表
+GET {{baseUrl}}/ak/bond/cb_list_em
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 东方财富可转债详情（基本信息）
+GET {{baseUrl}}/ak/bond/cb_info_em?symbol=123121&indicator=基本信息
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪沪深债券总页数
+GET {{baseUrl}}/ak/bond/zh_hs_page_count
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 新浪沪深债券实时行情（第 1-10 页）
+GET {{baseUrl}}/ak/bond/zh_hs_realtime_sina?start_page=1&end_page=10
 Authorization: Bearer {{token}}
 Content-Type: application/json

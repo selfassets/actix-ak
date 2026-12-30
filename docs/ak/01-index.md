@@ -10,6 +10,7 @@ AK 模块按业务域提供金融数据接口，涵盖股票、期货、银行�
 
 | 源码模块 | API 路径 | 文档 |
 | :--- | :--- | :--- |
+| `alternative` | `/api/v1/ak/alternative` | [Alternative 数据源](alternative/01-alternative.md) |
 | `bank` | `/api/v1/ak/bank` | [银行监管](bank/01-bank.md) |
 | `bond` | `/api/v1/ak/bond` | [债券市场](bond/01-bond.md) |
 | `cal` | `/api/v1/ak/cal` | [量化计算](cal/01-cal.md) |

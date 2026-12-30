@@ -15,6 +15,9 @@ mod convertibles;
 pub use convertibles::*;
 mod information;
 pub use information::*;
+pub mod extra_convertibles;
+pub mod extra_indices;
+pub mod extra_issue;
 
 /// 配置债券路由
 ///
@@ -78,6 +81,9 @@ pub fn config(cfg: &mut web::ServiceConfig) {
             .route(
                 "/china_close_return",
                 web::get().to(get_bond_china_close_return),
-            ),
+            )
+            .configure(extra_indices::config)
+            .configure(extra_issue::register_routes)
+            .configure(extra_convertibles::config),
     );
 }

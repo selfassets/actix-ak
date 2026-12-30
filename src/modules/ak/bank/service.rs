@@ -97,7 +97,7 @@ pub async fn get_bank_fjcf_list(
     let mut result_list = Vec::new();
 
     for p in start_page..(start_page + fetch_pages) {
-        let res = client
+        let response = client
             .get(url)
             .query(&[
                 ("itemId", item_id),
@@ -105,25 +105,34 @@ pub async fn get_bank_fjcf_list(
                 ("pageIndex", &p.to_string()),
             ])
             .send()
-            .await;
+            .await
+            .map_err(|e| format!("请求 NFRA 行政处罚列表失败: {}", e))?;
 
-        if let Ok(response) = res {
-            if response.status().is_success() {
-                if let Ok(json_val) = response.json::<serde_json::Value>().await {
-                    if let Some(rows) = json_val["data"]["rows"].as_array() {
-                        for row in rows {
-                            result_list.push(BankFjcfListItem {
-                                doc_id: row["docId"].as_i64().map(|id| id.to_string()),
-                                doc_subtitle: row["docSubtitle"].as_str().map(|s| s.to_string()),
-                                publish_date: row["publishDate"].as_str().map(|s| s.to_string()),
-                                doc_file_url: row["docFileUrl"].as_str().map(|s| s.to_string()),
-                                doc_title: row["docTitle"].as_str().map(|s| s.to_string()),
-                                general_type: Some(row["generaltype"].clone()),
-                            });
-                        }
-                    }
-                }
-            }
+        if !response.status().is_success() {
+            return Err(format!(
+                "NFRA 行政处罚列表接口响应状态码: {}",
+                response.status()
+            ));
+        }
+        let json_val: serde_json::Value = response
+            .json()
+            .await
+            .map_err(|e| format!("解析 NFRA 行政处罚列表失败: {}", e))?;
+        let rows = json_val["data"]["rows"]
+            .as_array()
+            .ok_or_else(|| "NFRA 行政处罚列表缺少 data.rows 数组".to_string())?;
+        for row in rows {
+            result_list.push(BankFjcfListItem {
+                doc_id: row["docId"]
+                    .as_i64()
+                    .map(|id| id.to_string())
+                    .or_else(|| row["docId"].as_str().map(str::to_string)),
+                doc_subtitle: row["docSubtitle"].as_str().map(|s| s.to_string()),
+                publish_date: row["publishDate"].as_str().map(|s| s.to_string()),
+                doc_file_url: row["docFileUrl"].as_str().map(|s| s.to_string()),
+                doc_title: row["docTitle"].as_str().map(|s| s.to_string()),
+                general_type: Some(row["generaltype"].clone()),
+            });
         }
     }
 
@@ -155,20 +164,29 @@ pub async fn get_bank_fjcf_detail(
             doc_id
         );
 
-        let res = client.get(&detail_url).send().await;
-        if let Ok(response) = res {
-            if response.status().is_success() {
-                if let Ok(json_val) = response.json::<serde_json::Value>().await {
-                    let doc_clob = json_val["data"]["docClob"].as_str().unwrap_or("");
-                    let pub_date = json_val["data"]["publishDate"]
-                        .as_str()
-                        .map(|s| s.to_string());
+        let response = client
+            .get(&detail_url)
+            .send()
+            .await
+            .map_err(|e| format!("请求 NFRA 行政处罚详情失败（{}）: {}", doc_id, e))?;
+        if !response.status().is_success() {
+            return Err(format!(
+                "NFRA 行政处罚详情接口响应状态码（{}）: {}",
+                doc_id,
+                response.status()
+            ));
+        }
+        let json_val: serde_json::Value = response
+            .json()
+            .await
+            .map_err(|e| format!("解析 NFRA 行政处罚详情失败（{}）: {}", doc_id, e))?;
+        let doc_clob = json_val["data"]["docClob"].as_str().unwrap_or("");
+        let pub_date = json_val["data"]["publishDate"]
+            .as_str()
+            .map(|s| s.to_string());
 
-                    if let Some(detail) = parse_doc_clob_html(doc_clob, &doc_id, pub_date) {
-                        detail_list.push(detail);
-                    }
-                }
-            }
+        if let Some(detail) = parse_doc_clob_html(doc_clob, &doc_id, pub_date) {
+            detail_list.push(detail);
         }
     }
 

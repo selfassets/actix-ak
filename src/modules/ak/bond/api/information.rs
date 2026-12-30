@@ -11,9 +11,7 @@ use super::*;
         get,
         path = "/ak/bond/info_cm_query",
         tag = "bond",
-        params(
-            BondQuery
-        ),
+        params(BondQuery),
         responses(
             (status = 200, description = "成功获取中国货币网债券查询参数", body = ApiResponse<Vec<BondInfoCmQueryItem>>)
         )
@@ -35,15 +33,13 @@ pub async fn get_bond_info_cm_query(query: web::Query<BondQuery>) -> Result<Http
         get,
         path = "/ak/bond/info_cm",
         tag = "bond",
-        params(
-            BondQuery
-        ),
+        params(BondInfoCmQuery),
         responses(
             (status = 200, description = "成功获取中国货币网债券信息列表", body = ApiResponse<Vec<BondInfoCmItem>>)
         )
     )
 )]
-pub async fn get_bond_info_cm(query: web::Query<BondQuery>) -> Result<HttpResponse> {
+pub async fn get_bond_info_cm(query: web::Query<BondInfoCmQuery>) -> Result<HttpResponse> {
     match bond::get_bond_info_cm(query.into_inner()).await {
         Ok(data) => Ok(HttpResponse::Ok().json(ApiResponse::success(data))),
         Err(err) => Ok(HttpResponse::InternalServerError().json(ApiResponse::<()>::error(err))),

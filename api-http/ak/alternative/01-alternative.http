@@ -1,0 +1,201 @@
+@baseUrl = http://0.0.0.0:8080/api/v1
+@token = 12345678
+
+### ============================================================
+### Alternative 数据源接口
+### ============================================================
+
+### 河北省空气质量预报
+GET {{baseUrl}}/ak/alternative/air_quality_hebei
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网城市历史查询城市表
+GET {{baseUrl}}/ak/alternative/alternative_air_city_table_zhenqi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网城市监测点历史空气质量
+GET {{baseUrl}}/ak/alternative/alternative_air_quality_watch_point_zhenqi?city=杭州&start_date=20261112&end_date=20261113
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网城市历史空气质量
+GET {{baseUrl}}/ak/alternative/alternative_air_quality_hist_zhenqi?city=杭州&period=day&start_date=20260901&end_date=20261028
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网城市列表
+GET {{baseUrl}}/ak/alternative/alternative_air_city_list_zhenqi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网全国监测点实时空气质量
+GET {{baseUrl}}/ak/alternative/alternative_air_quality_point_zhenqi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网全国城市实时空气质量
+GET {{baseUrl}}/ak/alternative/alternative_air_quality_realtime_zhenqi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网全国城市空气质量预报
+GET {{baseUrl}}/ak/alternative/alternative_air_quality_forecast_zhenqi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 真气网城市 AQI 排行（实时）
+GET {{baseUrl}}/ak/alternative/alternative_air_quality_rank_zhenqi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 百度迁徙地区迁入/迁出详情（自动尝试最近 7 天）
+GET {{baseUrl}}/ak/alternative/migration_area_baidu?area=重庆市&indicator=move_in
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 百度迁徙规模历史曲线
+GET {{baseUrl}}/ak/alternative/migration_scale_baidu?area=广州市&indicator=move_in
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### NFRA 行政处罚数据总数
+GET {{baseUrl}}/ak/alternative/bank_fjcf_total_num?item=分局本级
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### NFRA 行政处罚总页数
+GET {{baseUrl}}/ak/alternative/bank_fjcf_total_page?item=分局本级&begin=1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### NFRA 行政处罚分页列表
+GET {{baseUrl}}/ak/alternative/bank_fjcf_page_url?page=5&item=分局本级&begin=1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### NFRA 行政处罚公开表详情
+GET {{baseUrl}}/ak/alternative/bank_penalty_nfra?page=5&item=分局本级&begin=1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CPCA 汽车市场总量
+GET {{baseUrl}}/ak/alternative/alternative_car_market_total_cpca?symbol=狭义乘用车&indicator=产量
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CPCA 汽车厂商排名
+GET {{baseUrl}}/ak/alternative/alternative_car_market_man_rank_cpca?symbol=狭义乘用车-累计&indicator=批发
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CPCA 汽车市场类别
+GET {{baseUrl}}/ak/alternative/alternative_car_market_cate_cpca?symbol=轿车&indicator=批发
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CPCA 汽车国别市场
+GET {{baseUrl}}/ak/alternative/alternative_car_market_country_cpca
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CPCA 汽车细分市场
+GET {{baseUrl}}/ak/alternative/alternative_car_market_segment_cpca?symbol=轿车
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CPCA 汽车燃料类型市场
+GET {{baseUrl}}/ak/alternative/alternative_car_market_fuel_cpca?symbol=整体市场
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Forbes 榜单
+GET {{baseUrl}}/ak/alternative/rank_forbes?symbol=2021福布斯中国创投人100
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Bloomberg 亿万富豪指数历史数据
+GET {{baseUrl}}/ak/alternative/billionaires_hist_bloomberg?year=2025
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 胡润排行榜
+GET {{baseUrl}}/ak/alternative/rank_hurun?indicator=胡润百富榜&year=2023
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 财富中文网世界 500 强
+GET {{baseUrl}}/ak/alternative/rank_fortune?year=2025
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 艺恩实时票房
+GET {{baseUrl}}/ak/alternative/alternative_movie_boxoffice_realtime_yien
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 艺恩每日票房（指定日期）
+GET {{baseUrl}}/ak/alternative/alternative_movie_boxoffice_daily_yien?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 艺恩月度票房
+GET {{baseUrl}}/ak/alternative/alternative_movie_boxoffice_monthly_yien?date=20240218
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 艺恩年度票房
+GET {{baseUrl}}/ak/alternative/alternative_movie_boxoffice_yearly_yien?date=20240218
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 艺恩年度首周票房
+GET {{baseUrl}}/ak/alternative/alternative_movie_boxoffice_yearly_first_week_yien?date=20261113
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 艺恩影院每日票房（指定日期）
+GET {{baseUrl}}/ak/alternative/alternative_movie_boxoffice_cinema_daily_yien?date=20261229
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 金十微博舆情时间段选项
+GET {{baseUrl}}/ak/alternative/alternative_weibo_stock_time_js
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 金十微博舆情报告
+GET {{baseUrl}}/ak/alternative/alternative_weibo_stock_report_js?time_period=CNHOUR12
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 思知智能问答
+GET {{baseUrl}}/ak/alternative/alternative_nlp_answer?question=人工智能
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### TapTap 游戏热玩榜
+GET {{baseUrl}}/ak/alternative/alternative_game_hot_rank_taptap?symbol=热玩榜
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 日出日落支持城市
+GET {{baseUrl}}/ak/alternative/sunrise_city_list
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 指定日期日出日落
+GET {{baseUrl}}/ak/alternative/alternative_sunrise_daily_tad?date=20240428&city=beijing
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 指定月份日出日落
+GET {{baseUrl}}/ak/alternative/alternative_sunrise_monthly_tad?date=20240428&city=beijing
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 央视新闻联播文字稿
+GET {{baseUrl}}/ak/alternative/alternative_news_cctv?date=20240424
+Authorization: Bearer {{token}}
+Content-Type: application/json

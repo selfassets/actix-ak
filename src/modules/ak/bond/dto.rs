@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 
 /// 债券查询参数
-#[derive(Debug, Serialize, Deserialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
 #[cfg_attr(feature = "swagger", derive(utoipa::IntoParams, utoipa::ToSchema))]
 pub struct BondQuery {
     /// 债券代码或分类标志，例如 "113527"、"中国10年期国债" 或 "204001"
@@ -14,6 +14,28 @@ pub struct BondQuery {
     pub start_date: Option<String>,
     /// 结束日期，格式 YYYYMMDD
     pub end_date: Option<String>,
+}
+
+/// 中国货币网债券信息查询条件。
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[cfg_attr(feature = "swagger", derive(utoipa::IntoParams, utoipa::ToSchema))]
+pub struct BondInfoCmQuery {
+    /// 债券简称。
+    pub bond_name: Option<String>,
+    /// 债券代码。
+    pub bond_code: Option<String>,
+    /// 发行人/受托机构。
+    pub bond_issue: Option<String>,
+    /// 债券类型，可通过 info_cm_query 查询可选项。
+    pub bond_type: Option<String>,
+    /// 息票类型，可通过 info_cm_query 查询可选项。
+    pub coupon_type: Option<String>,
+    /// 发行年份。
+    pub issue_year: Option<String>,
+    /// 主承销商名称。
+    pub underwriter: Option<String>,
+    /// 评级等级。
+    pub grade: Option<String>,
 }
 
 /// 沪深可转债实时行情条目
