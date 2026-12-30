@@ -102,7 +102,7 @@ fn parse_exchange_nodes(js_text: &str, exchange: &str) -> Result<Vec<String>> {
         let start_pos = m.end();
         let remaining = &content[start_pos..];
 
-        let item_re = Regex::new(r"\['[^']+',\s*'([^']+)',\s*'[^']*'").unwrap();
+        let item_re = Regex::new(r"\['[^']+',\s*'[^']+',\s*'([^']+)'").unwrap();
 
         for cap in item_re.captures_iter(remaining) {
             if let Some(node) = cap.get(1) {

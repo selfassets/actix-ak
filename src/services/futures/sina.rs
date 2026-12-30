@@ -93,7 +93,7 @@ impl FuturesService {
             ("gfex", "广州期货交易所"),
         ];
 
-        let item_re = Regex::new(r"\['([^']+)',\s*'([^']+)',\s*'[^']*'").unwrap();
+        let item_re = Regex::new(r"\['([^']+)',\s*'[^']+',\s*'([^']+)'").unwrap();
 
         for (exchange_code, exchange_name) in exchanges {
             let pattern = format!(r"{}\s*:\s*\[", exchange_code);
@@ -734,6 +734,7 @@ mod tests {
             czce_symbols.len()
         );
         assert_eq!(czce_symbols[0].symbol, "PTA");
+        assert_eq!(czce_symbols[0].mark, "pta_qh");
 
         // 验证 shfe 有 氧化铝
         let shfe_symbols: Vec<&FuturesSymbolMark> = result
@@ -747,5 +748,6 @@ mod tests {
             shfe_symbols.len()
         );
         assert_eq!(shfe_symbols[0].symbol, "氧化铝");
+        assert_eq!(shfe_symbols[0].mark, "ao_qh");
     }
 }
