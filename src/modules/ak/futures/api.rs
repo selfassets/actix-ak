@@ -57,7 +57,6 @@ use actix_web::{web, HttpResponse, Result};
 
 #[path = "api_extras.rs"]
 mod extras;
-pub use extras::*;
 
 /// 获取单个期货合约实时数据
 ///

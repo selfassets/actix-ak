@@ -293,21 +293,6 @@ async fn fund_hold(
     Ok(project(rows, &columns, Some("序号")))
 }
 
-async fn simple_em(
-    client: &reqwest::Client,
-    url: &str,
-    query: &[(String, String)],
-    array_key: &str,
-    columns: &[(&str, &str)],
-) -> Result<Value, String> {
-    let response = get_json(client, url, query).await?;
-    Ok(project(
-        data_array(&response, array_key)?,
-        columns,
-        Some("序号"),
-    ))
-}
-
 pub async fn dispatch(function: &str, params: &StockParams) -> Result<Option<Value>, String> {
     let client = reqwest::Client::builder()
         .user_agent("Mozilla/5.0 (compatible; actix-ak/1.0)")

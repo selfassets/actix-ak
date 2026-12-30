@@ -111,10 +111,6 @@ fn number(value: &Value) -> Value {
     }
 }
 
-fn map_rows(rows: &[Value], mapping: &[(&str, &str)]) -> Vec<Value> {
-    rows.iter().map(|r| mapped_row(r, mapping)).collect()
-}
-
 fn em_code_from_name(rows: &[Value], symbol: &str) -> Result<String, String> {
     if symbol.starts_with("BK") {
         return Ok(symbol.to_string());

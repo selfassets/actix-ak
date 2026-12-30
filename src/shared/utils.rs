@@ -1,4 +1,5 @@
 //! AkShare utility helpers mirrored in Rust.
+#![allow(dead_code)]
 
 use chrono::{Datelike, NaiveDate};
 use regex::Regex;

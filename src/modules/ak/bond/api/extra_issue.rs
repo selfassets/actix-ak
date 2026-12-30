@@ -1,6 +1,7 @@
 //! HTTP handlers for specialized CNINFO bond-issue datasets.
 
 use super::*;
+#[allow(unused_imports)]
 use crate::modules::ak::bond::service::extra_issue::{
     get_bond_cb_conversion_cninfo as fetch_cb_conversion_cninfo,
     get_bond_cb_issue_cninfo as fetch_cb_issue_cninfo,
